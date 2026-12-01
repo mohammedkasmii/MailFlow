@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""MailFlow V1 contract pilot: 8 fictional EVAL2 cases with gemini-3.5-flash-lite (thin pinned runner).
+"""MailFlow V1 contract runs with gemini-3.5-flash-lite (thin pinned runner, two pinned profiles).
+
+Profiles: "pilot-8" (default; P45-V1-PILOT-8, executed) and "eval2-40" (P45-V1-EVAL2-40, the full 40-case V1
+development regression on the same registered EVAL2 dataset). Both use the same prompt, schema, configuration,
+message date, pacing and zero retries; each has its own plan, case list, attempt cap, ceiling, confirmation phrase,
+authorisation binding and report file.
 
 Usage (repository root):
-    python -X utf8 benchmarks/tools/run_gemini_v1.py --mock [--write]
-    python -X utf8 benchmarks/tools/run_gemini_v1.py --live --authorization AUTH.json \\
-        --ledger DURABLE_DIR/v1_pilot_ledger.jsonl --confirm "RUN P45-V1-PILOT-8: 8 REQUESTS TO gemini-3.5-flash-lite"
+    python -X utf8 benchmarks/tools/run_gemini_v1.py [--profile eval2-40] --mock [--write]
+    python -X utf8 benchmarks/tools/run_gemini_v1.py [--profile eval2-40] --live --authorization AUTH.json \\
+        --ledger DURABLE_DIR/LEDGER.jsonl --confirm "RUN <EXPERIMENT_ID>: <N> REQUESTS TO gemini-3.5-flash-lite"
 
 Reuses unchanged: canonical registry verification of the registered EVAL2 digest, screening, the adapter (internal
 reservation, store false, zero retries), budget and ledger, authorise_live (attempt cap), pacing (5.1 s), the Stage 2
@@ -44,14 +49,9 @@ from mailflow_benchmark.synthetic_boundary import SyntheticRegistry  # noqa: E40
 from mailflow_benchmark.v1_contract import (MODEL_REVIEW_REASONS, RECORD_VERSION, assemble,  # noqa: E402
                                             validate_v1)
 
-PLAN = ROOT / "benchmarks/prompts/phase4_5/experiments/stage_v1_pilot_8.json"
-EXPERIMENT_ID = "P45-V1-PILOT-8"
-MODE = "v1_pilot_8"
-CONFIRMATION = "RUN P45-V1-PILOT-8: 8 REQUESTS TO gemini-3.5-flash-lite"
 MODEL = "gemini-3.5-flash-lite"
 DATASET = ROOT / "benchmarks/data/phase4_5_1/eval2_facts_dataset.json"
 DATASET_SHA256 = "31e3fe08990be3de8be47643ad2be9e5cbb17f97f023a411e3e99cd5929dba9d"
-PILOT_CASES = ("EVAL2-01", "EVAL2-04", "EVAL2-08", "EVAL2-10", "EVAL2-12", "EVAL2-15", "EVAL2-17", "EVAL2-34")
 PROMPT_DIR = ROOT / "benchmarks/prompts/v1_sanitized"
 SYSTEM_FILE, SCHEMA_FILE = "compact_v1.system.md", "output_schema.v1.gemini.json"
 PINNED_FILES = {
@@ -64,23 +64,52 @@ PINNED_FILES = {
 # resolves deadlines against this pinned fictional message date (Africa/Casablanca, UTC+01:00 in December 2026),
 # never against the execution date. Production would use the Gmail received timestamp.
 MESSAGE_DATETIME = datetime(2026, 12, 1, 9, 0, tzinfo=timezone(timedelta(hours=1)))
-MAX_REQUESTS = len(PILOT_CASES)
-CEILING_USD = 0.25
 MIN_INTERVAL_SECONDS = 5.1
 TARGET_RPM, TPM_LIMIT, TPM_SAFETY = 12, 250_000, 0.8
 PINNED_CONFIG = {"experiment_id": "V1-LITE", "model": MODEL, "prompt_variant": "compact_v1",
                  "thinking_level": "minimal", "max_output_tokens": 4096, "timeout_seconds": 60, "max_retries": 0,
                  "backoff_seconds": 0.0, "repeats": 1, "escalation_model": None, "escalation_thinking_level": None,
                  "escalation_triggers": [], "price_date": "2027-01-01"}
-BINDING = {
-    "mode": MODE, "model": MODEL, "max_requests": MAX_REQUESTS, "case_ids": list(PILOT_CASES),
-    "max_output_tokens": 4096, "dataset_sha256": DATASET_SHA256, "system_sha256": PINNED_FILES[SYSTEM_FILE],
-    "schema_file": SCHEMA_FILE, "schema_sha256": PINNED_FILES[SCHEMA_FILE],
-    "user_template_sha256": PINNED_FILES["user_template.txt"], "id_mapping_sha256": PINNED_FILES["id_mapping.json"],
-    "record_version": RECORD_VERSION, "message_datetime": MESSAGE_DATETIME.isoformat(),
-    "min_interval_seconds": MIN_INTERVAL_SECONDS, "ceiling_usd": CEILING_USD,
+EXPERIMENTS = ROOT / "benchmarks/prompts/phase4_5/experiments"
+# Pinned profiles. Only these values differ; everything above is shared and pinned.
+PROFILES = {
+    "pilot-8": {"EXPERIMENT_ID": "P45-V1-PILOT-8", "MODE": "v1_pilot_8", "PLAN": EXPERIMENTS / "stage_v1_pilot_8.json",
+                "PILOT_CASES": ("EVAL2-01", "EVAL2-04", "EVAL2-08", "EVAL2-10", "EVAL2-12", "EVAL2-15", "EVAL2-17",
+                                "EVAL2-34"),
+                "CEILING_USD": 0.25, "REPORT_NAME": "V1_PILOT_LIVE_REPORT.json",
+                "MOCK_REPORT_DIR": ROOT / "benchmarks/reports/v1_pilot_mock"},
+    "eval2-40": {"EXPERIMENT_ID": "P45-V1-EVAL2-40", "MODE": "v1_eval2_40", "PLAN": EXPERIMENTS / "stage_v1_eval2_40.json",
+                 "PILOT_CASES": tuple(f"EVAL2-{i:02d}" for i in range(1, 41)),
+                 "CEILING_USD": 1.0, "REPORT_NAME": "V1_EVAL2_LIVE_REPORT.json",
+                 "MOCK_REPORT_DIR": ROOT / "benchmarks/reports/v1_eval2_mock"},
 }
-MOCK_REPORT_DIR = ROOT / "benchmarks/reports/v1_pilot_mock"
+
+
+def profile_globals(name: str) -> dict:
+    """Module values for a pinned profile (PILOT_CASES = the profile's pinned case list)."""
+    prof = dict(PROFILES[name])
+    cases, ceiling = prof["PILOT_CASES"], prof["CEILING_USD"]
+    prof.update(
+        PROFILE=name, MAX_REQUESTS=len(cases),
+        CONFIRMATION=f"RUN {prof['EXPERIMENT_ID']}: {len(cases)} REQUESTS TO {MODEL}",
+        BINDING={
+            "mode": prof["MODE"], "model": MODEL, "max_requests": len(cases), "case_ids": list(cases),
+            "max_output_tokens": 4096, "dataset_sha256": DATASET_SHA256, "system_sha256": PINNED_FILES[SYSTEM_FILE],
+            "schema_file": SCHEMA_FILE, "schema_sha256": PINNED_FILES[SCHEMA_FILE],
+            "user_template_sha256": PINNED_FILES["user_template.txt"],
+            "id_mapping_sha256": PINNED_FILES["id_mapping.json"], "record_version": RECORD_VERSION,
+            "message_datetime": MESSAGE_DATETIME.isoformat(), "min_interval_seconds": MIN_INTERVAL_SECONDS,
+            "ceiling_usd": ceiling,
+        })
+    return prof
+
+
+def select_profile(name: str) -> None:
+    """Select the pinned profile once, before any other call (the CLI does this from --profile)."""
+    globals().update(profile_globals(name))
+
+
+select_profile("pilot-8")
 
 
 class V1Refused(RuntimeError):
@@ -222,7 +251,7 @@ def preflight(authorization_path: Path, ledger_path: Path, confirmation: str):
 
 def run_live(authorization_path: Path, ledger_path: Path, confirmation: str) -> dict:
     auth, config, dataset, marker = preflight(authorization_path, ledger_path, confirmation)
-    report_path = Path(ledger_path).parent / "V1_PILOT_LIVE_REPORT.json"
+    report_path = Path(ledger_path).parent / REPORT_NAME
     if report_path.exists():
         raise V1Refused("Report file already exists")
     fd = os.open(marker, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
@@ -308,6 +337,7 @@ def mock_run(workdir: Path, respond=None, ceiling: float | None = None) -> tuple
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--profile", choices=sorted(PROFILES), default="pilot-8")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--mock", action="store_true")
     mode.add_argument("--live", action="store_true")
@@ -316,6 +346,7 @@ def main() -> int:
     parser.add_argument("--ledger", type=Path)
     parser.add_argument("--confirm", default="")
     args = parser.parse_args()
+    select_profile(args.profile)
     if args.live:
         if not args.authorization or not args.ledger:
             parser.error("--live needs --authorization and --ledger")
@@ -337,7 +368,8 @@ def main() -> int:
         MOCK_REPORT_DIR.mkdir(parents=True, exist_ok=True)
         (MOCK_REPORT_DIR / "MOCK_REPORT.json").write_bytes(
             (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
-    summary = {"requests_captured": len(captured), "accounting": report["accounting"],
+    summary = {"profile": PROFILE, "experiment_id": EXPERIMENT_ID, "requests_captured": len(captured),
+               "accounting": report["accounting"],
                "pilot_gates": report["pilot_gates"], "pacing_plan": report["pacing_plan"],
                "forbidden_terms_in_requests": sum(bool(payload_findings(b)) for b in captured)}
     print(json.dumps(summary, indent=2))

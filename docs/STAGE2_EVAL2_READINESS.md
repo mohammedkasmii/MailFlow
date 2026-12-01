@@ -177,7 +177,9 @@ The full content-free report is written to `EVAL2_LIVE_REPORT.json`, next to the
 3. **Provider-error sanitisation** may retain unquoted input text (restriction recorded earlier). Acceptable here because all content is fictional.
 4. **Results stay directional:** 40 synthetic cases, 13 provisional labels and low per-category support.
 
-## 8. Active operator procedure: MailFlow V1 pilot `P45-V1-PILOT-8`
+## 8. Historical operator procedure: MailFlow V1 pilot `P45-V1-PILOT-8` (consumed, do not use)
+
+> Executed once on 1 December 2026 (8 requests, all six pilot gates passed, commit d43c011). Its authorisation is consumed, and its ledger and `V1_PILOT_LIVE_REPORT.json` are kept. The current procedure is §9 (full 40-case V1 regression).
 
 **Use only after** your confidentiality approval of `benchmarks/prompts/v1_sanitized/compact_v1.system.md` and Codex's review.
 
@@ -259,5 +261,128 @@ uv run --offline python -X utf8 benchmarks/tools/run_gemini_smoke.py --inspect-l
 - no unflagged miss of Devis, Arrêt de valeur or Accord irrévocable, or of an actionable request;
 - no P1 whose basis lacks a quote both located in the current text and explicitly supporting the fact;
 - a complete report.
+
+**If anything is unexpected:** stop, keep the marker, ledger and lock, and never re-run.
+
+## 9. Active operator procedure: full V1 regression `P45-V1-EVAL2-40`
+
+**Scope:**
+- All 40 cases of the registered EVAL2 dataset (`EVAL2-01` … `EVAL2-40`); no new registration.
+- The same 12-field V1 contract, sanitised V1 prompt and schema as the pilot (hashes in the binding).
+- `gemini-3.5-flash-lite`, thinking `minimal`, 1 attempt per case, 0 retries, requests started 5.1 s apart.
+- Same pinned fictional message date: `2026-12-01T09:00:00+01:00`.
+- Application-side ceiling $1.00; worst-case reservation $0.845 for the 40 requests.
+- Expected spend about $0.11 (paid-price equivalent); about 6 minutes.
+
+**Profile.** Runner `benchmarks/tools/run_gemini_v1.py --profile eval2-40`; plan `stage_v1_eval2_40.json`.
+
+**Authorisation file:** a new file at `C:\Users\hp\MailFlow-authorisations\v1_eval2_40_authorisation.json`. Fill in the angle-bracket fields only.
+
+```json
+{
+  "experiment_id": "P45-V1-EVAL2-40",
+  "ceiling_usd": 1.0,
+  "authorised_by": "<owner>",
+  "authorisation_reference": "<written approval reference>",
+  "dataset_sha256": "31e3fe08990be3de8be47643ad2be9e5cbb17f97f023a411e3e99cd5929dba9d",
+  "allowed_models": ["gemini-3.5-flash-lite"],
+  "valid_until": "<YYYY-MM-DD>",
+  "binding": {
+    "mode": "v1_eval2_40",
+    "model": "gemini-3.5-flash-lite",
+    "max_requests": 40,
+    "case_ids": [
+      "EVAL2-01",
+      "EVAL2-02",
+      "EVAL2-03",
+      "EVAL2-04",
+      "EVAL2-05",
+      "EVAL2-06",
+      "EVAL2-07",
+      "EVAL2-08",
+      "EVAL2-09",
+      "EVAL2-10",
+      "EVAL2-11",
+      "EVAL2-12",
+      "EVAL2-13",
+      "EVAL2-14",
+      "EVAL2-15",
+      "EVAL2-16",
+      "EVAL2-17",
+      "EVAL2-18",
+      "EVAL2-19",
+      "EVAL2-20",
+      "EVAL2-21",
+      "EVAL2-22",
+      "EVAL2-23",
+      "EVAL2-24",
+      "EVAL2-25",
+      "EVAL2-26",
+      "EVAL2-27",
+      "EVAL2-28",
+      "EVAL2-29",
+      "EVAL2-30",
+      "EVAL2-31",
+      "EVAL2-32",
+      "EVAL2-33",
+      "EVAL2-34",
+      "EVAL2-35",
+      "EVAL2-36",
+      "EVAL2-37",
+      "EVAL2-38",
+      "EVAL2-39",
+      "EVAL2-40"
+    ],
+    "max_output_tokens": 4096,
+    "dataset_sha256": "31e3fe08990be3de8be47643ad2be9e5cbb17f97f023a411e3e99cd5929dba9d",
+    "system_sha256": "6fdb8d9ca198404c77ef5fae065577279680e051e3c355c12b640d85c9758ba0",
+    "schema_file": "output_schema.v1.gemini.json",
+    "schema_sha256": "d929a812f3073d2a51b98a8abe48f8ab21b8c2f9c89ed15a4b94056b70b8f099",
+    "user_template_sha256": "b1cf0b72b1d2de8538474f4df41756541b1e8a4066db4ba02b168ca04ae0f664",
+    "id_mapping_sha256": "a9fa69ad5ce42b06eb2b6a07a1e2f33e139d1f41815db6e9949eb52f3b35ea05",
+    "record_version": "mailflow-v1-record/0.1.0",
+    "message_datetime": "2026-12-01T09:00:00+01:00",
+    "min_interval_seconds": 5.1,
+    "ceiling_usd": 1.0
+  }
+}
+```
+
+**Commands** (PowerShell, from `C:\Users\hp\Desktop\MailFlow`, with a free-tier key):
+
+```powershell
+$secure = Read-Host -Prompt "Gemini API key (input hidden)" -AsSecureString
+$env:GEMINI_API_KEY = (New-Object System.Net.NetworkCredential('', $secure)).Password
+Remove-Variable secure
+uv run --offline python -X utf8 benchmarks/tools/run_gemini_v1.py --profile eval2-40 --live `
+  --authorization C:\Users\hp\MailFlow-authorisations\v1_eval2_40_authorisation.json `
+  --ledger C:\Users\hp\MailFlow-ledgers\P45-V1-EVAL2-40\v1_eval2_ledger.jsonl `
+  --confirm "RUN P45-V1-EVAL2-40: 40 REQUESTS TO gemini-3.5-flash-lite"
+Remove-Item Env:GEMINI_API_KEY
+uv run --offline python -X utf8 benchmarks/tools/run_gemini_smoke.py --inspect-ledger C:\Users\hp\MailFlow-ledgers\P45-V1-EVAL2-40\v1_eval2_ledger.jsonl
+```
+
+**Output.** The report goes to `V1_EVAL2_LIVE_REPORT.json`, next to the ledger.
+
+**Exit codes:**
+
+| Code | Meaning |
+|---|---|
+| 0 | All development indicators passed |
+| 1 | The run completed but an indicator failed |
+| 2 | Refused or stopped before completion |
+
+**Development indicators** (not production acceptance):
+- contract-valid ≥ 35/40;
+- 0 provider schema rejections;
+- primary correct ≥ 35/40;
+- no unflagged miss of Devis, Arrêt de valeur or Accord irrévocable, or of an actionable request;
+- no unsupported P1;
+- a complete report.
+
+**Reporting:**
+- Fact accuracy stays exact match against the original labels: `null` (unknown) is never counted as `false`. Alongside it, the report gives true-fact detection (true positives, false positives, false negatives) and counts of `null` and `false` answers.
+- Macro F1 counts every expected or predicted category; a category predicted only as a false positive scores 0. The pilot's earlier convention is kept as `macro_f1_expected_labels_only`.
+- Each case shows its expected and predicted fact values.
 
 **If anything is unexpected:** stop, keep the marker, ledger and lock, and never re-run.

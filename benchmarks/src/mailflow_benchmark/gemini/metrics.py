@@ -290,6 +290,9 @@ def v1_report(result: dict, cases: list[dict], records_v1: dict[str, dict], labe
     per_cat = {lbl: dict(zip(("precision", "recall", "f1"), _prf(*v)), support=v[0] + v[2]) for lbl, v in counts.items()}
     tp, fp, fn = (sum(v[i] for v in counts.values()) for i in range(3))
     supported = [v["f1"] for v in per_cat.values() if v["support"] and v["f1"] is not None]
+    # Corrected macro: every label expected OR predicted counts; an undefined F1 (no true positive) scores 0, so a
+    # category predicted only as false positives lowers the average instead of being silently dropped.
+    macro_all = [v["f1"] if v["f1"] is not None else 0.0 for v in per_cat.values()]
     stp = sfp = sfn = 0
     for c in ids:
         e, p = set(exp[c]["subcategory_ids"]), as_set(cls[c].get("subcategory_ids"))
@@ -311,7 +314,21 @@ def v1_report(result: dict, cases: list[dict], records_v1: dict[str, dict], labe
     facts = {}
     for fact in ("deadline_today_or_past", "vehicle_immobilised", "complaint_or_escalation", "is_reminder"):
         pred = {c: rec[c]["facts"][fact]["predicted"] if ok[c] else "invalid" for c in ids}
-        facts[fact] = {**accuracy([(exp[c][fact], pred[c]) for c in ids]),
+        pairs = [(exp[c][fact], pred[c]) for c in ids]
+        ttp = sum(e is True and p is True for e, p in pairs)
+        tfp = sum(e is not True and p is True for e, p in pairs)
+        tfn = sum(e is True and p is not True for e, p in pairs)
+        tpr, trc, tf1 = _prf(ttp, tfp, tfn)
+        facts[fact] = {**accuracy(pairs),
+                       "exact_match_note": "official measure: null (unknown) is never counted as false",
+                       "true_detection": {"true_positive": ttp, "false_positive": tfp, "false_negative": tfn,
+                                          "precision": tpr, "recall": trc, "f1": tf1},
+                       "predicted_values": {name: sum(p is value for _, p in pairs) if value != "invalid"
+                                            else sum(p == "invalid" for _, p in pairs)
+                                            for name, value in (("true", True), ("false", False), ("null", None),
+                                                                ("invalid", "invalid"))},
+                       "expected_false_predicted_null": sum(e is False and p is None for e, p in pairs),
+                       "expected_true_predicted_null": sum(e is True and p is None for e, p in pairs),
                        "predicted_true_unverified": sum(ok[c] and rec[c]["facts"][fact]["predicted"] is True
                                                         and rec[c]["facts"][fact]["confirmed"] is not True for c in ids)}
     review_pairs = [(exp[c]["review_required"], rec[c]["review"]["required"]) for c in ids]
@@ -364,6 +381,10 @@ def v1_report(result: dict, cases: list[dict], records_v1: dict[str, dict], labe
                                for i in rv["attachments"]["items"]],
                "priority": rv["priority"]["level"], "priority_basis": rv["priority"]["basis"],
                "escalation_withheld_unverified": rv["priority"]["escalation_withheld_unverified"],
+               "facts": {f: {"expected": exp[c][f], "predicted": rv["facts"][f]["predicted"] if ok[c] else "invalid",
+                             "confirmed": rv["facts"][f]["confirmed"], "support": rv["facts"][f].get("support")}
+                         for f in ("deadline_today_or_past", "vehicle_immobilised", "complaint_or_escalation",
+                                   "is_reminder")},
                "latency_seconds": call.get("latency_seconds"),
                "input_tokens": (call.get("usage") or {}).get("input_tokens"),
                "output_tokens": (call.get("usage") or {}).get("output_tokens")}
@@ -378,10 +399,11 @@ def v1_report(result: dict, cases: list[dict], records_v1: dict[str, dict], labe
         slices[name] = {"cases": len(sub), "contract_valid": sum(ok[c] for c in sub),
                         "primary_correct": sum(cls[c].get("primary_category_id") == exp[c]["primary_category_id"]
                                                for c in sub)}
+    need = (7 * n + 7) // 8  # ceil(87.5% of the cases): 7 of 8, 35 of 40
     gates = {
-        "contract_valid_at_least_7_of_8": accounting["contract_valid"] >= 7,
+        f"contract_valid_at_least_{need}_of_{n}": accounting["contract_valid"] >= need,
         "zero_provider_schema_rejections": accounting["provider_schema_rejections"] == 0,
-        "primary_correct_at_least_7_of_8": primary_hits >= 7,
+        f"primary_correct_at_least_{need}_of_{n}": primary_hits >= need,
         "no_unflagged_important_misses": not unflagged_misses,
         "no_unsupported_urgency_escalation": not unsupported_p1,
         "complete_report": True,
@@ -398,7 +420,10 @@ def v1_report(result: dict, cases: list[dict], records_v1: dict[str, dict], labe
                                                        if accounting["contract_valid"] else None,
                                                        "denominator": accounting["contract_valid"]},
                        "micro": dict(zip(("precision", "recall", "f1"), _prf(tp, fp, fn))),
-                       "macro_f1": sum(supported) / len(supported) if supported else None, "per_category": per_cat},
+                       "macro_f1": sum(macro_all) / len(macro_all) if macro_all else None,
+                       "macro_f1_labels": "expected or predicted (predicted-only labels score 0)",
+                       "macro_f1_expected_labels_only": sum(supported) / len(supported) if supported else None,
+                       "per_category": per_cat},
         "subcategories": {"micro": dict(zip(("precision", "recall", "f1"), _prf(stp, sfp, sfn)))},
         "focus_views": views,
         "action_required": accuracy([(exp[c]["action_required"], cls[c].get("action_required", "invalid")) for c in ids]),

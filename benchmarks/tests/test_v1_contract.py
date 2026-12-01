@@ -385,10 +385,21 @@ def test_codex_malformed_review_reasons_through_the_live_pilot_entry_point(tmp_p
 
 
 # ===================================================================== documented operator procedure (fix 4)
-def test_documented_v1_procedure_matches_the_pinned_binding_and_passes_preflight(tmp_path, monkeypatch):
+def _use_profile(monkeypatch, name):
+    for key, value in v1.profile_globals(name).items():
+        monkeypatch.setattr(v1, key, value)
+
+
+@pytest.mark.parametrize("heading,profile,command", [
+    ("## 8. Historical operator procedure: MailFlow V1 pilot", "pilot-8", "run_gemini_v1.py --live"),
+    ("## 9. Active operator procedure: full V1 regression", "eval2-40", "run_gemini_v1.py --profile eval2-40 --live"),
+])
+def test_documented_v1_procedure_matches_the_pinned_binding_and_passes_preflight(tmp_path, monkeypatch, heading,
+                                                                                  profile, command):
     import re
+    _use_profile(monkeypatch, profile)
     doc = (ROOT / "docs/STAGE2_EVAL2_READINESS.md").read_text(encoding="utf-8")
-    section = doc[doc.index("## 8. Active operator procedure: MailFlow V1 pilot"):]
+    section = doc[doc.index(heading):]
     template = re.search(r"```json\n(.*?)\n```", section, re.S).group(1)
     ps = re.search(r"```powershell\n(.*?)\n```", section, re.S).group(1)
     auth = json.loads(template.replace("<owner>", "doc test").replace("<written approval reference>", "doc test")
@@ -396,9 +407,11 @@ def test_documented_v1_procedure_matches_the_pinned_binding_and_passes_preflight
     assert auth["binding"] == v1.BINDING and auth["experiment_id"] == v1.EXPERIMENT_ID
     assert auth["ceiling_usd"] == v1.CEILING_USD and auth["dataset_sha256"] == v1.DATASET_SHA256
     assert re.search(r'--confirm "([^"]+)"', ps).group(1) == v1.CONFIRMATION
-    assert "run_gemini_v1.py --live" in ps and "GEMINI_API_KEY" in ps and "Read-Host" in ps
-    # outdated procedures are explicitly marked consumed
+    assert command in ps and "GEMINI_API_KEY" in ps and "Read-Host" in ps
+    # outdated procedures are explicitly marked consumed; only §9 is active
     assert "## 6. Authorisation template and operator commands (consumed, do not use)" in doc
+    assert "MailFlow V1 pilot `P45-V1-PILOT-8` (consumed, do not use)" in doc
+    assert doc.count("Active operator procedure") == 1
     assert "(consumed, do not use)" in (ROOT / "docs/FREE_TIER_ONE_REQUEST_COMPLETION_REPORT.md").read_text(encoding="utf-8")
     # the documented authorisation passes the real preflight up to the key check (no key, nothing created)
     monkeypatch.setattr(v1.smoke, "forbidden_ledger_roots", lambda: [])
@@ -655,3 +668,80 @@ def test_confirmation_question_through_the_mocked_pilot(tmp_path, monkeypatch):
     assert report["priority_distribution"]["P1"] == 2  # the reference run has 3 P1; this one is withheld
     assert report["unsupported_urgency_escalations"] == [] and report["unflagged_important_misses"] == []
     assert report["pilot_gates_passed"] and report["accounting"]["contract_valid"] == 8
+
+
+# ===================================================================== full 40-case regression profile
+def test_pilot_profile_is_unchanged_and_eval2_profile_differs_only_where_pinned():
+    pilot, full = v1.profile_globals("pilot-8"), v1.profile_globals("eval2-40")
+    assert pilot["BINDING"]["case_ids"] == ["EVAL2-01", "EVAL2-04", "EVAL2-08", "EVAL2-10", "EVAL2-12", "EVAL2-15",
+                                            "EVAL2-17", "EVAL2-34"]
+    assert pilot["CONFIRMATION"] == "RUN P45-V1-PILOT-8: 8 REQUESTS TO gemini-3.5-flash-lite"
+    assert (pilot["BINDING"]["max_requests"], pilot["BINDING"]["ceiling_usd"]) == (8, 0.25)
+    assert full["BINDING"]["case_ids"] == [c["case_id"] for c in json.loads(v1.DATASET.read_text("utf-8"))["cases"]]
+    assert (full["EXPERIMENT_ID"], full["MAX_REQUESTS"], full["CEILING_USD"]) == ("P45-V1-EVAL2-40", 40, 1.0)
+    assert full["CONFIRMATION"] == "RUN P45-V1-EVAL2-40: 40 REQUESTS TO gemini-3.5-flash-lite"
+    differing = {k for k in pilot["BINDING"] if pilot["BINDING"][k] != full["BINDING"][k]}
+    assert differing == {"mode", "max_requests", "case_ids", "ceiling_usd"}  # same prompt, schema, model, pacing, date
+
+
+def test_eval2_40_plan_and_mocked_run(tmp_path, monkeypatch):
+    _use_profile(monkeypatch, "eval2-40")
+    plan, config = v1.load_plan()
+    assert plan["experiment_id"] == "P45-V1-EVAL2-40" and config.max_retries == 0
+    report, captured, pauses = v1.mock_run(tmp_path)
+    assert len(captured) == 40 and [r["case_id"] for r in report["per_case"]] == list(v1.PILOT_CASES)
+    assert not any(v1.payload_findings(b) for b in captured) and all(b["store"] is False for b in captured)
+    assert len(pauses) == 39 and min(pauses) >= 5.1 - 2.4 - 1e-9  # 5.1 s between request starts (mock latency 2.4 s)
+    assert report["accounting"]["requests_sent"] == 40 and report["accounting"]["contract_valid"] == 40
+    assert set(report["pilot_gates"]) >= {"contract_valid_at_least_35_of_40", "primary_correct_at_least_35_of_40"}
+    assert report["pilot_gates_passed"] and report["pacing_plan"]["worst_case_total_usd"] <= v1.CEILING_USD
+
+
+@pytest.mark.parametrize("auth_profile,run_profile", [("pilot-8", "eval2-40"), ("eval2-40", "pilot-8")])
+def test_an_authorisation_only_works_for_its_own_profile(tmp_path, monkeypatch, auth_profile, run_profile):
+    _use_profile(monkeypatch, auth_profile)
+    auth, ledger, sent = _live_env(tmp_path, monkeypatch)
+    _use_profile(monkeypatch, run_profile)
+    with pytest.raises(v1.V1Refused):
+        v1.run_live(auth, ledger, v1.CONFIRMATION)
+    assert sent == [] and not ledger.exists()
+
+
+def test_eval2_40_live_entry_point_with_mocked_http(tmp_path, monkeypatch):
+    _use_profile(monkeypatch, "eval2-40")
+    auth, ledger, sent = _live_env(tmp_path, monkeypatch)
+    with pytest.raises(v1.V1Refused, match="confirmation"):
+        v1.run_live(auth, ledger, "RUN P45-V1-PILOT-8: 8 REQUESTS TO gemini-3.5-flash-lite")
+    report = v1.run_live(auth, ledger, v1.CONFIRMATION)
+    assert len(sent) == 40 and inspect_ledger(ledger)["event_counts"]["reserve"] == 40
+    assert (ledger.parent / "V1_EVAL2_LIVE_REPORT.json").exists() and report["accounting"]["requests_sent"] == 40
+    with pytest.raises(v1.V1Refused):  # single use
+        v1.run_live(auth, ledger, v1.CONFIRMATION)
+
+
+# ===================================================================== evaluation corrections
+def test_macro_f1_counts_a_false_positive_only_category_as_zero(tmp_path):
+    """Pilot finding: CAT_DOCS_BASE predicted on EVAL2-08 with zero support used to be dropped from macro F1."""
+    report, _, _ = v1.mock_run(tmp_path, respond=_respond({
+        "EVAL2-08": lambda o: o.update(category_ids=o["category_ids"] + ["CAT_DOCS_BASE"])}))
+    cats = report["categories"]
+    assert cats["per_category"]["CAT_DOCS_BASE"]["support"] == 0 and cats["per_category"]["CAT_DOCS_BASE"]["f1"] is None
+    k = len(cats["per_category"])
+    assert cats["macro_f1_expected_labels_only"] == 1.0 and cats["macro_f1"] == pytest.approx((k - 1) / k)
+
+
+def test_null_facts_are_not_counted_as_false_and_are_reported_separately(tmp_path):
+    """Pilot finding: null (unknown) where the label is false stays an exact-match miss; the breakdown shows why."""
+    report, _, _ = v1.mock_run(tmp_path, respond=_respond({
+        cid: (lambda o: o.update(vehicle_immobilised={"value": None, "quote": None}))
+        for cid in v1.PILOT_CASES if cid != "EVAL2-15"}))
+    fact = report["facts"]["vehicle_immobilised"]
+    assert fact["end_to_end_accuracy"] == 1 / 8  # unchanged official measure: null != false
+    assert fact["predicted_values"] == {"true": 1, "false": 0, "null": 7, "invalid": 0}
+    assert fact["expected_false_predicted_null"] == 7 and fact["expected_true_predicted_null"] == 0
+    assert fact["true_detection"] == {"true_positive": 1, "false_positive": 0, "false_negative": 0,
+                                      "precision": 1.0, "recall": 1.0, "f1": 1.0}
+    row = next(r for r in report["per_case"] if r["case_id"] == "EVAL2-04")
+    assert row["facts"]["vehicle_immobilised"] == {"expected": False, "predicted": None, "confirmed": None,
+                                                   "support": "not_applicable"}
+    assert set(report["pilot_gates"]) >= {"contract_valid_at_least_7_of_8", "primary_correct_at_least_7_of_8"}
