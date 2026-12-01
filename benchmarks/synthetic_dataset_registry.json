@@ -54,6 +54,21 @@
       "registered_in": "Phase 4.2.2 (retroactive registration of a dataset already used by historical runs)",
       "review_status": "PENDING_CODEX_REVIEW",
       "provenance_review": "NOT_VERIFIED. No generator exists; hand-authored Phase 3.1 fixture. Observed: 14 cases, all sender domains exemple.invalid. Content not independently reviewed."
+    },
+    {
+      "sha256": "81fa74c3a685ccc35b19d9a470a87ee5ed4de69dba922377128a28293753cac4",
+      "file": "benchmarks/data/phase4_5_1/smoke_case.json",
+      "dataset_kinds": [
+        "facts"
+      ],
+      "entry_points": [
+        "gemini_harness"
+      ],
+      "synthetic_basis": "One fictional e-mail written for the Phase 4.5 Stage 1 two-request compatibility smoke test (Phase 4.5.1): exemple.invalid sender, bracketed placeholders, no agency data; not derived from the frozen or prompt-development examples.",
+      "registered_on": "2026-12-01",
+      "registered_in": "Free-tier smoke-test corrections (2026-12-01), on the owner's written instruction after the Codex reviews of Phase 4.5.1 and commit 22960bd. Stage 1 compatibility smoke test only.",
+      "review_status": "CODEX_REVIEWED (Phase 4.5.1 review: accepted for an API compatibility test only; registration itself pending Codex review of this change)",
+      "provenance_review": "Content reviewed by Codex in Phase 4.5.1 (fictional; one case). Fictional authorship remains a reported provenance claim. Not an evaluation dataset; never scored."
     }
   ]
 }

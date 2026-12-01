@@ -90,8 +90,15 @@ def _check_boundary(config: ExperimentConfig, dataset, client: GeminiInteraction
     return dataset
 
 
+def load_contract(contract_dir: Path) -> dict:
+    """Local contract of a synthetic payload: its neutral full schema and subcategory → category map."""
+    return {"full_schema": json.loads((contract_dir / "contract_schema.json").read_text(encoding="utf-8")),
+            "sub_parent": json.loads((contract_dir / "sub_parent.json").read_text(encoding="utf-8"))}
+
+
 def run_benchmark(config: ExperimentConfig, dataset, client: GeminiInteractionsClient, *,
-                  budget: ExperimentBudget | None = None, variants_dir: Path = VARIANTS_DIR) -> dict:
+                  budget: ExperimentBudget | None = None, variants_dir: Path = VARIANTS_DIR,
+                  contract: dict | None = None) -> dict:
     """Run one configuration. ``dataset``: VerifiedDataset (required live) or a case list (mock only).
 
     Spending is charged by the client itself (live: the grant's budget; offline: the budget given to the
@@ -103,9 +110,12 @@ def run_benchmark(config: ExperimentConfig, dataset, client: GeminiInteractionsC
     template = (variants_dir / "user_template.txt").read_text(encoding="utf-8").rstrip("\n")
     schema_text = (variants_dir / "output_schema.gemini.json").read_text(encoding="utf-8")
     api_schema = json.loads(schema_text)
-    full_schema = json.loads(FULL_SCHEMA.read_text(encoding="utf-8"))
-    tax = json.loads((ROOT / "knowledge-base/taxonomy.json").read_text(encoding="utf-8"))
-    sub_parent = {s["id"]: c["id"] for c in tax["categories"] for s in c["subcategories"]}
+    if contract is None:  # canonical MailFlow contract (default, unchanged)
+        full_schema = json.loads(FULL_SCHEMA.read_text(encoding="utf-8"))
+        tax = json.loads((ROOT / "knowledge-base/taxonomy.json").read_text(encoding="utf-8"))
+        sub_parent = {s["id"]: c["id"] for c in tax["categories"] for s in c["subcategories"]}
+    else:  # explicit local contract of a synthetic payload (one-request compatibility test)
+        full_schema, sub_parent = contract["full_schema"], contract["sub_parent"]
     config_hash = config.config_hash()
     records, stopped = [], False
 

@@ -1,0 +1,154 @@
+{
+  "purpose": "One-request free-tier compatibility test only. Synthetic payload; not MailFlow knowledge.",
+  "generator": "tools/build_compat_synthetic.py",
+  "schema_version": "synthetic-compat/0.1.0",
+  "sources": {
+    "benchmarks/prompts/phase4_5/output_schema.gemini.json": "84957267b21c180ea037ff722bcf8a9342d1da2b5be40da1b2abe91cd6b15139",
+    "workspace-studio/OUTPUT_SCHEMA.json": "f0c56545e08531a68cf2a4db727c29b50fb2249d452c66262033d6888d7aca00",
+    "knowledge-base/taxonomy.json": "19420f71afab0a9d626d63eb4b7bf2832dcf8c8749430ab33dd6ff389015010d",
+    "benchmarks/prompts/phase4_5/user_template.txt": "b1cf0b72b1d2de8538474f4df41756541b1e8a4066db4ba02b168ca04ae0f664"
+  },
+  "method": "Structure copied from the Phase 4.5 Gemini schema; category, subcategory and document-type ids replaced positionally by neutral ids; schema version, title and description replaced; authored generic instructions with no knowledge-base content.",
+  "counts": {
+    "categories": 19,
+    "subcategories": 83,
+    "document_types": 19
+  },
+  "scan": {
+    "forbidden_term_hits": 0,
+    "checked": [
+      "redaction-map terms (all groups)",
+      "pending owner-decision terms",
+      "canonical ids",
+      "product/process words",
+      "domains"
+    ]
+  },
+  "retained_vocabulary_in_schema": {
+    "enum_values": [
+      "AMBIGUOUS_REQUEST",
+      "ATTACHMENT_CONTENT_NEEDED",
+      "ATTACHMENT_METADATA",
+      "AUTHENTICATION_CONTENT",
+      "BROKER_REFERENCE",
+      "CANCEL",
+      "CLAIM_REFERENCE",
+      "COMPLAINT",
+      "CONFIRMATION",
+      "CONFLICTING_INFORMATION",
+      "CURRENT_BODY",
+      "DEADLINE_EXPLICIT",
+      "DELIVERY_FAILURE",
+      "DELIVERY_INCIDENT",
+      "DOCUMENT_CONTENT",
+      "DOSSIER_REFERENCE",
+      "EMAIL_TEXT",
+      "ESCALADE_DIRECTION",
+      "FILENAME_ONLY",
+      "INFORMATION",
+      "INVOICE_NUMBER",
+      "JUDICIAL_REFERENCE",
+      "MISSING_ATTACHMENT",
+      "MISSING_CONTEXT",
+      "MULTIPLE_DOSSIERS",
+      "MULTIPLE_REQUESTS",
+      "MULTI_DOSSIER",
+      "MULTI_RELANCE",
+      "OTHER",
+      "POLICY_REFERENCE",
+      "PORTAL_ANOMALY",
+      "POSSIBLE_OUT_OF_ZONE",
+      "QUOTED_HISTORY",
+      "QUOTE_NUMBER",
+      "REGISTRATION",
+      "REMINDER",
+      "REQUEST_CORRECTION",
+      "REQUEST_DOCUMENT",
+      "REQUEST_EXPERTISE",
+      "REQUEST_PUBLICATION",
+      "REQUEST_STATUS",
+      "REQUEST_VALIDATION",
+      "SECURITY_INCIDENT",
+      "SECURITY_NOTIFICATION",
+      "SENSITIVE_CONTENT",
+      "SUBJECT",
+      "SUSPECTED_INSTRUCTION_IN_EMAIL",
+      "TRANSMIT_DOCUMENT",
+      "UNCERTAIN_CATEGORY",
+      "UNKNOWN",
+      "VIN",
+      "synthetic-compat/0.1.0"
+    ],
+    "property_names": [
+      "attachment_mentioned_but_missing",
+      "attachments",
+      "basis",
+      "business_action_required",
+      "business_references",
+      "category_ids",
+      "current",
+      "deadline_text",
+      "deadline_today_or_past",
+      "document_analysis_needed",
+      "document_content_analyzed",
+      "document_type_candidate",
+      "email_summary_fr",
+      "escalation_or_complaint",
+      "evidence",
+      "evidence_id",
+      "evidence_ids",
+      "flags",
+      "intent_ids",
+      "is_reminder",
+      "kind",
+      "legal_or_judicial",
+      "message_ref",
+      "name",
+      "primary_category_id",
+      "quote",
+      "related_historical",
+      "reminder_count_stated",
+      "reminder_signals",
+      "request_identifiers",
+      "requires_review",
+      "review_reasons",
+      "schema_version",
+      "signal_only_in_quoted_history",
+      "source",
+      "subcategory_ids",
+      "superseded",
+      "urgency_facts",
+      "value",
+      "vehicle_immobilised"
+    ]
+  },
+  "not_validated_by_this_test": [
+    "Acceptance of the REAL canonical identifiers (19 categories, 83 subcategories, 19 document types): neutral ids of similar shape and identical counts are sent instead.",
+    "Acceptance of the compact MailFlow instructions (~22 KB, taxonomy definitions, rules, examples) and their token cost; the synthetic instructions are much shorter.",
+    "Classification quality, label accuracy or any business behaviour: categories are meaningless in this test.",
+    "The canonical schema title/description and schema_version value.",
+    "The MailFlow priority policy (never part of the model contract)."
+  ],
+  "files": [
+    {
+      "path": "benchmarks/prompts/compat_synthetic/contract_schema.json",
+      "sha256": "fef1b38542bce20a665de80bd182f132952c86bcf89febff4a160ef7dbc06c31"
+    },
+    {
+      "path": "benchmarks/prompts/compat_synthetic/output_schema.gemini.json",
+      "sha256": "75bf3ddef37d86ab830b2a4b19f9d5749cce188f0f9b943b42f0cfa0772469ef"
+    },
+    {
+      "path": "benchmarks/prompts/compat_synthetic/sub_parent.json",
+      "sha256": "92050ef0a74a265398037bca4b41e04e95259e6c452f87725d274ba50e4898ff"
+    },
+    {
+      "path": "benchmarks/prompts/compat_synthetic/synthetic_compat.system.md",
+      "sha256": "6d3fb6dbd4703f3d87c3c8382a29fa348d0889d2a1641db2d37908845091f8ba"
+    },
+    {
+      "path": "benchmarks/prompts/compat_synthetic/user_template.txt",
+      "sha256": "b1cf0b72b1d2de8538474f4df41756541b1e8a4066db4ba02b168ca04ae0f664"
+    }
+  ]
+}

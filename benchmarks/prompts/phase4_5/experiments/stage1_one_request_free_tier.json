@@ -1,0 +1,22 @@
+{
+  "stage": "1-free-tier",
+  "status": "PROPOSED — NOT AUTHORISED. Separate from stage1_smoke.json (two requests). Runs live only with its own written authorisation bound to the values below, after Codex review of this change.",
+  "experiment_id": "P45-FREE-TIER-ONE-REQUEST",
+  "mode": "free_tier_one_request_compat",
+  "purpose": "Exactly ONE compatibility request to gemini-3.5-flash-lite with a synthetic-only payload: does the Interactions API accept the request and the structured-output schema shape, and does the response pass local parsing, the neutral contract and usage accounting?",
+  "dataset": {"path": "benchmarks/data/phase4_5_1/smoke_case.json", "kind": "facts", "entry_point": "gemini_harness",
+              "sha256": "81fa74c3a685ccc35b19d9a470a87ee5ed4de69dba922377128a28293753cac4", "cases": 1},
+  "payload": {"directory": "benchmarks/prompts/compat_synthetic",
+              "note": "Synthetic instructions and neutral-id schema (tools/build_compat_synthetic.py). No knowledge-base content, no canonical id, no name whose confidentiality is pending."},
+  "reservation_ceiling_usd": 0.05,
+  "max_http_attempts": 1,
+  "request_policy": {"store": false, "tools": "none", "grounding": "none", "previous_interaction_id": "none",
+                     "automatic_retries": 0, "fallback_or_second_model": "none", "context_caching": "none",
+                     "max_output_tokens": 4096, "timeout_seconds": 60},
+  "configs": [
+    {"experiment_id": "F1-LITE", "model": "gemini-3.5-flash-lite", "prompt_variant": "synthetic_compat",
+     "thinking_level": "minimal", "max_output_tokens": 4096, "timeout_seconds": 60, "max_retries": 0,
+     "backoff_seconds": 0.0, "repeats": 1, "price_date": "2027-01-01"}
+  ],
+  "on_any_failure": "Stop. Record content-free statuses. No retry, no second request, no model or schema change."
+}

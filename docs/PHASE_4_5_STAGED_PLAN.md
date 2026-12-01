@@ -65,6 +65,12 @@
 
 This is tested.
 
+**Free-tier one-request mode (1 December 2026, prepared, not executed):**
+- Exactly one request to `gemini-3.5-flash-lite`, with a synthetic-only payload (`benchmarks/prompts/compat_synthetic`).
+- Separately pinned and separately authorised.
+- The two-request mode below is **fail-closed** until the owner's confidentiality decision on the compact payload.
+- See [FREE_TIER_ONE_REQUEST_COMPLETION_REPORT.md](FREE_TIER_ONE_REQUEST_COMPLETION_REPORT.md).
+
 **Live entry point (Phase 4.5.2, prepared, not executed):** `run_gemini_smoke.py --live`. Its pinned conditions and the operator procedure are in [PHASE_4_5_2_COMPLETION_REPORT.md](PHASE_4_5_2_COMPLETION_REPORT.md). The run stops after the first request if **any** check fails.
 
 **Mocked result (this phase):** all 10 checks pass for both requests. The mock usage is invented, so it validates the plumbing, not Google's behaviour.

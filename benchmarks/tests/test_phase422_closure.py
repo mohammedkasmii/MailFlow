@@ -141,7 +141,9 @@ def test_duplicate_digest_entries_are_refused(tmp_path):
 
 def test_narrowing_scope_is_allowed_and_provenance_stays_unverified(tmp_path):
     narrowed = SyntheticRegistry.load(_registry_variant(tmp_path, lambda d: d[0].update(entry_points=["runner_v1"])))
-    assert len(narrowed.scopes()) == 4
+    assert len(narrowed.scopes()) == 5  # 4 historical scopes after narrowing + the Phase 4.5.2 smoke scope
     for entry in json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))["datasets"]:
+        if entry["file"] == "benchmarks/data/phase4_5_1/smoke_case.json":
+            continue  # Phase 4.5.2: reviewed by Codex for the Stage 1 compatibility test only (own fields)
         assert entry["review_status"] == "PENDING_CODEX_REVIEW"
         assert "VERIFIED" not in entry.get("provenance_review", "").replace("NOT_VERIFIED", "")

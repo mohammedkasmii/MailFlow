@@ -2,6 +2,13 @@
 
 **Date:** 1 December 2026 · **Status:** offline corrections complete; submitted for independent Codex review; **not self-approved**.
 
+> **Update (1 December 2026, free-tier one-request corrections):**
+> - The registration proposed in §3 has been **applied** on the owner's instruction, adjusted only in its provenance wording.
+> - The two-request mode is now **fail-closed** until the owner records the pending confidentiality decision.
+> - A separate one-request synthetic mode exists.
+>
+> See [FREE_TIER_ONE_REQUEST_COMPLETION_REPORT.md](FREE_TIER_ONE_REQUEST_COMPLETION_REPORT.md). The statements below describe the state at the time of this report.
+
 **What was not done.**
 - No live inference, paid call, API key, billing or Gmail/Studio/production access, and no GPU use.
 - No Git operation and no Stage 2 work.

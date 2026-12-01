@@ -4,7 +4,7 @@
   "experiment_id": "P45-STAGE1-SMOKE",
   "purpose": "Two-request compatibility smoke test: does the Interactions API accept the request and the compact JSON schema, and does the response satisfy the full local contract, usage accounting and cost reconciliation?",
   "dataset": {"path": "benchmarks/data/phase4_5_1/smoke_case.json", "kind": "facts", "cases": 1,
-              "note": "One fictional e-mail, not part of the 40-case set. Pending Codex review; not registered."},
+              "note": "One fictional e-mail, not part of the 40-case set. Registered for kind facts / entry point gemini_harness only (2026-12-01, owner instruction; registration pending Codex review). This two-request mode is fail-closed until the owner's confidentiality decision on the compact payload."},
   "reservation_ceiling_usd": 0.25,
   "request_policy": {
     "store": false,

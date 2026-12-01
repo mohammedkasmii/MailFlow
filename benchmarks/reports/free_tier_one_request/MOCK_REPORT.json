@@ -1,0 +1,55 @@
+{
+  "stage": "1-free-tier-one-request",
+  "requests_sent": 1,
+  "stopped": null,
+  "outcomes": [
+    {
+      "experiment_id": "F1-LITE",
+      "model": "gemini-3.5-flash-lite",
+      "http_status": 200,
+      "status": "valid",
+      "attempts": 1,
+      "input_upper_bound_tokens": 53635,
+      "usage": {
+        "input_tokens": 6500,
+        "output_tokens": 900,
+        "thought_tokens": 120,
+        "cached_tokens": 0
+      },
+      "usage_fields_reported": [
+        "input_tokens",
+        "output_tokens",
+        "thought_tokens"
+      ],
+      "estimated_cost_usd": 0.0045,
+      "reserved_usd": 0.0263305,
+      "charged_usd": 0.0045,
+      "latency_seconds": 0.25,
+      "violations": 0,
+      "checks": {
+        "request_accepted": true,
+        "schema_accepted": true,
+        "json_parsed": true,
+        "local_contract_valid": true,
+        "usage_metadata_present": true,
+        "input_tokens_within_reserved_bound": true,
+        "output_and_thinking_within_max_output": true,
+        "correlation": true,
+        "latency_recorded": true,
+        "cost_reconciled_within_reservation": true
+      },
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "budget": {
+    "ceiling_usd": 0.05,
+    "charged_usd": 0.0045,
+    "remaining_usd": 0.0455,
+    "halted": null
+  },
+  "note": "Application-side accounting; not a guaranteed provider invoice cap.",
+  "mode": "mock (no network)",
+  "dataset_sha256": "81fa74c3a685ccc35b19d9a470a87ee5ed4de69dba922377128a28293753cac4",
+  "request_policy_violations": []
+}

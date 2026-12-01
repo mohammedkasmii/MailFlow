@@ -8,7 +8,9 @@ from pathlib import Path
 
 from .pricing import MODELS
 
-VARIANTS = ("minimal", "compact", "complete")
+# "synthetic_compat": synthetic-only payload for the one-request free-tier compatibility test
+# (benchmarks/prompts/compat_synthetic; no knowledge-base content, neutral ids).
+VARIANTS = ("minimal", "compact", "complete", "synthetic_compat")
 ESCALATION_TRIGGERS = frozenset({"invalid_output", "contract_violation", "uncertain_category", "ambiguous_request",
                                  "missing_context", "action_unknown"})
 

@@ -522,7 +522,7 @@ def test_authorise_live_refuses_fixture_mismatched_or_unallowed(tmp_path, monkey
 
 def test_unregistered_datasets_are_refused_by_the_canonical_registry(tmp_path):
     budget = ExperimentBudget("LIVE-T", 0.25, tmp_path / "l.jsonl")
-    for path in (EVAL2, SMOKE_CASE):
+    for path in (EVAL2,):
         registry, digest = _injected_registry(path)
         dataset = verify_dataset(path, "facts", registry)
         with pytest.raises(ExecutionBoundaryError, match="canonical"):
@@ -543,13 +543,14 @@ def test_verified_dataset_cannot_be_forged_or_mutated():
 
 
 def test_new_datasets_are_not_registered_and_historical_scopes_are_unchanged():
-    assert len(REVIEWED_SCOPES) == 6 and not any(point == "gemini_harness" for _, _, point in REVIEWED_SCOPES)
+    harness_scopes = {s for s in REVIEWED_SCOPES if s[2] == "gemini_harness"}
+    assert len(REVIEWED_SCOPES) == 7 and harness_scopes == {(smoke.SMOKE_SHA256, "facts", "gemini_harness")}
     registry = SyntheticRegistry.load()
-    for path in (EVAL2, HELD, SMOKE_CASE):
+    for path in (EVAL2, HELD):
         with pytest.raises(UnregisteredDatasetError):
             verify_dataset(path, "facts", registry)
     registered = json.loads((ROOT / "benchmarks/synthetic_dataset_registry.json").read_text(encoding="utf-8"))
-    digests = {hashlib.sha256(p.read_bytes()).hexdigest() for p in (EVAL2, HELD, SMOKE_CASE)}
+    digests = {hashlib.sha256(p.read_bytes()).hexdigest() for p in (EVAL2, HELD)}
     assert not digests & {d["sha256"] for d in registered["datasets"]}
 
 
@@ -750,6 +751,9 @@ def _live_smoke_env(tmp_path, monkeypatch, *, register=True, handler=None, auth_
     if register:
         _registered(monkeypatch, tmp_path)
     monkeypatch.setattr(smoke, "forbidden_ledger_roots", lambda: [])  # pytest's tmp_path lives in a temp dir
+    # The two-request mode is fail-closed on the pending confidentiality decision; these tests exercise its
+    # remaining safeguards as if that decision had been recorded (see test_free_tier_one_request.py).
+    monkeypatch.setattr(smoke, "COMPACT_PAYLOAD_OWNER_APPROVED", True)
     sent = _mock_live_http(monkeypatch, _fixture_dataset(), handler)
     auth = {"experiment_id": "P45-STAGE1-SMOKE", "ceiling_usd": 0.25, "authorised_by": "owner",
             "authorisation_reference": "ticket-smoke", "dataset_sha256": smoke.SMOKE_SHA256,
@@ -761,9 +765,11 @@ def _live_smoke_env(tmp_path, monkeypatch, *, register=True, handler=None, auth_
     return auth_path, ledger, sent
 
 
-def test_live_smoke_is_refused_today_without_the_reviewed_registration(tmp_path, monkeypatch):
+def test_live_smoke_is_refused_without_the_reviewed_registration(tmp_path, monkeypatch):
     auth_path, ledger, sent = _live_smoke_env(tmp_path, monkeypatch, register=False)
-    with pytest.raises(UnregisteredDatasetError):
+    monkeypatch.setattr(synthetic_boundary, "REVIEWED_SCOPES", frozenset(
+        s for s in synthetic_boundary.REVIEWED_SCOPES if s[0] != smoke.SMOKE_SHA256))
+    with pytest.raises(synthetic_boundary.RegistryError):
         smoke.run_live_smoke(auth_path, ledger, smoke.CONFIRMATION)
     assert sent == [] and not ledger.exists() and not auth_path.with_name(auth_path.name + ".consumed").exists()
 
