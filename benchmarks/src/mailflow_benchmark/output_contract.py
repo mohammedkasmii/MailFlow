@@ -53,6 +53,18 @@ def validate(value, schema: dict, path: str = "$") -> list[str]:
     return errors
 
 
+def provider_to_canonical(light, schema_version: str):
+    """Map a response to the lightweight provider schema onto the canonical contract.
+
+    The only difference is ``schema_version``, which the lightweight schema does not request: it is added
+    here. Nothing is renamed, defaulted or repaired; a value the model sent itself is kept (and then judged
+    by the full contract), and a non-object response is returned unchanged so it stays a visible failure.
+    """
+    if not isinstance(light, dict):
+        return light
+    return {"schema_version": schema_version, **light}
+
+
 def output_violations(label: str, inp: dict, out, schema: dict, sub_parent: dict) -> list[str]:
     """All MailFlow rules for one model output ``out`` produced for input ``inp``."""
     problems = [f"{label} {e}" for e in validate(out, schema)]

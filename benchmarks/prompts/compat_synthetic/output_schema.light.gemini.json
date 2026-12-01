@@ -1,0 +1,403 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "message_ref": {
+      "type": "string"
+    },
+    "primary_category_id": {
+      "type": "string",
+      "description": "Identifiant de la liste fournie dans les instructions."
+    },
+    "category_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Identifiant de la liste fournie dans les instructions."
+      }
+    },
+    "subcategory_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Identifiant de la liste fournie dans les instructions."
+      }
+    },
+    "intent_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Valeurs : REQUEST_EXPERTISE | REQUEST_VALIDATION | TRANSMIT_DOCUMENT | REQUEST_DOCUMENT | REQUEST_PUBLICATION | REQUEST_CORRECTION | REQUEST_STATUS | REMINDER | COMPLAINT | CANCEL | CONFIRMATION | INFORMATION | DELIVERY_FAILURE | SECURITY_NOTIFICATION | UNKNOWN"
+      }
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Valeurs : ESCALADE_DIRECTION | MULTI_RELANCE | DEADLINE_EXPLICIT | PORTAL_ANOMALY | SECURITY_INCIDENT | SENSITIVE_CONTENT | MULTI_DOSSIER | POSSIBLE_OUT_OF_ZONE | DELIVERY_INCIDENT"
+      }
+    },
+    "business_action_required": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "email_summary_fr": {
+      "type": "string"
+    },
+    "business_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "value",
+          "source"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "Valeurs : BROKER_REFERENCE | CLAIM_REFERENCE | JUDICIAL_REFERENCE | POLICY_REFERENCE | REGISTRATION | VIN | DOSSIER_REFERENCE | QUOTE_NUMBER | INVOICE_NUMBER | OTHER"
+          },
+          "value": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "description": "Valeurs : SUBJECT | CURRENT_BODY | QUOTED_HISTORY | ATTACHMENT_METADATA"
+          }
+        }
+      }
+    },
+    "urgency_facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "deadline_today_or_past",
+        "deadline_text",
+        "vehicle_immobilised",
+        "escalation_or_complaint",
+        "legal_or_judicial",
+        "signal_only_in_quoted_history"
+      ],
+      "properties": {
+        "deadline_today_or_past": {
+          "type": "object",
+          "description": "Échéance aujourd'hui ou dépassée, d'après le texte actuel",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "evidence_ids"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "deadline_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vehicle_immobilised": {
+          "type": "object",
+          "description": "Véhicule immobilisé, d'après le texte actuel",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "evidence_ids"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "escalation_or_complaint": {
+          "type": "object",
+          "description": "Réclamation formelle ou escalade, d'après le texte actuel",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "evidence_ids"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "legal_or_judicial": {
+          "type": "object",
+          "description": "Demande judiciaire ou contentieux actif, d'après le texte actuel",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "evidence_ids"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "signal_only_in_quoted_history": {
+          "type": "boolean"
+        }
+      }
+    },
+    "reminder_signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "is_reminder",
+        "reminder_count_stated"
+      ],
+      "properties": {
+        "is_reminder": {
+          "type": "object",
+          "description": "Le texte actuel est une relance",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "evidence_ids"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reminder_count_stated": {
+          "type": "object",
+          "description": "Nombre de relances écrit",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "evidence_ids"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "request_identifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "current = demande visée par le texte actuel ; superseded = déclarée remplacée ou annulée par le texte actuel ; related_historical = présente seulement dans l'historique cité. Jamais suffisants pour regrouper des demandes.",
+      "required": [
+        "current",
+        "superseded",
+        "related_historical"
+      ],
+      "properties": {
+        "current": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "superseded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "related_historical": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "document_type_candidate",
+          "basis"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "document_type_candidate": {
+            "type": "string",
+            "description": "Identifiant de la liste fournie dans les instructions."
+          },
+          "basis": {
+            "type": "string",
+            "description": "Valeurs : FILENAME_ONLY | EMAIL_TEXT"
+          }
+        }
+      }
+    },
+    "attachment_mentioned_but_missing": {
+      "type": "object",
+      "description": "Le texte annonce une pièce jointe absente",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "evidence_ids"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "document_content_analyzed": {},
+    "document_analysis_needed": {
+      "type": "object",
+      "description": "La lecture du document semble nécessaire",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "evidence_ids"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "requires_review": {
+      "type": "boolean"
+    },
+    "review_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Valeurs : AMBIGUOUS_REQUEST | MULTIPLE_REQUESTS | MULTIPLE_DOSSIERS | MISSING_CONTEXT | MISSING_ATTACHMENT | CONFLICTING_INFORMATION | SUSPECTED_INSTRUCTION_IN_EMAIL | AUTHENTICATION_CONTENT | ATTACHMENT_CONTENT_NEEDED | UNCERTAIN_CATEGORY | OTHER"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_id",
+          "source",
+          "quote"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "description": "Valeurs : SUBJECT | CURRENT_BODY | QUOTED_HISTORY | ATTACHMENT_METADATA | DOCUMENT_CONTENT"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "message_ref",
+    "primary_category_id",
+    "category_ids",
+    "subcategory_ids",
+    "intent_ids",
+    "flags",
+    "business_action_required",
+    "email_summary_fr",
+    "business_references",
+    "urgency_facts",
+    "reminder_signals",
+    "request_identifiers",
+    "attachments",
+    "attachment_mentioned_but_missing",
+    "document_content_analyzed",
+    "document_analysis_needed",
+    "requires_review",
+    "review_reasons",
+    "evidence"
+  ]
+}

@@ -129,6 +129,45 @@
     "The canonical schema title/description and schema_version value.",
     "The MailFlow priority policy (never part of the model contract)."
   ],
+  "light_schema": {
+    "file": "output_schema.light.gemini.json",
+    "reason": "Live HTTP 400 invalid_request 'too many states for serving' on output_schema.gemini.json (2026-12-01); the reviewed schema is kept unchanged as a historical artifact.",
+    "complexity_before": {
+      "enum_values": 198,
+      "pattern": 9,
+      "anyOf": 10,
+      "length_bounds": 11,
+      "item_bounds": 13,
+      "properties": 56,
+      "max_depth": 4
+    },
+    "complexity_after": {
+      "enum_values": 0,
+      "pattern": 0,
+      "anyOf": 0,
+      "length_bounds": 0,
+      "item_bounds": 0,
+      "properties": 55,
+      "max_depth": 4
+    },
+    "dropped_keywords": [
+      "pattern",
+      "minLength",
+      "maxLength",
+      "minItems",
+      "maxItems",
+      "enum",
+      "const",
+      "anyOf",
+      "$schema",
+      "$id",
+      "title"
+    ],
+    "mapping": {
+      "provider_to_canonical": "Identity on every field, plus schema_version added locally (the provider schema does not request it). No field is renamed, defaulted or repaired.",
+      "validation_after_mapping": "The mapped object is validated against the FULL contract (enums, const, patterns, lengths, item counts, required fields) and the cross-field rules; any breach is a contract_violation, never silently fixed."
+    }
+  },
   "files": [
     {
       "path": "benchmarks/prompts/compat_synthetic/contract_schema.json",
@@ -137,6 +176,10 @@
     {
       "path": "benchmarks/prompts/compat_synthetic/output_schema.gemini.json",
       "sha256": "75bf3ddef37d86ab830b2a4b19f9d5749cce188f0f9b943b42f0cfa0772469ef"
+    },
+    {
+      "path": "benchmarks/prompts/compat_synthetic/output_schema.light.gemini.json",
+      "sha256": "cc5f64fc2fff1ad906813b02a198cf8a126fcf86d4e98611c75eb27b21d1ef22"
     },
     {
       "path": "benchmarks/prompts/compat_synthetic/sub_parent.json",

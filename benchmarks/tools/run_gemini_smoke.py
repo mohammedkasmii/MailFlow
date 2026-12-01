@@ -33,7 +33,10 @@ ONE-REQUEST FREE-TIER COMPATIBILITY MODE (separately pinned):
     python -X utf8 benchmarks/tools/run_gemini_smoke.py --mock-one-request [--write]
     python -X utf8 benchmarks/tools/run_gemini_smoke.py --live-one-request --authorization ONE_AUTH.json \
         --ledger DURABLE_DIR/one_request_ledger.jsonl \
-        --confirm "RUN P45-FREE-TIER-ONE-REQUEST: ONE REQUEST TO gemini-3.5-flash-lite"
+        --confirm "RUN P45-FREE-TIER-ONE-REQUEST-LIGHT: ONE REQUEST TO gemini-3.5-flash-lite"
+- experiment P45-FREE-TIER-ONE-REQUEST-LIGHT (the earlier P45-FREE-TIER-ONE-REQUEST is consumed): the
+  LIGHTWEIGHT provider schema (compat_synthetic/output_schema.light.gemini.json) is bound, scanned, bounded,
+  reserved for and transmitted; the response is mapped to the canonical contract and fully validated locally;
 - exactly one case (the registered smoke case), exactly ONE HTTP attempt to gemini-3.5-flash-lite, thinking
   minimal, 4,096 output tokens, 60 s, zero retries, no escalation, fallback or second model, store false;
 - synthetic-only payload (benchmarks/prompts/compat_synthetic, pinned hashes): no knowledge-base content, no
@@ -103,22 +106,26 @@ PINNED_CONFIGS = [
 COMPACT_PAYLOAD_OWNER_APPROVED = False
 
 # ---- one-request free-tier compatibility mode (separately pinned) ---------------------------------------
-ONE_PLAN = ROOT / "benchmarks/prompts/phase4_5/experiments/stage1_one_request_free_tier.json"
-ONE_EXPERIMENT_ID = "P45-FREE-TIER-ONE-REQUEST"
-ONE_MODE = "free_tier_one_request_compat"
-ONE_CONFIRMATION = "RUN P45-FREE-TIER-ONE-REQUEST: ONE REQUEST TO gemini-3.5-flash-lite"
+# Successor of the consumed P45-FREE-TIER-ONE-REQUEST experiment (HTTP 400 "too many states"): same request
+# policy, but the LIGHTWEIGHT provider schema is used everywhere (bound hash, body, scan, bound, reservation,
+# transmission) and the response is mapped to the canonical contract before full local validation.
+ONE_PLAN = ROOT / "benchmarks/prompts/phase4_5/experiments/stage1_one_request_free_tier_light.json"
+ONE_EXPERIMENT_ID = "P45-FREE-TIER-ONE-REQUEST-LIGHT"
+ONE_MODE = "free_tier_one_request_compat_light"
+ONE_CONFIRMATION = "RUN P45-FREE-TIER-ONE-REQUEST-LIGHT: ONE REQUEST TO gemini-3.5-flash-lite"
+ONE_PROVIDER_SCHEMA = "output_schema.light.gemini.json"
 ONE_MODEL = "gemini-3.5-flash-lite"
 ONE_CEILING_USD = 0.05
 ONE_MAX_HTTP_ATTEMPTS = 1
 COMPAT_DIR = ROOT / "benchmarks/prompts/compat_synthetic"
 ONE_PINNED_FILES = {
     "synthetic_compat.system.md": "6d3fb6dbd4703f3d87c3c8382a29fa348d0889d2a1641db2d37908845091f8ba",
-    "output_schema.gemini.json": "75bf3ddef37d86ab830b2a4b19f9d5749cce188f0f9b943b42f0cfa0772469ef",
+    ONE_PROVIDER_SCHEMA: "cc5f64fc2fff1ad906813b02a198cf8a126fcf86d4e98611c75eb27b21d1ef22",
     "user_template.txt": "b1cf0b72b1d2de8538474f4df41756541b1e8a4066db4ba02b168ca04ae0f664",
     "contract_schema.json": "fef1b38542bce20a665de80bd182f132952c86bcf89febff4a160ef7dbc06c31",
     "sub_parent.json": "92050ef0a74a265398037bca4b41e04e95259e6c452f87725d274ba50e4898ff",
 }
-ONE_PINNED_CONFIG = {"experiment_id": "F1-LITE", "model": ONE_MODEL, "prompt_variant": "synthetic_compat",
+ONE_PINNED_CONFIG = {"experiment_id": "F1-LITE-LIGHT", "model": ONE_MODEL, "prompt_variant": "synthetic_compat",
                      "thinking_level": "minimal", "max_output_tokens": 4096, "timeout_seconds": 60, "max_retries": 0,
                      "backoff_seconds": 0.0, "repeats": 1, "escalation_model": None,
                      "escalation_thinking_level": None, "escalation_triggers": [], "price_date": "2027-01-01"}
@@ -126,7 +133,8 @@ ONE_BINDING = {  # every value an authorisation for this mode must repeat exactl
     "mode": ONE_MODE, "model": ONE_MODEL, "max_requests": 1, "max_output_tokens": 4096,
     "dataset_sha256": "81fa74c3a685ccc35b19d9a470a87ee5ed4de69dba922377128a28293753cac4",
     "system_sha256": ONE_PINNED_FILES["synthetic_compat.system.md"],
-    "schema_sha256": ONE_PINNED_FILES["output_schema.gemini.json"],
+    "schema_file": ONE_PROVIDER_SCHEMA,
+    "schema_sha256": ONE_PINNED_FILES[ONE_PROVIDER_SCHEMA],
     "user_template_sha256": ONE_PINNED_FILES["user_template.txt"],
     "contract_schema_sha256": ONE_PINNED_FILES["contract_schema.json"],
     "ceiling_usd": ONE_CEILING_USD,
@@ -163,18 +171,20 @@ def request_policy_violations(configs: list[ExperimentConfig]) -> list[str]:
     return problems
 
 
-def _texts(case: dict, config: ExperimentConfig, variants_dir: Path) -> tuple[str, str | None, str]:
+def _texts(case: dict, config: ExperimentConfig, variants_dir: Path,
+           schema_file: str = "output_schema.gemini.json") -> tuple[str, str | None, str]:
     template = (variants_dir / "user_template.txt").read_text(encoding="utf-8").rstrip("\n")
     system = (variants_dir / f"{config.prompt_variant}.system.md").read_text(encoding="utf-8")
-    schema = (variants_dir / "output_schema.gemini.json").read_text(encoding="utf-8")
+    schema = (variants_dir / schema_file).read_text(encoding="utf-8")
     user, _, _ = gate(case["case_id"], case["input"], template)
     return system, user, schema
 
 
-def worst_case_plan_usd(case: dict, configs: list[ExperimentConfig], variants_dir: Path = VARIANTS_DIR) -> list[float]:
+def worst_case_plan_usd(case: dict, configs: list[ExperimentConfig], variants_dir: Path = VARIANTS_DIR,
+                        schema_file: str = "output_schema.gemini.json") -> list[float]:
     out = []
     for c in configs:
-        system, user, schema = _texts(case, c, variants_dir)
+        system, user, schema = _texts(case, c, variants_dir, schema_file)
         if user is None:
             raise SmokeRefused("Smoke case is held by screening")
         out.append(worst_case_cost_usd(c.model, input_upper_bound(system=system, user=user, schema_json=schema),
@@ -182,11 +192,12 @@ def worst_case_plan_usd(case: dict, configs: list[ExperimentConfig], variants_di
     return out
 
 
-def evaluate(result: dict, case: dict, config: ExperimentConfig, variants_dir: Path = VARIANTS_DIR) -> dict:
+def evaluate(result: dict, case: dict, config: ExperimentConfig, variants_dir: Path = VARIANTS_DIR,
+             schema_file: str = "output_schema.gemini.json") -> dict:
     """Content-free verification of one smoke request."""
     record = result["records"][0]
     call = record["calls"][0] if record["calls"] else None
-    system, user, schema = _texts(case, config, variants_dir)
+    system, user, schema = _texts(case, config, variants_dir, schema_file)
     bound = input_upper_bound(system=system, user=user, schema_json=schema) if user else None
     usage = (call or {}).get("usage") or {}
     reported = set(usage.get("_reported", []))
@@ -206,6 +217,8 @@ def evaluate(result: dict, case: dict, config: ExperimentConfig, variants_dir: P
             and call["budget_charged_usd"] <= call["budget_reserved_usd"],
     }
     return {"experiment_id": config.experiment_id, "model": config.model, "http_status": call["http_status"] if call else None,
+            "provider_error_code": call.get("provider_error_code") if call else None,
+            "provider_error_message": call.get("provider_error_message") if call else None,
             "status": record["final_status"], "attempts": call["attempts"] if call else 0,
             "input_upper_bound_tokens": bound, "usage": {k: v for k, v in usage.items() if k != "_reported"},
             "usage_fields_reported": sorted(reported),
@@ -217,7 +230,8 @@ def evaluate(result: dict, case: dict, config: ExperimentConfig, variants_dir: P
 
 
 def run_smoke(client: GeminiInteractionsClient, dataset, configs: list[ExperimentConfig],
-              variants_dir: Path = VARIANTS_DIR, contract: dict | None = None) -> dict:
+              variants_dir: Path = VARIANTS_DIR, contract: dict | None = None,
+              provider_schema_file: str = "output_schema.gemini.json") -> dict:
     """Run the requests in order; stop at the FIRST failed compatibility check (no retry, no fallback)."""
     budget = client.budget
     if budget is None:
@@ -225,8 +239,9 @@ def run_smoke(client: GeminiInteractionsClient, dataset, configs: list[Experimen
     case = dataset.cases()[0]
     outcomes, stopped = [], None
     for config in configs:
-        result = run_benchmark(config, dataset, client, variants_dir=variants_dir, contract=contract)
-        outcome = evaluate(result, case, config, variants_dir)
+        result = run_benchmark(config, dataset, client, variants_dir=variants_dir, contract=contract,
+                               provider_schema_file=provider_schema_file)
+        outcome = evaluate(result, case, config, variants_dir, provider_schema_file)
         outcomes.append(outcome)
         if not outcome["passed"]:
             failed = sorted(k for k, ok in outcome["checks"].items() if not ok)
@@ -383,10 +398,10 @@ def one_request_body(dataset, config: ExperimentConfig, variants_dir: Path | Non
     """The exact body the client would serialise for the single case (used for the pre-send scan)."""
     variants_dir = variants_dir or COMPAT_DIR
     case = dataset.cases()[0]
-    system, user, _ = _texts(case, config, variants_dir)
+    system, user, _ = _texts(case, config, variants_dir, ONE_PROVIDER_SCHEMA)
     if user is None:
         raise SmokeRefused("Smoke case is held by screening")
-    schema = json.loads((variants_dir / "output_schema.gemini.json").read_text(encoding="utf-8"))
+    schema = json.loads((variants_dir / ONE_PROVIDER_SCHEMA).read_text(encoding="utf-8"))
     return build_request(config.model, system, user, schema, config.thinking_level, config.max_output_tokens)
 
 
@@ -437,7 +452,7 @@ def preflight_one(authorization_path: Path, ledger_path: Path, confirmation: str
     body = one_request_body(dataset, config)  # also refuses a held case
     if any(payload_findings(body).values()):
         raise SmokeRefused("The exact outbound request contains a forbidden or pending-confidentiality term")
-    if sum(worst_case_plan_usd(dataset.cases()[0], [config], COMPAT_DIR)) > ONE_CEILING_USD:
+    if sum(worst_case_plan_usd(dataset.cases()[0], [config], COMPAT_DIR, ONE_PROVIDER_SCHEMA)) > ONE_CEILING_USD:
         raise SmokeRefused("Worst-case reservation exceeds the ceiling")
     if not os.environ.get("GEMINI_API_KEY"):
         raise SmokeRefused("GEMINI_API_KEY is not set in the operator's environment")
@@ -460,7 +475,7 @@ def run_live_one_request(authorization_path: Path, ledger_path: Path, confirmati
     try:
         grant = authorise_live(auth, dataset, [config], budget, max_attempts=ONE_MAX_HTTP_ATTEMPTS)
         client = GeminiInteractionsClient(live_grant=grant)
-        report = run_smoke(client, dataset, [config], COMPAT_DIR, load_contract(COMPAT_DIR))
+        report = run_smoke(client, dataset, [config], COMPAT_DIR, load_contract(COMPAT_DIR), ONE_PROVIDER_SCHEMA)
         report.update(stage="1-free-tier-one-request", mode="live", dataset_sha256=dataset.sha256,
                       experiment_id=auth.experiment_id, authorisation_reference=auth.authorisation_reference)
         fd = os.open(report_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
@@ -486,6 +501,13 @@ def synthetic_expected(expected: dict) -> dict:
     return out
 
 
+def light_response(expected: dict) -> dict:
+    """What a correct response to the lightweight schema looks like: neutral ids, no schema_version."""
+    out = synthetic_expected(expected)
+    out.pop("schema_version", None)
+    return out
+
+
 def mock_run_one_request(workdir: Path, respond=None, dataset=None,
                          ceiling: float | None = None) -> tuple[dict, list[dict]]:
     """Offline run of the exact one-request mode. Returns the report and every request the mock received
@@ -496,7 +518,7 @@ def mock_run_one_request(workdir: Path, respond=None, dataset=None,
     usage = {"total_input_tokens": 6_500, "total_output_tokens": 900, "total_thought_tokens": 120, "total_tokens": 7_520}
     if respond is None:
         case = dataset.cases()[0]
-        canned = synthetic_expected(case["expected"]) if "expected" in case else {}
+        canned = light_response(case["expected"]) if "expected" in case else {}
         respond = lambda r: httpx.Response(200, json={  # noqa: E731
             "id": "mock-interaction", "status": "completed", "usage": usage,
             "steps": [{"type": "model_output", "content": [{"type": "text", "text": json.dumps(canned)}]}]})
@@ -513,7 +535,7 @@ def mock_run_one_request(workdir: Path, respond=None, dataset=None,
                           clock=lambda: "mock-time", mode="new") as budget:
         client = GeminiInteractionsClient(transport=httpx.MockTransport(handle), budget=budget,
                                           api_key_env=MOCK_KEY_ENV, clock=lambda: next(ticks), sleep=lambda s: None)
-        report = run_smoke(client, dataset, [config], COMPAT_DIR, load_contract(COMPAT_DIR))
+        report = run_smoke(client, dataset, [config], COMPAT_DIR, load_contract(COMPAT_DIR), ONE_PROVIDER_SCHEMA)
     report.update(stage="1-free-tier-one-request", mode="mock (no network)", dataset_sha256=dataset.sha256,
                   request_policy_violations=request_policy_violations([config]))
     return report, captured
@@ -528,7 +550,7 @@ def _safe_error(exc: BaseException) -> str:
     return f"{type(exc).__name__} (details withheld)"
 
 
-ONE_REPORT_DIR = ROOT / "benchmarks/reports/free_tier_one_request"
+ONE_REPORT_DIR = ROOT / "benchmarks/reports/free_tier_one_request_light"  # the consumed run's files stay as they are
 
 
 def main() -> int:

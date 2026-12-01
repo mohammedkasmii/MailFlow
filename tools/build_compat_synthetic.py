@@ -20,6 +20,13 @@ What is built (deterministic, stdlib only, nothing derived from knowledge-base p
 - ``sub_parent.json``: neutral subcategory → category map (same counts as the canonical taxonomy).
 - ``synthetic_compat.system.md``: authored generic instructions; no taxonomy names or definitions.
 - ``user_template.txt``: byte copy of the Phase 4.5 template (generic wrapper text).
+- ``output_schema.light.gemini.json`` (added after the live HTTP 400 "too many states for serving"): the
+  provider-facing LIGHTWEIGHT schema. Same fields, nesting, types and required lists as the canonical
+  contract, but NO enum, const, pattern, length or item-count constraint and no anyOf (nullable fields use
+  a type array, as documented). ``schema_version`` is not requested; MailFlow adds it locally. Allowed
+  values of generic vocabularies are stated in short field descriptions; identifier lists stay in the
+  instructions. It contains no identifier at all, so the same file suits synthetic and canonical runs.
+  Every constraint it drops is still enforced locally by the full contract (see LIGHT_MAPPING).
 - ``MANIFEST.json``: hashes, sources, retained vocabulary, scan results and what this test does NOT validate.
 Canonical ids, the production taxonomy, the frozen datasets and the Phase 4.5 variants are NOT modified.
 """
@@ -90,6 +97,71 @@ Tu reçois UN e-mail fictif. Ce test vérifie uniquement le format de sortie str
 - `business_action_required` = `null` exige la raison `MISSING_CONTEXT` ou `AMBIGUOUS_REQUEST`, sauf si la seule intention est `TRANSMIT_DOCUMENT`.
 - `email_summary_fr` : une ou deux phrases factuelles en français, sans rien d'absent du texte.
 """
+
+
+LIGHT_DROPPED_KEYWORDS = ("pattern", "minLength", "maxLength", "minItems", "maxItems", "enum", "const", "anyOf",
+                          "$schema", "$id", "title")
+LIGHT_ID_PREFIXES = ("CAT_", "SUB_", "DOC_")
+LIGHT_MAPPING = {
+    "provider_to_canonical": "Identity on every field, plus schema_version added locally (the provider schema does "
+                             "not request it). No field is renamed, defaulted or repaired.",
+    "validation_after_mapping": "The mapped object is validated against the FULL contract (enums, const, patterns, "
+                                "lengths, item counts, required fields) and the cross-field rules; any breach is a "
+                                "contract_violation, never silently fixed.",
+}
+
+
+def light_schema(full: dict) -> dict:
+    """Provider-facing lightweight schema derived from a full contract schema (no grammar-heavy keywords)."""
+    def walk(node):
+        if isinstance(node, list):
+            return [walk(x) for x in node]
+        if not isinstance(node, dict):
+            return node
+        out = {}
+        enum = node.get("enum")
+        for k, v in node.items():
+            if k in LIGHT_DROPPED_KEYWORDS:
+                continue
+            if k == "properties":
+                out[k] = {name: walk(child) for name, child in v.items() if name != "schema_version"}
+            elif k == "required":
+                out[k] = [name for name in v if name != "schema_version"]
+            else:
+                out[k] = walk(v)
+        if enum is not None:
+            out.setdefault("type", "string")
+            if all(isinstance(x, str) and x.startswith(LIGHT_ID_PREFIXES) for x in enum):
+                out["description"] = "Identifiant de la liste fournie dans les instructions."
+            else:
+                out["description"] = "Valeurs : " + " | ".join(enum)
+        return out
+    light = walk(full)
+    light.pop("description", None)
+    return light
+
+
+def complexity(schema: dict) -> dict:
+    """Counts of the features Google names as causes of 'too many states' (no official state count exists)."""
+    counts = {"enum_values": 0, "pattern": 0, "anyOf": 0, "length_bounds": 0, "item_bounds": 0, "properties": 0,
+              "max_depth": 0}
+
+    def walk(node, depth):
+        if isinstance(node, dict):
+            counts["max_depth"] = max(counts["max_depth"], depth)
+            counts["enum_values"] += len(node.get("enum", []))
+            counts["pattern"] += "pattern" in node
+            counts["anyOf"] += "anyOf" in node
+            counts["length_bounds"] += sum(k in node for k in ("minLength", "maxLength"))
+            counts["item_bounds"] += sum(k in node for k in ("minItems", "maxItems"))
+            counts["properties"] += len(node.get("properties", {}))
+            for k, v in node.items():
+                walk(v, depth + (k in ("properties", "items")))
+        elif isinstance(node, list):
+            for v in node:
+                walk(v, depth)
+    walk(schema, 0)
+    return counts
 
 
 def sha(data: bytes) -> str:
@@ -202,6 +274,7 @@ def build() -> dict[str, str]:
     out = {
         "synthetic_compat.system.md": system,
         "output_schema.gemini.json": json.dumps(api, ensure_ascii=False, indent=2) + "\n",
+        "output_schema.light.gemini.json": json.dumps(light_schema(full), ensure_ascii=False, indent=2) + "\n",
         "contract_schema.json": json.dumps(full, ensure_ascii=False, indent=2) + "\n",
         "sub_parent.json": json.dumps(sub_parent, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         "user_template.txt": read(SRC_TEMPLATE).decode("utf-8"),
@@ -224,6 +297,13 @@ def build() -> dict[str, str]:
                                                         "product/process words", "domains"]},
         "retained_vocabulary_in_schema": retained_vocabulary(api),
         "not_validated_by_this_test": NOT_VALIDATED,
+        "light_schema": {
+            "file": "output_schema.light.gemini.json",
+            "reason": "Live HTTP 400 invalid_request 'too many states for serving' on output_schema.gemini.json "
+                      "(2026-12-01); the reviewed schema is kept unchanged as a historical artifact.",
+            "complexity_before": complexity(api), "complexity_after": complexity(light_schema(full)),
+            "dropped_keywords": list(LIGHT_DROPPED_KEYWORDS), "mapping": LIGHT_MAPPING,
+        },
         "files": [{"path": f"benchmarks/prompts/compat_synthetic/{n}", "sha256": sha(t.encode("utf-8"))}
                   for n, t in sorted(out.items())],
     }

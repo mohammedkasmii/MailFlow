@@ -34,9 +34,14 @@ def fake_key(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", FAKE_KEY)
 
 
+ORIGINAL_SCHEMA_SHA256 = "75bf3ddef37d86ab830b2a4b19f9d5749cce188f0f9b943b42f0cfa0772469ef"  # historical, live-rejected
+LIGHT_SCHEMA_SHA256 = "cc5f64fc2fff1ad906813b02a198cf8a126fcf86d4e98611c75eb27b21d1ef22"
+
+
 def _canned():
+    """A correct response to the lightweight schema (neutral ids, no schema_version)."""
     case = json.loads(SMOKE_CASE.read_text(encoding="utf-8"))["cases"][0]
-    return smoke.synthetic_expected(case["expected_output"])
+    return smoke.light_response(case["expected_output"])
 
 
 def _ok(payload, usage=USAGE):
@@ -118,7 +123,7 @@ def test_mock_success_inspects_the_request_actually_sent(tmp_path):
     for absent in ("tools", "previous_interaction_id", "background", "stream", "agent", "temperature"):
         assert absent not in body and absent not in body["generation_config"]
     system = (smoke.COMPAT_DIR / "synthetic_compat.system.md").read_text(encoding="utf-8")
-    schema = json.loads((smoke.COMPAT_DIR / "output_schema.gemini.json").read_text(encoding="utf-8"))
+    schema = json.loads((smoke.COMPAT_DIR / smoke.ONE_PROVIDER_SCHEMA).read_text(encoding="utf-8"))
     assert body["system_instruction"] == system and body["response_format"] == {
         "type": "text", "mime_type": "application/json", "schema": schema}
     assert '"message_ref": "SMOKE-01"' in body["input"] and "<email_non_fiable>" in body["input"]
@@ -133,7 +138,7 @@ def test_mock_success_inspects_the_request_actually_sent(tmp_path):
 def test_mock_failures_stop_after_exactly_one_request(tmp_path, kind):
     report, captured = smoke.mock_run_one_request(tmp_path, respond=FAILURES[kind])
     assert len(captured) == 1 and report["requests_sent"] == 1  # 429/500/timeout are never retried
-    assert report["stopped"].startswith("F1-LITE failed") and not report["all_passed"]
+    assert report["stopped"].startswith("F1-LITE-LIGHT failed") and not report["all_passed"]
     text = json.dumps(report, ensure_ascii=False)
     assert FAKE_KEY not in text and "veuillez trouver" not in text  # content-free
 
@@ -162,7 +167,9 @@ def test_reservation_uses_paid_prices_even_on_the_free_tier():
     upper = input_upper_bound(system=body["system_instruction"], user=body["input"],
                               schema_json=adapter_mod.schema_text(body["response_format"]["schema"]))
     worst = worst_case_cost_usd(LITE, upper, 4096)
-    assert worst == pytest.approx((upper * 0.30 + 4096 * 2.50) / 1e6) and round(worst, 7) == 0.0263305
+    assert adapter_mod.schema_text(body["response_format"]["schema"]).encode("utf-8") == \
+        (smoke.COMPAT_DIR / smoke.ONE_PROVIDER_SCHEMA).read_bytes()  # bound computed on the bytes actually sent
+    assert worst == pytest.approx((upper * 0.30 + 4096 * 2.50) / 1e6) and round(worst, 7) == 0.021511
     assert worst <= smoke.ONE_CEILING_USD
 
 
@@ -296,7 +303,7 @@ def test_a_forbidden_term_in_the_exact_outbound_request_is_refused(tmp_path, mon
     auth_path, ledger, sent = _live_env(tmp_path, monkeypatch)
     real = smoke.one_request_body
 
-    def leaky(dataset, config, variants_dir=None):
+    def leaky(dataset, config, variants_dir=None):  # noqa: D401
         body = real(dataset, config, variants_dir)
         body["system_instruction"] += " Procédure HIFAD."
         return body
@@ -328,3 +335,57 @@ def test_errors_never_print_foreign_exception_messages():
     assert smoke._safe_error(RuntimeError("Bonjour, veuillez trouver ci-joint le devis")) == \
         "RuntimeError (details withheld)"
     assert smoke._safe_error(smoke.SmokeRefused("Ledger path must be absolute")).endswith("Ledger path must be absolute")
+
+
+# ===================================================================== lightweight schema, end to end (Codex NO-GO fix)
+def test_live_one_request_entry_point_transmits_only_the_bound_lightweight_schema(tmp_path, monkeypatch):
+    """Through the real run_live_one_request: the light schema is sent and the original never is, its hash is the
+    bound one, exactly one request, and a complete valid response maps to the canonical contract."""
+    light_file = smoke.COMPAT_DIR / smoke.ONE_PROVIDER_SCHEMA
+    original = json.loads((smoke.COMPAT_DIR / "output_schema.gemini.json").read_text(encoding="utf-8"))
+    light = json.loads(light_file.read_text(encoding="utf-8"))
+    assert hashlib.sha256(light_file.read_bytes()).hexdigest() == LIGHT_SCHEMA_SHA256
+    assert smoke.ONE_BINDING["schema_sha256"] == LIGHT_SCHEMA_SHA256 != ORIGINAL_SCHEMA_SHA256
+    assert smoke.ONE_BINDING["schema_file"] == "output_schema.light.gemini.json"
+    assert smoke.ONE_EXPERIMENT_ID == "P45-FREE-TIER-ONE-REQUEST-LIGHT"
+
+    auth_path, ledger, sent = _live_env(tmp_path, monkeypatch)
+    report = smoke.run_live_one_request(auth_path, ledger, smoke.ONE_CONFIRMATION)
+    assert len(sent) == 1 and report["requests_sent"] == 1
+    schema_sent = sent[0]["response_format"]["schema"]
+    assert schema_sent == light and schema_sent != original
+    sent_bytes = adapter_mod.schema_text(schema_sent).encode("utf-8")
+    assert hashlib.sha256(sent_bytes).hexdigest() == LIGHT_SCHEMA_SHA256
+    assert "pattern" not in json.dumps(sent[0]) and "anyOf" not in json.dumps(sent[0])
+    outcome = report["outcomes"][0]
+    assert report["all_passed"] and outcome["status"] == "valid" and outcome["checks"]["local_contract_valid"]
+    assert outcome["input_upper_bound_tokens"] == smoke.input_upper_bound(
+        system=sent[0]["system_instruction"], user=sent[0]["input"], schema_json=sent_bytes.decode("utf-8"))
+    assert inspect_ledger(ledger)["event_counts"]["reserve"] == 1
+
+
+def test_live_one_request_invalid_canonical_value_remains_a_validation_failure(tmp_path, monkeypatch):
+    bad = dict(_canned(), primary_category_id="CAT_UNKNOWN")  # fine for the light schema, invalid canonically
+    auth_path, ledger, sent = _live_env(tmp_path, monkeypatch, respond=lambda r: _ok(bad))
+    report = smoke.run_live_one_request(auth_path, ledger, smoke.ONE_CONFIRMATION)
+    assert len(sent) == 1 and report["requests_sent"] == 1 and not report["all_passed"]
+    assert report["outcomes"][0]["status"] == "contract_violation"
+    assert report["outcomes"][0]["checks"]["local_contract_valid"] is False
+    assert report["outcomes"][0]["checks"]["request_accepted"] is True
+
+
+def test_authorisation_bound_to_the_original_schema_is_refused(tmp_path, monkeypatch):
+    auth_path, ledger, sent = _live_env(tmp_path, monkeypatch, binding_overrides={
+        "schema_sha256": ORIGINAL_SCHEMA_SHA256, "schema_file": "output_schema.gemini.json"})
+    with pytest.raises(smoke.SmokeRefused, match="bound"):
+        smoke.run_live_one_request(auth_path, ledger, smoke.ONE_CONFIRMATION)
+    assert sent == []
+
+
+def test_consumed_experiment_identity_cannot_authorise_the_light_experiment(tmp_path, monkeypatch):
+    auth_path, ledger, sent = _live_env(tmp_path, monkeypatch, auth_overrides={"experiment_id": "P45-FREE-TIER-ONE-REQUEST"})
+    with pytest.raises(smoke.SmokeRefused):
+        smoke.run_live_one_request(auth_path, ledger, smoke.ONE_CONFIRMATION)
+    with pytest.raises(smoke.SmokeRefused, match="confirmation"):
+        smoke.run_live_one_request(auth_path, ledger, "RUN P45-FREE-TIER-ONE-REQUEST: ONE REQUEST TO gemini-3.5-flash-lite")
+    assert sent == []

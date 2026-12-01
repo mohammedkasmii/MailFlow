@@ -18,7 +18,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from ..output_contract import output_violations
+from ..output_contract import output_violations, provider_to_canonical
 from ..security_candidate import BLOCKING_RULES, scan_outbound_text, screen_authentication
 from ..synthetic_boundary import SyntheticRegistry
 from .adapter import GeminiInteractionsClient, ModelCall
@@ -96,9 +96,12 @@ def load_contract(contract_dir: Path) -> dict:
             "sub_parent": json.loads((contract_dir / "sub_parent.json").read_text(encoding="utf-8"))}
 
 
+LIGHT_SCHEMA_FILE = "output_schema.light.gemini.json"
+
+
 def run_benchmark(config: ExperimentConfig, dataset, client: GeminiInteractionsClient, *,
                   budget: ExperimentBudget | None = None, variants_dir: Path = VARIANTS_DIR,
-                  contract: dict | None = None) -> dict:
+                  contract: dict | None = None, provider_schema_file: str = "output_schema.gemini.json") -> dict:
     """Run one configuration. ``dataset``: VerifiedDataset (required live) or a case list (mock only).
 
     Spending is charged by the client itself (live: the grant's budget; offline: the budget given to the
@@ -108,8 +111,9 @@ def run_benchmark(config: ExperimentConfig, dataset, client: GeminiInteractionsC
     budget = client.budget
     system = (variants_dir / f"{config.prompt_variant}.system.md").read_text(encoding="utf-8")
     template = (variants_dir / "user_template.txt").read_text(encoding="utf-8").rstrip("\n")
-    schema_text = (variants_dir / "output_schema.gemini.json").read_text(encoding="utf-8")
+    schema_text = (variants_dir / provider_schema_file).read_text(encoding="utf-8")
     api_schema = json.loads(schema_text)
+    light = provider_schema_file == LIGHT_SCHEMA_FILE  # response must be mapped to the canonical contract
     if contract is None:  # canonical MailFlow contract (default, unchanged)
         full_schema = json.loads(FULL_SCHEMA.read_text(encoding="utf-8"))
         tax = json.loads((ROOT / "knowledge-base/taxonomy.json").read_text(encoding="utf-8"))
@@ -149,6 +153,8 @@ def run_benchmark(config: ExperimentConfig, dataset, client: GeminiInteractionsC
                     plan.append((config.escalation_model, config.escalation_thinking_level))
                 model, level = plan[index]
                 call = one_call(model, level, user, f"{request_id}-{index}")
+                if light and call.parsed is not None:
+                    call.parsed = provider_to_canonical(call.parsed, _contract_version(full_schema))
                 if call.status in ("not_run_budget", "not_run_attempt_limit"):
                     stopped = True
                     if index == 0:
@@ -171,6 +177,8 @@ def run_benchmark(config: ExperimentConfig, dataset, client: GeminiInteractionsC
                     "budget_charged_usd": round(call.charged_usd, 8) if call.charged_usd is not None else None,
                     "budget_reconciled": list(call.reconciled) if call.reserved_usd is not None else None,
                     "interaction_id_present": call.interaction_id is not None,
+                    "provider_error_code": call.provider_error_code,
+                    "provider_error_message": call.provider_error_message,
                     "violation_count": len(violations), "escalated": index == 1})
                 if call.parsed is None:
                     record.update(final_status=call.status, final_output=None, violations=[])
@@ -223,6 +231,11 @@ def simulate_escalation(primary: dict, fallback: dict, triggers: tuple[str, ...]
     return {"config": {"simulated_escalation": True, "primary": primary["config"]["experiment_id"],
                        "fallback": fallback["config"]["experiment_id"], "triggers": list(triggers)},
             "escalated_records": escalated, "records": records}
+
+
+def _contract_version(full_schema: dict) -> str:
+    version = full_schema["properties"]["schema_version"]
+    return version["const"] if "const" in version else version["enum"][0]
 
 
 def run_experiment(configs: list[ExperimentConfig], dataset, client: GeminiInteractionsClient, *,

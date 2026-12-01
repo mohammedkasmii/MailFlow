@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from dataclasses import dataclass, field
 
@@ -36,6 +37,41 @@ RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 
 class LiveCallsDisabled(RuntimeError):
     """Raised when a client would reach the network without explicit authorisation."""
+
+
+PROVIDER_MESSAGE_LIMIT = 300
+_REDACTIONS = (
+    (re.compile(r"AIza[0-9A-Za-z_\-]{20,}"), "[REDACTED_KEY]"),
+    (re.compile(r"(?i)\bbearer\s+\S+"), "Bearer [REDACTED]"),
+    (re.compile(r"(?i)(bearer|x-goog-api-key|api[_-]?key|authorization)\s*[:=]\s*\S+"), r"\1=[REDACTED]"),
+    (re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"), "[REDACTED_EMAIL]"),
+    (re.compile(r"\"[^\"]{41,}\"|'[^']{41,}'"), '"[REDACTED_TEXT]"'),  # long quoted fragments may echo input
+)
+
+
+def sanitize_provider_text(text, secrets=(), limit: int = PROVIDER_MESSAGE_LIMIT) -> str | None:
+    """Content-safe provider error text: control characters removed, whitespace collapsed, secrets, key-like
+    tokens, e-mail addresses and long quoted fragments redacted, then truncated to ``limit`` characters."""
+    if text is None:
+        return None
+    text = " ".join(re.sub(r"[\x00-\x1f\x7f]", " ", str(text)).split())
+    for secret in secrets:
+        if secret:
+            text = text.replace(secret, "[REDACTED_KEY]")
+    for pattern, replacement in _REDACTIONS:
+        text = pattern.sub(replacement, text)
+    return text if len(text) <= limit else text[:limit - 1] + "…"
+
+
+def provider_error(payload, secrets=()) -> tuple[str | None, str | None]:
+    """(code, message) from a provider error body: ``{"error": {"code"|"status", "message"}}`` or flat.
+    The raw body is never returned or stored."""
+    if not isinstance(payload, dict):
+        return None, None
+    err = payload.get("error") if isinstance(payload.get("error"), dict) else payload
+    code = err.get("code") if err.get("code") not in (None, "") else err.get("status")
+    return (sanitize_provider_text(code, secrets, 60) if code is not None else None,
+            sanitize_provider_text(err.get("message"), secrets))
 
 
 def schema_text(schema: dict) -> str:
@@ -56,6 +92,8 @@ class ModelCall:
     interaction_id: str | None = None
     budget_refused: bool = False
     attempt_limited: bool = False
+    provider_error_code: str | None = None     # sanitised, length-limited (see sanitize_provider_text)
+    provider_error_message: str | None = None
     reserved_usd: float | None = None     # None = no budget attached (offline only)
     charged_usd: float | None = None
     reconciled: list = field(default_factory=list)
@@ -187,6 +225,7 @@ class GeminiInteractionsClient:
             self._sent += 1
             result.attempts = attempt + 1
             result.usage, result.interaction_id, result.parsed = {}, None, None
+            result.provider_error_code = result.provider_error_message = None
             retry = False
             try:
                 response = self._http.post(self._endpoint, headers=self._headers, json=body, timeout=timeout_seconds)
@@ -201,6 +240,12 @@ class GeminiInteractionsClient:
                 else:
                     result.status = "http_error"
                     retry = response.status_code in RETRY_STATUSES
+                    try:  # never reuse ``body``: it is the request sent again on a retry
+                        error_payload = response.json()
+                    except ValueError:
+                        error_payload = None
+                    result.provider_error_code, result.provider_error_message = provider_error(
+                        error_payload, (self._headers["x-goog-api-key"],))
             if budget is not None:
                 charged, ok = budget.settle(reservation_id=reservation_id, model=model,
                                             http_status=result.http_status, status=result.status,

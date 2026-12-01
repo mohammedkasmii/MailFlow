@@ -10,6 +10,8 @@
 
 **Safety snapshot (before any edit):** `C:\Users\hp\MailFlow-safety-snapshots\MailFlow-pre-freetier-onerequest-20261201T1528Z.tar.gz` (sidecar `OK`).
 
+> **Active experiment (current):** `P45-FREE-TIER-ONE-REQUEST-LIGHT`, with the lightweight provider schema. Use the authorisation template and commands in **§9** only. The experiment `P45-FREE-TIER-ONE-REQUEST` (§7) is **consumed**: it ran once and received HTTP 400. Its authorisation, marker and ledger are kept as historical records.
+
 **Recommendation: GO for exactly one fictional free-tier request, conditional on Codex approving these changes.** Owner decisions are needed only for the two-request mode (§3.4).
 
 ## 1. Files changed and why
@@ -198,7 +200,9 @@ The schema shape (`anyOf` nullables, 9 `pattern` keywords) is exactly what this 
 - the documentation examples also send an `Api-Revision` header, which the adapter does not;
 - the documentation prefers `type` arrays to `anyOf`.
 
-## 7. Future operator command (one-request mode)
+## 7. Historical operator command: consumed experiment `P45-FREE-TIER-ONE-REQUEST` (do not use)
+
+> Kept for the record. This authorisation was consumed on 1 December 2026 (HTTP 400 "too many states for serving"). The current implementation refuses this template and this confirmation phrase (tested). For the active experiment, use **§9**.
 
 All preflight conditions are satisfied offline, except two: a real key in the operator's shell, and a signed authorisation file. Run this **only after Codex approves these changes and the owner authorises the request.**
 
@@ -250,3 +254,96 @@ The content-free report is written to `ONE_REQUEST_LIVE_REPORT.json` next to the
 6. **Two-request mode.** Fail-closed pending the owner's confidentiality decisions (§3.4).
 
 **Recommendation:** **GO** for exactly one fictional free-tier request in the one-request mode, **after** Codex reviews the actual changes. **NO-GO** for the two-request compact mode until the owner's confidentiality decisions are recorded.
+
+## Addendum: lightweight schema integration (after the live HTTP 400)
+
+**Date:** 1 December 2026 · **Status:** offline only; not committed; pending Codex review.
+
+**What happened.** The consumed experiment `P45-FREE-TIER-ONE-REQUEST` received HTTP 400 `invalid_request`: "too many states for serving". A standalone diagnostic with the lightweight schema (`compat_synthetic/output_schema.light.gemini.json`, SHA-256 `cc5f64fc…d1ef22`) returned HTTP 200.
+
+**New experiment.** `P45-FREE-TIER-ONE-REQUEST-LIGHT`:
+- plan file: `stage1_one_request_free_tier_light.json`;
+- confirmation phrase: `RUN P45-FREE-TIER-ONE-REQUEST-LIGHT: ONE REQUEST TO gemini-3.5-flash-lite`.
+
+It uses the lightweight schema in every step:
+1. the authorisation binding (`schema_file`, `schema_sha256`);
+2. preflight pins;
+3. outbound body construction and the confidentiality scan;
+4. the input bound and the reservation ($0.021511 at paid prices; ceiling $0.05);
+5. transmission;
+6. mapping to the canonical contract (`schema_version` added), followed by full local validation.
+
+**Unchanged.**
+- Model `gemini-3.5-flash-lite`, the Interactions API, `thinking_level: minimal`, 4,096 output tokens, one attempt, zero retries, and every security and budget control.
+- The original schema, the consumed authorisation, its ledger and its mock evidence.
+
+**Production-data restriction (Codex note).** Provider-error sanitisation redacts keys, bearer and authorisation values, e-mail addresses and long *quoted* fragments. Unquoted input text echoed by the provider could still remain in the stored, 300-character-limited message. Until this is addressed, live runs that store provider errors are limited to **fictional content only**. That is the case for this experiment.
+
+## 9. Active operator procedure: `P45-FREE-TIER-ONE-REQUEST-LIGHT`
+
+**Pinned values (from the implementation):**
+
+| Item | Value |
+|---|---|
+| Experiment ID | `P45-FREE-TIER-ONE-REQUEST-LIGHT` |
+| Mode | `free_tier_one_request_compat_light` |
+| Model | `gemini-3.5-flash-lite`, thinking `minimal`, `max_output_tokens` 4,096, timeout 60 s |
+| Requests | Exactly 1 HTTP attempt, 0 retries, no fallback |
+| Provider schema | `benchmarks/prompts/compat_synthetic/output_schema.light.gemini.json`, SHA-256 `cc5f64fc2fff1ad906813b02a198cf8a126fcf86d4e98611c75eb27b21d1ef22` |
+| Input upper bound | 37,570 tokens |
+| Reserved cost (paid-price worst case) | $0.021511 |
+| Authorisation ceiling | $0.05 |
+| Confirmation phrase | `RUN P45-FREE-TIER-ONE-REQUEST-LIGHT: ONE REQUEST TO gemini-3.5-flash-lite` |
+
+**Authorisation file.** Create a **new** file at `C:\Users\hp\MailFlow-authorisations\free_tier_one_request_light_authorisation.json`, outside the repository; never reuse the consumed one. Fill in the angle-bracket fields only:
+
+```json
+{
+  "experiment_id": "P45-FREE-TIER-ONE-REQUEST-LIGHT",
+  "ceiling_usd": 0.05,
+  "authorised_by": "<owner>",
+  "authorisation_reference": "<written approval reference>",
+  "dataset_sha256": "81fa74c3a685ccc35b19d9a470a87ee5ed4de69dba922377128a28293753cac4",
+  "allowed_models": ["gemini-3.5-flash-lite"],
+  "valid_until": "<YYYY-MM-DD>",
+  "binding": {
+    "mode": "free_tier_one_request_compat_light",
+    "model": "gemini-3.5-flash-lite",
+    "max_requests": 1,
+    "max_output_tokens": 4096,
+    "dataset_sha256": "81fa74c3a685ccc35b19d9a470a87ee5ed4de69dba922377128a28293753cac4",
+    "system_sha256": "6d3fb6dbd4703f3d87c3c8382a29fa348d0889d2a1641db2d37908845091f8ba",
+    "schema_file": "output_schema.light.gemini.json",
+    "schema_sha256": "cc5f64fc2fff1ad906813b02a198cf8a126fcf86d4e98611c75eb27b21d1ef22",
+    "user_template_sha256": "b1cf0b72b1d2de8538474f4df41756541b1e8a4066db4ba02b168ca04ae0f664",
+    "contract_schema_sha256": "fef1b38542bce20a665de80bd182f132952c86bcf89febff4a160ef7dbc06c31",
+    "ceiling_usd": 0.05
+  }
+}
+```
+
+**Commands** (PowerShell, from `C:\Users\hp\Desktop\MailFlow`). The ledger file must not exist yet; the tool creates it. The key is typed into a hidden prompt: it is never printed, stored in a file or recorded in history.
+
+```powershell
+$secure = Read-Host -Prompt "Gemini API key (input hidden)" -AsSecureString
+$env:GEMINI_API_KEY = (New-Object System.Net.NetworkCredential('', $secure)).Password
+Remove-Variable secure
+uv run --offline python -X utf8 benchmarks/tools/run_gemini_smoke.py --live-one-request `
+  --authorization C:\Users\hp\MailFlow-authorisations\free_tier_one_request_light_authorisation.json `
+  --ledger C:\Users\hp\MailFlow-ledgers\P45-FREE-TIER-ONE-REQUEST-LIGHT\one_request_ledger.jsonl `
+  --confirm "RUN P45-FREE-TIER-ONE-REQUEST-LIGHT: ONE REQUEST TO gemini-3.5-flash-lite"
+Remove-Item Env:GEMINI_API_KEY
+uv run --offline python -X utf8 benchmarks/tools/run_gemini_smoke.py --inspect-ledger C:\Users\hp\MailFlow-ledgers\P45-FREE-TIER-ONE-REQUEST-LIGHT\one_request_ledger.jsonl
+```
+
+**Exit codes:**
+
+| Code | Meaning |
+|---|---|
+| 0 | All checks passed |
+| 1 | The request ran but a check failed (stopped; no second request) |
+| 2 | Refused before or while starting |
+
+**Output.** The content-free report goes to `ONE_REQUEST_LIVE_REPORT.json`, next to the ledger. It contains the HTTP status, the sanitised provider error, the checks, the usage, the latency, and the estimated and reserved cost.
+
+**If anything is unexpected:** stop, keep the marker, ledger and lock, and never re-run.
