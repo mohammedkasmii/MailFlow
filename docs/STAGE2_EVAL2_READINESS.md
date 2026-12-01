@@ -120,7 +120,9 @@ Model summaries are withheld (count kept). Failed and unexecuted cases stay in t
 | Worst-case reservation | $0.0272893 per request; **$1.089511 for all 40** |
 | Authorisation ceiling | **$1.1** (≥ the worst-case total, checked at preflight). Application-side safeguard, not an invoice cap |
 
-## 6. Authorisation template and operator commands
+## 6. Authorisation template and operator commands (consumed, do not use)
+
+> `P45-STAGE2-EVAL2-LITE` was executed once on 1 December 2026 (40 requests). Its authorisation is consumed, and its ledger and `EVAL2_LIVE_REPORT.json` are kept. The current procedure is §8 (MailFlow V1 pilot).
 
 **Use only after** your prompt review, Codex approval and the application of `benchmarks/reports/stage2_eval2/PROPOSED_EVAL2_REGISTRATION.patch`.
 
@@ -174,3 +176,88 @@ The full content-free report is written to `EVAL2_LIVE_REPORT.json`, next to the
 2. **Codex review** of EVAL2 0.2.0, the runner and the registration patch. Then the patch is applied, which is a deliberate, reviewed edit.
 3. **Provider-error sanitisation** may retain unquoted input text (restriction recorded earlier). Acceptable here because all content is fictional.
 4. **Results stay directional:** 40 synthetic cases, 13 provisional labels and low per-category support.
+
+## 8. Active operator procedure: MailFlow V1 pilot `P45-V1-PILOT-8`
+
+**Use only after** your confidentiality approval of `benchmarks/prompts/v1_sanitized/compact_v1.system.md` and Codex's review.
+
+**Scope:**
+- 8 pinned fictional cases from the registered EVAL2 dataset (`EVAL2-01, EVAL2-04, EVAL2-08, EVAL2-10, EVAL2-12, EVAL2-15, EVAL2-17, EVAL2-34`); no new registration.
+- `gemini-3.5-flash-lite`, thinking `minimal`, 1 attempt per case, 0 retries, requests started 5.1 s apart.
+- The 12-field V1 schema, `output_schema.v1.gemini.json`.
+- Deadlines resolved against the pinned fictional message date `2026-12-01T09:00:00+01:00`.
+- Application-side ceiling $0.25; worst-case reservation $0.169 for the 8 requests.
+
+**Authorisation file:** a new file at `C:\Users\hp\MailFlow-authorisations\v1_pilot_8_authorisation.json`. Fill in the angle-bracket fields only.
+
+```json
+{
+  "experiment_id": "P45-V1-PILOT-8",
+  "ceiling_usd": 0.25,
+  "authorised_by": "<owner>",
+  "authorisation_reference": "<written approval reference>",
+  "dataset_sha256": "31e3fe08990be3de8be47643ad2be9e5cbb17f97f023a411e3e99cd5929dba9d",
+  "allowed_models": ["gemini-3.5-flash-lite"],
+  "valid_until": "<YYYY-MM-DD>",
+  "binding": {
+    "mode": "v1_pilot_8",
+    "model": "gemini-3.5-flash-lite",
+    "max_requests": 8,
+    "case_ids": [
+      "EVAL2-01",
+      "EVAL2-04",
+      "EVAL2-08",
+      "EVAL2-10",
+      "EVAL2-12",
+      "EVAL2-15",
+      "EVAL2-17",
+      "EVAL2-34"
+    ],
+    "max_output_tokens": 4096,
+    "dataset_sha256": "31e3fe08990be3de8be47643ad2be9e5cbb17f97f023a411e3e99cd5929dba9d",
+    "system_sha256": "6fdb8d9ca198404c77ef5fae065577279680e051e3c355c12b640d85c9758ba0",
+    "schema_file": "output_schema.v1.gemini.json",
+    "schema_sha256": "d929a812f3073d2a51b98a8abe48f8ab21b8c2f9c89ed15a4b94056b70b8f099",
+    "user_template_sha256": "b1cf0b72b1d2de8538474f4df41756541b1e8a4066db4ba02b168ca04ae0f664",
+    "id_mapping_sha256": "a9fa69ad5ce42b06eb2b6a07a1e2f33e139d1f41815db6e9949eb52f3b35ea05",
+    "record_version": "mailflow-v1-record/0.1.0",
+    "message_datetime": "2026-12-01T09:00:00+01:00",
+    "min_interval_seconds": 5.1,
+    "ceiling_usd": 0.25
+  }
+}
+```
+
+**Commands** (PowerShell, from `C:\Users\hp\Desktop\MailFlow`, with a free-tier key):
+
+```powershell
+$secure = Read-Host -Prompt "Gemini API key (input hidden)" -AsSecureString
+$env:GEMINI_API_KEY = (New-Object System.Net.NetworkCredential('', $secure)).Password
+Remove-Variable secure
+uv run --offline python -X utf8 benchmarks/tools/run_gemini_v1.py --live `
+  --authorization C:\Users\hp\MailFlow-authorisations\v1_pilot_8_authorisation.json `
+  --ledger C:\Users\hp\MailFlow-ledgers\P45-V1-PILOT-8\v1_pilot_ledger.jsonl `
+  --confirm "RUN P45-V1-PILOT-8: 8 REQUESTS TO gemini-3.5-flash-lite"
+Remove-Item Env:GEMINI_API_KEY
+uv run --offline python -X utf8 benchmarks/tools/run_gemini_smoke.py --inspect-ledger C:\Users\hp\MailFlow-ledgers\P45-V1-PILOT-8\v1_pilot_ledger.jsonl
+```
+
+**Output.** The report goes to `V1_PILOT_LIVE_REPORT.json`, next to the ledger.
+
+**Exit codes:**
+
+| Code | Meaning |
+|---|---|
+| 0 | All pilot gates passed |
+| 1 | The run completed but a gate failed |
+| 2 | Refused or stopped before completion |
+
+**Gates** (preliminary development gates, not production acceptance):
+- contract-valid ≥ 7/8;
+- 0 provider schema rejections;
+- primary correct ≥ 7/8;
+- no unflagged miss of Devis, Arrêt de valeur or Accord irrévocable, or of an actionable request;
+- no P1 whose basis lacks a quote both located in the current text and explicitly supporting the fact;
+- a complete report.
+
+**If anything is unexpected:** stop, keep the marker, ledger and lock, and never re-run.

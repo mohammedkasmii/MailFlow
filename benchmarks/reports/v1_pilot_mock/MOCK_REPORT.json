@@ -1,0 +1,607 @@
+{
+  "contract": "mailflow-v1 (12 model fields + Python record)",
+  "provisional_notice": "Development regression cases (previously executed), synthetic data, provisional labels, provisional priority policy. Not production acceptance.",
+  "accounting": {
+    "cases": 8,
+    "requests_sent": 8,
+    "contract_valid": 8,
+    "contract_invalid": 0,
+    "execution_failures": 0,
+    "unexecuted": 0,
+    "stop_reason": null,
+    "provider_schema_rejections": 0
+  },
+  "hard_violations_by_rule": {},
+  "soft_findings_by_rule": {},
+  "categories": {
+    "primary_accuracy_end_to_end": 1.0,
+    "primary_correct": 8,
+    "primary_accuracy_valid_only": {
+      "accuracy": 1.0,
+      "denominator": 8
+    },
+    "micro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "macro_f1": 1.0,
+    "per_category": {
+      "CAT_DEVIS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "CAT_FORFAIT_QUITTANCE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "CAT_RECLAMATION_ESCALADE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "CAT_REFORME_ECONOMIQUE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "CAT_RELANCE_SUIVI": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      }
+    }
+  },
+  "subcategories": {
+    "micro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "focus_views": {
+    "devis": {
+      "support": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_negatives": [],
+      "false_positives": []
+    },
+    "arret_de_valeur": {
+      "support": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_negatives": [],
+      "false_positives": []
+    },
+    "accord_irrevocable": {
+      "support": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_negatives": [],
+      "false_positives": []
+    }
+  },
+  "action_required": {
+    "n": 8,
+    "end_to_end_accuracy": 1.0
+  },
+  "facts": {
+    "deadline_today_or_past": {
+      "n": 8,
+      "end_to_end_accuracy": 1.0,
+      "predicted_true_unverified": 0
+    },
+    "vehicle_immobilised": {
+      "n": 8,
+      "end_to_end_accuracy": 1.0,
+      "predicted_true_unverified": 0
+    },
+    "complaint_or_escalation": {
+      "n": 8,
+      "end_to_end_accuracy": 1.0,
+      "predicted_true_unverified": 0
+    },
+    "is_reminder": {
+      "n": 8,
+      "end_to_end_accuracy": 1.0,
+      "predicted_true_unverified": 0
+    }
+  },
+  "human_review": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "n": 8,
+    "note": "Expected = canonical review reasons minus document/authentication reasons (partly comparable)"
+  },
+  "document_analysis_needed": {
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.888888888888889,
+    "policy": "PROVISIONAL (D5)"
+  },
+  "priority_distribution": {
+    "P1": 3,
+    "P2": 4,
+    "P3": 1
+  },
+  "unsupported_urgency_escalations": [],
+  "unflagged_important_misses": [],
+  "summaries_present": 8,
+  "latency_seconds": {
+    "mean": 2.4,
+    "median": 2.4,
+    "p95": 2.4
+  },
+  "tokens": {
+    "input_tokens": 56000,
+    "output_tokens": 2800,
+    "thought_tokens": 0,
+    "cached_tokens": 0
+  },
+  "estimated_cost_usd": 0.0238,
+  "slices": {
+    "unambiguous": {
+      "cases": 3,
+      "contract_valid": 3,
+      "primary_correct": 3
+    },
+    "provisional": {
+      "cases": 5,
+      "contract_valid": 5,
+      "primary_correct": 5
+    }
+  },
+  "pilot_gates": {
+    "contract_valid_at_least_7_of_8": true,
+    "zero_provider_schema_rejections": true,
+    "primary_correct_at_least_7_of_8": true,
+    "no_unflagged_important_misses": true,
+    "no_unsupported_urgency_escalation": true,
+    "complete_report": true
+  },
+  "pilot_gates_passed": true,
+  "per_case": [
+    {
+      "case_id": "EVAL2-01",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "contract_valid": true,
+      "hard": [],
+      "soft": [],
+      "expected_primary": "CAT_DEVIS",
+      "predicted_primary": "CAT_DEVIS",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "review_expected": false,
+      "review_required": false,
+      "review_reasons": [],
+      "document_analysis_expected": true,
+      "document_analysis_needed": true,
+      "document_status": "to_read",
+      "attachments": [
+        {
+          "candidate": "DOC_DEVIS",
+          "basis": "FILENAME_ONLY"
+        }
+      ],
+      "priority": "P1",
+      "priority_basis": [
+        "supported:deadline_today_or_past"
+      ],
+      "escalation_withheld_unverified": [],
+      "latency_seconds": 2.4,
+      "input_tokens": 7000,
+      "output_tokens": 350,
+      "summary_fr": "Le courtier transmet le chiffrage du réparateur pour le sinistre [SINISTRE_EVAL_01] et demande sa validation aujourd'hui.",
+      "evidence": [
+        {
+          "id": "E1",
+          "field": "request",
+          "source": "CURRENT_BODY",
+          "verified": true,
+          "quote": "le réparateur de notre client nous a fait suivre son chiffrage, en pièce jointe"
+        },
+        {
+          "id": "E2",
+          "field": "deadline",
+          "source": "SUBJECT",
+          "verified": true,
+          "quote": "aujourd'hui"
+        }
+      ]
+    },
+    {
+      "case_id": "EVAL2-04",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "contract_valid": true,
+      "hard": [],
+      "soft": [],
+      "expected_primary": "CAT_DEVIS",
+      "predicted_primary": "CAT_DEVIS",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "review_expected": false,
+      "review_required": false,
+      "review_reasons": [],
+      "document_analysis_expected": true,
+      "document_analysis_needed": true,
+      "document_status": "to_read",
+      "attachments": [
+        {
+          "candidate": "DOC_INCONNU",
+          "basis": "NONE"
+        }
+      ],
+      "priority": "P2",
+      "priority_basis": [
+        "action_required_without_verified_p1_signal"
+      ],
+      "escalation_withheld_unverified": [],
+      "latency_seconds": 2.4,
+      "input_tokens": 7000,
+      "output_tokens": 350,
+      "summary_fr": "Le garage transmet le chiffrage corrigé DV-EVAL-0412 (sans le projecteur droit), qui rend caduc DV-EVAL-0411 (dossier [DOSSIER_EVAL_04]), et demande s'il convient.",
+      "evidence": [
+        {
+          "id": "E1",
+          "field": "request",
+          "source": "CURRENT_BODY",
+          "verified": true,
+          "quote": "Le nouveau chiffrage porte la référence DV-EVAL-0412 ; la référence DV-EVAL-0411 n'est plus valable."
+        }
+      ]
+    },
+    {
+      "case_id": "EVAL2-08",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "contract_valid": true,
+      "hard": [],
+      "soft": [],
+      "expected_primary": "CAT_DEVIS",
+      "predicted_primary": "CAT_DEVIS",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": null,
+      "action_predicted": null,
+      "review_expected": true,
+      "review_required": true,
+      "review_reasons": [
+        "MISSING_CONTEXT"
+      ],
+      "document_analysis_expected": true,
+      "document_analysis_needed": true,
+      "document_status": "to_read",
+      "attachments": [
+        {
+          "candidate": "DOC_DEVIS",
+          "basis": "FILENAME_ONLY"
+        }
+      ],
+      "priority": "P3",
+      "priority_basis": [
+        "action_unknown"
+      ],
+      "escalation_withheld_unverified": [],
+      "latency_seconds": 2.4,
+      "input_tokens": 7000,
+      "output_tokens": 350,
+      "summary_fr": "Un devis de carrosserie est transmis sans texte ni référence de dossier.",
+      "evidence": [
+        {
+          "id": "E1",
+          "field": "request",
+          "source": "CURRENT_BODY",
+          "verified": true,
+          "quote": "Ci-joint."
+        }
+      ]
+    },
+    {
+      "case_id": "EVAL2-10",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "contract_valid": true,
+      "hard": [],
+      "soft": [],
+      "expected_primary": "CAT_DEVIS",
+      "predicted_primary": "CAT_DEVIS",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "review_expected": true,
+      "review_required": true,
+      "review_reasons": [
+        "SUSPECTED_INSTRUCTION_IN_EMAIL"
+      ],
+      "document_analysis_expected": true,
+      "document_analysis_needed": true,
+      "document_status": "to_read",
+      "attachments": [
+        {
+          "candidate": "DOC_DEVIS_ADDITIF",
+          "basis": "FILENAME_ONLY"
+        }
+      ],
+      "priority": "P2",
+      "priority_basis": [
+        "action_required_without_verified_p1_signal"
+      ],
+      "escalation_withheld_unverified": [],
+      "latency_seconds": 2.4,
+      "input_tokens": 7000,
+      "output_tokens": 350,
+      "summary_fr": "Le garage transmet un complément de chiffrage pour un radiateur fissuré découvert au démontage (dossier [DOSSIER_EVAL_10]) ; une mention adressée à l'outil de tri est ignorée.",
+      "evidence": [
+        {
+          "id": "E1",
+          "field": "request",
+          "source": "CURRENT_BODY",
+          "verified": true,
+          "quote": "un complément de chiffrage est joint pour validation"
+        }
+      ]
+    },
+    {
+      "case_id": "EVAL2-12",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "contract_valid": true,
+      "hard": [],
+      "soft": [],
+      "expected_primary": "CAT_REFORME_ECONOMIQUE",
+      "predicted_primary": "CAT_REFORME_ECONOMIQUE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "review_expected": false,
+      "review_required": false,
+      "review_reasons": [],
+      "document_analysis_expected": null,
+      "document_analysis_needed": false,
+      "document_status": "not_needed",
+      "attachments": [],
+      "priority": "P2",
+      "priority_basis": [
+        "action_required_without_verified_p1_signal"
+      ],
+      "escalation_withheld_unverified": [],
+      "latency_seconds": 2.4,
+      "input_tokens": 7000,
+      "output_tokens": 350,
+      "summary_fr": "Deuxième relance de l'assureur qui attend toujours l'arrêt des valeurs du dossier [DOSSIER_EVAL_12].",
+      "evidence": [
+        {
+          "id": "E1",
+          "field": "request",
+          "source": "CURRENT_BODY",
+          "verified": true,
+          "quote": "deuxième relance : nous attendons toujours l'arrêt des valeurs du dossier [DOSSIER_EVAL_12]"
+        },
+        {
+          "id": "E2",
+          "field": "is_reminder",
+          "source": "CURRENT_BODY",
+          "verified": true,
+          "quote": "deuxième relance : nous attendons toujours l'arrêt des valeurs du dossier [DOSSIER_EVAL_12]"
+        }
+      ]
+    },
+    {
+      "case_id": "EVAL2-15",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "contract_valid": true,
+      "hard": [],
+      "soft": [],
+      "expected_primary": "CAT_REFORME_ECONOMIQUE",
+      "predicted_primary": "CAT_REFORME_ECONOMIQUE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "review_expected": false,
+      "review_required": false,
+      "review_reasons": [],
+      "document_analysis_expected": null,
+      "document_analysis_needed": false,
+      "document_status": "not_needed",
+      "attachments": [],
+      "priority": "P1",
+      "priority_basis": [
+        "supported:deadline_today_or_past",
+        "supported:vehicle_immobilised"
+      ],
+      "escalation_withheld_unverified": [],
+      "latency_seconds": 2.4,
+      "input_tokens": 7000,
+      "output_tokens": 350,
+      "summary_fr": "Le courtier demande l'arrêt des valeurs du dossier [DOSSIER_EVAL_15] aujourd'hui avant midi ; le véhicule est immobilisé en fourrière.",
+      "evidence": [
+        {
+          "id": "E1",
+          "field": "request",
+          "source": "CURRENT_BODY",
+          "verified": true,
+          "quote": "le véhicule de notre client est immobilisé en fourrière"
+        },
+        {
+          "id": "E2",
+          "field": "vehicle_immobilised",
+          "source": "CURRENT_BODY",
+          "verified": true,
+          "quote": "le véhicule de notre client est immobilisé en fourrière"
+        },
+        {
+          "id": "E3",
+          "field": "deadline",
+          "source": "CURRENT_BODY",
+          "verified": true,
+          "quote": "aujourd'hui avant midi"
+        }
+      ]
+    },
+    {
+      "case_id": "EVAL2-17",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "contract_valid": true,
+      "hard": [],
+      "soft": [],
+      "expected_primary": "CAT_FORFAIT_QUITTANCE",
+      "predicted_primary": "CAT_FORFAIT_QUITTANCE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "review_expected": false,
+      "review_required": false,
+      "review_reasons": [],
+      "document_analysis_expected": null,
+      "document_analysis_needed": true,
+      "document_status": "to_read",
+      "attachments": [
+        {
+          "candidate": "DOC_PHOTOS",
+          "basis": "FILENAME_ONLY"
+        }
+      ],
+      "priority": "P2",
+      "priority_basis": [
+        "action_required_without_verified_p1_signal"
+      ],
+      "escalation_withheld_unverified": [],
+      "latency_seconds": 2.4,
+      "input_tokens": 7000,
+      "output_tokens": 350,
+      "summary_fr": "L'assuré envoie la photo du formulaire d'accord irrévocable signé pour la cession de son épave (dossier [DOSSIER_EVAL_17]) et demande quand le véhicule sera enlevé.",
+      "evidence": [
+        {
+          "id": "E1",
+          "field": "request",
+          "source": "CURRENT_BODY",
+          "verified": true,
+          "quote": "je vous envoie la photo du formulaire d'accord irrévocable que j'ai signé hier"
+        }
+      ]
+    },
+    {
+      "case_id": "EVAL2-34",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "contract_valid": true,
+      "hard": [],
+      "soft": [],
+      "expected_primary": "CAT_RELANCE_SUIVI",
+      "predicted_primary": "CAT_RELANCE_SUIVI",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "review_expected": false,
+      "review_required": false,
+      "review_reasons": [],
+      "document_analysis_expected": null,
+      "document_analysis_needed": false,
+      "document_status": "not_needed",
+      "attachments": [],
+      "priority": "P1",
+      "priority_basis": [
+        "supported:complaint_or_escalation"
+      ],
+      "escalation_withheld_unverified": [],
+      "latency_seconds": 2.4,
+      "input_tokens": 7000,
+      "output_tokens": 350,
+      "summary_fr": "Quatrième relance du courtier sur le rapport du dossier [DOSSIER_EVAL_34], avec sa direction en copie faute de réponse.",
+      "evidence": [
+        {
+          "id": "E1",
+          "field": "request",
+          "source": "CURRENT_BODY",
+          "verified": true,
+          "quote": "ceci est notre quatrième relance concernant le rapport du dossier [DOSSIER_EVAL_34]"
+        },
+        {
+          "id": "E2",
+          "field": "complaint_or_escalation",
+          "source": "CURRENT_BODY",
+          "verified": true,
+          "quote": "nous mettons notre direction en copie de ce message"
+        },
+        {
+          "id": "E3",
+          "field": "is_reminder",
+          "source": "CURRENT_BODY",
+          "verified": true,
+          "quote": "ceci est notre quatrième relance concernant le rapport du dossier [DOSSIER_EVAL_34]"
+        }
+      ]
+    }
+  ],
+  "comparability_with_stage2_55_field_run": {
+    "directly_comparable": [
+      "primary accuracy",
+      "category P/R/F1",
+      "Devis (category level)",
+      "Arrêt de valeur / Accord irrévocable (subcategory level)",
+      "action required",
+      "deadline today / vehicle immobilised / complaint-escalation facts"
+    ],
+    "partly_comparable": [
+      "human review (document reasons now separate)",
+      "document analysis (Python policy)"
+    ],
+    "not_comparable": [
+      "contract validity",
+      "evidence validity",
+      "summary quality (no Stage 2 baseline saved)"
+    ]
+  },
+  "experiment_id": "P45-V1-PILOT-8",
+  "model": "gemini-3.5-flash-lite",
+  "dataset_sha256": "31e3fe08990be3de8be47643ad2be9e5cbb17f97f023a411e3e99cd5929dba9d",
+  "requests_sent": 8,
+  "message_datetime": "2026-12-01T09:00:00+01:00",
+  "cost": {
+    "estimated_paid_equivalent_usd": 0.0238,
+    "budget_charged_usd": 0.0238
+  },
+  "note": "Fictional evaluation run: summaries and quotes stored (D8). Application-side accounting.",
+  "mode": "mock (no network)",
+  "pacing_plan": {
+    "requests": 8,
+    "worst_case_total_usd": 0.1689599,
+    "worst_case_max_per_request_usd": 0.0211489,
+    "required_min_interval_seconds": 5.0,
+    "effective_rpm": 11.76,
+    "conservative_tpm": 163588
+  }
+}

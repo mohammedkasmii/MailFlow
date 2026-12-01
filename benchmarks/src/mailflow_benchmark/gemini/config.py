@@ -12,7 +12,8 @@ from .pricing import MODELS
 # (benchmarks/prompts/compat_synthetic; no knowledge-base content, neutral ids).
 # "compact_sanitized": compact prompt with pending-confidentiality terms replaced (Stage 2 EVAL2 benchmark,
 # benchmarks/prompts/eval2_sanitized).
-VARIANTS = ("minimal", "compact", "complete", "synthetic_compat", "compact_sanitized")
+# "compact_v1": MailFlow V1 12-field classification prompt (benchmarks/prompts/v1_sanitized).
+VARIANTS = ("minimal", "compact", "complete", "synthetic_compat", "compact_sanitized", "compact_v1")
 ESCALATION_TRIGGERS = frozenset({"invalid_output", "contract_violation", "uncertain_category", "ambiguous_request",
                                  "missing_context", "action_unknown"})
 

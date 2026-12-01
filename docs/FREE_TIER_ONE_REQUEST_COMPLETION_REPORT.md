@@ -279,7 +279,9 @@ It uses the lightweight schema in every step:
 
 **Production-data restriction (Codex note).** Provider-error sanitisation redacts keys, bearer and authorisation values, e-mail addresses and long *quoted* fragments. Unquoted input text echoed by the provider could still remain in the stored, 300-character-limited message. Until this is addressed, live runs that store provider errors are limited to **fictional content only**. That is the case for this experiment.
 
-## 9. Active operator procedure: `P45-FREE-TIER-ONE-REQUEST-LIGHT`
+## 9. Historical operator procedure: `P45-FREE-TIER-ONE-REQUEST-LIGHT` (consumed, do not use)
+
+> Executed once on 1 December 2026 (HTTP 200, all checks passed). Its authorisation is consumed and its ledger is kept. The current procedure is the V1 pilot in [STAGE2_EVAL2_READINESS.md](STAGE2_EVAL2_READINESS.md) §8.
 
 **Pinned values (from the implementation):**
 

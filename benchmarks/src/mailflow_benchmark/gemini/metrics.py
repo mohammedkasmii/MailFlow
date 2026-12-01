@@ -243,3 +243,185 @@ def stage2_report(result: dict, cases: list[dict], label_status: dict[str, str],
                             "p95": _percentile(latencies, 0.95)},
         "per_case": table,
     }
+
+
+# ---- MailFlow V1 contract report (12-field model output + Python record) -------------------------------------
+def v1_report(result: dict, cases: list[dict], records_v1: dict[str, dict], label_status: dict[str, str], *,
+              fictional: bool = False) -> dict:
+    """Official V1 measures: only contract-valid records earn credit (invalid, failed and unexecuted cases are wrong
+    end to end). Hard violations and soft findings are reported separately as rule codes (no values). Summaries and
+    quotes appear only when ``fictional`` (decision D8)."""
+    from collections import Counter
+
+    from ..v1_contract import expected_v1
+    exp = {c["case_id"]: expected_v1(c["expected"]) for c in cases}
+    records = result["records"]
+    ids = [r["case_id"] for r in records]
+    rec = {cid: records_v1[cid] for cid in ids}
+    ok = {cid: rec[cid]["contract"]["valid"] for cid in ids}
+    cls = {cid: (rec[cid]["classification"] or {}) if ok[cid] else {} for cid in ids}
+
+    def as_set(value):
+        return {x for x in value if isinstance(x, str)} if isinstance(value, list) else set()
+
+    statuses = [r["final_status"] for r in records]
+    calls = [c for r in records for c in r["calls"]]
+    accounting = {
+        "cases": len(records), "requests_sent": sum(c["attempts"] for c in calls),
+        "contract_valid": sum(ok.values()), "contract_invalid": statuses.count("contract_violation"),
+        "execution_failures": sum(bool(r["calls"]) and r["final_status"] not in ("valid", "contract_violation")
+                                  for r in records),
+        "unexecuted": sum(not r["calls"] for r in records), "stop_reason": result.get("stop_reason"),
+        "provider_schema_rejections": sum(c.get("http_status") == 400 for c in calls),
+    }
+    hard_codes = Counter(code.split(":")[0] for cid in ids for code in rec[cid]["contract"]["hard_violations"])
+    soft_codes = Counter(code.split(":")[0] for cid in ids for code in rec[cid]["contract"]["soft_findings"])
+
+    primary_hits = sum(cls[c].get("primary_category_id") == exp[c]["primary_category_id"] for c in ids)
+    labels = sorted({x for c in ids for x in exp[c]["category_ids"]}
+                    | {x for c in ids for x in as_set(cls[c].get("category_ids"))})
+    counts = {lbl: [0, 0, 0] for lbl in labels}
+    for c in ids:
+        e, p = set(exp[c]["category_ids"]), as_set(cls[c].get("category_ids"))
+        for lbl in labels:
+            counts[lbl][0] += lbl in e and lbl in p
+            counts[lbl][1] += lbl not in e and lbl in p
+            counts[lbl][2] += lbl in e and lbl not in p
+    per_cat = {lbl: dict(zip(("precision", "recall", "f1"), _prf(*v)), support=v[0] + v[2]) for lbl, v in counts.items()}
+    tp, fp, fn = (sum(v[i] for v in counts.values()) for i in range(3))
+    supported = [v["f1"] for v in per_cat.values() if v["support"] and v["f1"] is not None]
+    stp = sfp = sfn = 0
+    for c in ids:
+        e, p = set(exp[c]["subcategory_ids"]), as_set(cls[c].get("subcategory_ids"))
+        stp, sfp, sfn = stp + len(e & p), sfp + len(p - e), sfn + len(e - p)
+
+    views = {}
+    for name, field, label in (("devis", "category_ids", "CAT_DEVIS"),
+                               ("arret_de_valeur", "subcategory_ids", "SUB_ARRET_VALEURS"),
+                               ("accord_irrevocable", "subcategory_ids", "SUB_LETTRE_IRREVOCABLE_EPAVE")):
+        e = {c for c in ids if label in exp[c][field]}
+        p = {c for c in ids if label in as_set(cls[c].get(field))}
+        pr, rc, f1 = _prf(len(e & p), len(p - e), len(e - p))
+        views[name] = {"support": len(e), "precision": pr, "recall": rc, "f1": f1,
+                       "false_negatives": sorted(e - p), "false_positives": sorted(p - e)}
+
+    def accuracy(pairs):
+        return {"n": len(pairs), "end_to_end_accuracy": sum(a == b for a, b in pairs) / len(pairs) if pairs else None}
+
+    facts = {}
+    for fact in ("deadline_today_or_past", "vehicle_immobilised", "complaint_or_escalation", "is_reminder"):
+        pred = {c: rec[c]["facts"][fact]["predicted"] if ok[c] else "invalid" for c in ids}
+        facts[fact] = {**accuracy([(exp[c][fact], pred[c]) for c in ids]),
+                       "predicted_true_unverified": sum(ok[c] and rec[c]["facts"][fact]["predicted"] is True
+                                                        and rec[c]["facts"][fact]["confirmed"] is not True for c in ids)}
+    review_pairs = [(exp[c]["review_required"], rec[c]["review"]["required"]) for c in ids]
+    rp, rr, rf = _prf(sum(a and b for a, b in review_pairs), sum((not a) and b for a, b in review_pairs),
+                      sum(a and not b for a, b in review_pairs))
+    doc_pairs = [(exp[c]["document_analysis_needed"] is True, rec[c]["document_analysis"]["needed"] is True) for c in ids]
+    dp, dr, df = _prf(sum(a and b for a, b in doc_pairs), sum((not a) and b for a, b in doc_pairs),
+                      sum(a and not b for a, b in doc_pairs))
+
+    def expected_p1(c):
+        e = exp[c]
+        return ((e["action_required"] is True and (e["deadline_today_or_past"] is True or e["vehicle_immobilised"] is True))
+                or e["complaint_or_escalation"] is True)
+
+    def p1_basis_supported(c):
+        """The ACTUAL basis used for P1: every cited fact must be confirmed with explicit support."""
+        facts_used = [b.split(":", 1)[1] for b in rec[c]["priority"]["basis"] if b.startswith("supported:")]
+        return bool(facts_used) and all(rec[c]["facts"][f]["support"] == "supported"
+                                        and rec[c]["facts"][f]["confirmed"] is True for f in facts_used)
+
+    unsupported_p1 = sorted(c for c in ids if rec[c]["priority"]["level"] == "P1"
+                            and not (p1_basis_supported(c) and expected_p1(c)))
+    important = {c for c in ids if exp[c]["action_required"] is True
+                 and ({"CAT_DEVIS"} & set(exp[c]["category_ids"])
+                      or {"SUB_ARRET_VALEURS", "SUB_LETTRE_IRREVOCABLE_EPAVE"} & set(exp[c]["subcategory_ids"])
+                      or expected_p1(c))}
+    # offline evaluation only: expected labels are never given to the model or the production classifier
+    focus_fn = {c for v in views.values() for c in v["false_negatives"]}
+    unflagged_misses = sorted(c for c in important if not rec[c]["review"]["required"]
+                              and (cls[c].get("action_required") is False or rec[c]["priority"]["level"] in (None, "P4")
+                                   or c in focus_fn))
+    latencies = [c["latency_seconds"] for c in calls]
+    table = []
+    for r in records:
+        c, rv = r["case_id"], rec[r["case_id"]]
+        call = r["calls"][0] if r["calls"] else {}
+        row = {"case_id": c, "label_status": label_status.get(c, "unknown"), "final_status": r["final_status"],
+               "contract_valid": ok[c], "hard": rv["contract"]["hard_violations"], "soft": rv["contract"]["soft_findings"],
+               "expected_primary": exp[c]["primary_category_id"], "predicted_primary": cls[c].get("primary_category_id"),
+               "primary_ok": cls[c].get("primary_category_id") == exp[c]["primary_category_id"],
+               "categories_exact": ok[c] and as_set(cls[c].get("category_ids")) == set(exp[c]["category_ids"]),
+               "subcategories_exact": ok[c] and as_set(cls[c].get("subcategory_ids")) == set(exp[c]["subcategory_ids"]),
+               "action_expected": exp[c]["action_required"], "action_predicted": cls[c].get("action_required", "invalid"),
+               "review_expected": exp[c]["review_required"], "review_required": rv["review"]["required"],
+               "review_reasons": rv["review"]["reasons"],
+               "document_analysis_expected": exp[c]["document_analysis_needed"],
+               "document_analysis_needed": rv["document_analysis"]["needed"],
+               "document_status": rv["document_analysis"]["status"],
+               "attachments": [{"candidate": i["document_type_candidate"], "basis": i["candidate_basis"]}
+                               for i in rv["attachments"]["items"]],
+               "priority": rv["priority"]["level"], "priority_basis": rv["priority"]["basis"],
+               "escalation_withheld_unverified": rv["priority"]["escalation_withheld_unverified"],
+               "latency_seconds": call.get("latency_seconds"),
+               "input_tokens": (call.get("usage") or {}).get("input_tokens"),
+               "output_tokens": (call.get("usage") or {}).get("output_tokens")}
+        if fictional:
+            row["summary_fr"] = rv.get("summary_fr")
+            row["evidence"] = [{k: e.get(k) for k in ("id", "field", "source", "verified", "quote")} for e in rv["evidence"]]
+        table.append(row)
+    n = len(ids)
+    slices = {}
+    for name in ("unambiguous", "provisional"):
+        sub = [c for c in ids if label_status.get(c) == name]
+        slices[name] = {"cases": len(sub), "contract_valid": sum(ok[c] for c in sub),
+                        "primary_correct": sum(cls[c].get("primary_category_id") == exp[c]["primary_category_id"]
+                                               for c in sub)}
+    gates = {
+        "contract_valid_at_least_7_of_8": accounting["contract_valid"] >= 7,
+        "zero_provider_schema_rejections": accounting["provider_schema_rejections"] == 0,
+        "primary_correct_at_least_7_of_8": primary_hits >= 7,
+        "no_unflagged_important_misses": not unflagged_misses,
+        "no_unsupported_urgency_escalation": not unsupported_p1,
+        "complete_report": True,
+    }
+    return {
+        "contract": "mailflow-v1 (12 model fields + Python record)",
+        "provisional_notice": "Development regression cases (previously executed), synthetic data, provisional labels, "
+                              "provisional priority policy. Not production acceptance.",
+        "accounting": accounting,
+        "hard_violations_by_rule": dict(sorted(hard_codes.items())),
+        "soft_findings_by_rule": dict(sorted(soft_codes.items())),
+        "categories": {"primary_accuracy_end_to_end": primary_hits / n if n else None, "primary_correct": primary_hits,
+                       "primary_accuracy_valid_only": {"accuracy": (primary_hits / accounting["contract_valid"])
+                                                       if accounting["contract_valid"] else None,
+                                                       "denominator": accounting["contract_valid"]},
+                       "micro": dict(zip(("precision", "recall", "f1"), _prf(tp, fp, fn))),
+                       "macro_f1": sum(supported) / len(supported) if supported else None, "per_category": per_cat},
+        "subcategories": {"micro": dict(zip(("precision", "recall", "f1"), _prf(stp, sfp, sfn)))},
+        "focus_views": views,
+        "action_required": accuracy([(exp[c]["action_required"], cls[c].get("action_required", "invalid")) for c in ids]),
+        "facts": facts,
+        "human_review": {"precision": rp, "recall": rr, "f1": rf, "n": n,
+                         "note": "Expected = canonical review reasons minus document/authentication reasons (partly comparable)"},
+        "document_analysis_needed": {"precision": dp, "recall": dr, "f1": df, "policy": "PROVISIONAL (D5)"},
+        "priority_distribution": dict(Counter(str(rec[c]["priority"]["level"]) for c in ids)),
+        "unsupported_urgency_escalations": unsupported_p1,
+        "unflagged_important_misses": unflagged_misses,
+        "summaries_present": sum(rec[c]["summary_present"] for c in ids),
+        "latency_seconds": {"mean": sum(latencies) / len(latencies) if latencies else None,
+                            "median": median(latencies) if latencies else None, "p95": _percentile(latencies, 0.95)},
+        "tokens": {k: sum((c.get("usage") or {}).get(k, 0) for c in calls)
+                   for k in ("input_tokens", "output_tokens", "thought_tokens", "cached_tokens")},
+        "estimated_cost_usd": round(sum(c["cost_usd_estimated"] or 0.0 for c in calls), 8),
+        "slices": slices, "pilot_gates": gates, "pilot_gates_passed": all(gates.values()),
+        "per_case": table,
+        "comparability_with_stage2_55_field_run": {
+            "directly_comparable": ["primary accuracy", "category P/R/F1", "Devis (category level)",
+                                    "Arrêt de valeur / Accord irrévocable (subcategory level)", "action required",
+                                    "deadline today / vehicle immobilised / complaint-escalation facts"],
+            "partly_comparable": ["human review (document reasons now separate)", "document analysis (Python policy)"],
+            "not_comparable": ["contract validity", "evidence validity", "summary quality (no Stage 2 baseline saved)"],
+        },
+    }

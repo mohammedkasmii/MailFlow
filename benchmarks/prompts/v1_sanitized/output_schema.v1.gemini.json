@@ -1,0 +1,153 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "primary_category_id",
+    "category_ids",
+    "subcategory_ids",
+    "summary_fr",
+    "action_required",
+    "requested_actions",
+    "request_quote",
+    "deadline",
+    "vehicle_immobilised",
+    "complaint_or_escalation",
+    "is_reminder",
+    "review_reasons"
+  ],
+  "properties": {
+    "primary_category_id": {
+      "type": "string",
+      "description": "Identifiant CAT_ de la liste des instructions."
+    },
+    "category_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "subcategory_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary_fr": {
+      "type": "string"
+    },
+    "action_required": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "requested_actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Valeurs : REQUEST_EXPERTISE | REQUEST_VALIDATION | TRANSMIT_DOCUMENT | REQUEST_DOCUMENT | REQUEST_PUBLICATION | REQUEST_CORRECTION | REQUEST_STATUS | REMINDER | COMPLAINT | CANCEL | CONFIRMATION | INFORMATION | DELIVERY_FAILURE | SECURITY_NOTIFICATION | UNKNOWN"
+      }
+    },
+    "request_quote": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "deadline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "today_or_past",
+        "text"
+      ],
+      "properties": {
+        "today_or_past": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "vehicle_immobilised": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "quote"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "quote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "complaint_or_escalation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "quote"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "quote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "is_reminder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "quote"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "quote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "review_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Valeurs : AMBIGUOUS_REQUEST | MULTIPLE_REQUESTS | MULTIPLE_DOSSIERS | MISSING_CONTEXT | MISSING_ATTACHMENT | CONFLICTING_INFORMATION | SUSPECTED_INSTRUCTION_IN_EMAIL | UNCERTAIN_CATEGORY | ATTACHMENT_CONTENT_NEEDED"
+      }
+    }
+  }
+}

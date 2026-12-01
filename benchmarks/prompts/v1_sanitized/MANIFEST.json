@@ -1,0 +1,78 @@
+{
+  "purpose": "MailFlow V1 12-field classification prompt for the fictional free-tier pilot. Requires the owner's confidentiality approval before transmission.",
+  "generator": "tools/build_v1_prompt.py",
+  "sources": {
+    "benchmarks/prompts/eval2_sanitized/compact_sanitized.system.md": "e742af493f434a0b7ffaa0e1c1dfc1ca60d8c094f6f392a0a41fae4d06beb10e",
+    "benchmarks/prompts/eval2_sanitized/user_template.txt": "b1cf0b72b1d2de8538474f4df41756541b1e8a4066db4ba02b168ca04ae0f664",
+    "benchmarks/prompts/eval2_sanitized/id_mapping.json": "a9fa69ad5ce42b06eb2b6a07a1e2f33e139d1f41815db6e9949eb52f3b35ea05"
+  },
+  "kept_sections": [
+    "Rôle",
+    "Classification",
+    "Action requise",
+    "Résumé",
+    "Vues de la référente",
+    "Taxonomie (19 catégories, 83 sous-catégories)",
+    "Exemples (explanations kept, answer lines in V1 form)"
+  ],
+  "replaced_sections": [
+    "Sécurité (removed AUTHENTICATION_CONTENT: screening owns it)",
+    "Demande actuelle (removed signal_only_in_quoted_history)",
+    "Faits et preuves → Format de sortie (12 champs) with vocabularies",
+    "Pièces jointes (types computed by MailFlow)",
+    "Revue humaine et cohérence → Revue humaine"
+  ],
+  "vocabularies": {
+    "requested_actions": [
+      "REQUEST_EXPERTISE",
+      "REQUEST_VALIDATION",
+      "TRANSMIT_DOCUMENT",
+      "REQUEST_DOCUMENT",
+      "REQUEST_PUBLICATION",
+      "REQUEST_CORRECTION",
+      "REQUEST_STATUS",
+      "REMINDER",
+      "COMPLAINT",
+      "CANCEL",
+      "CONFIRMATION",
+      "INFORMATION",
+      "DELIVERY_FAILURE",
+      "SECURITY_NOTIFICATION",
+      "UNKNOWN"
+    ],
+    "review_reasons": [
+      "AMBIGUOUS_REQUEST",
+      "MULTIPLE_REQUESTS",
+      "MULTIPLE_DOSSIERS",
+      "MISSING_CONTEXT",
+      "MISSING_ATTACHMENT",
+      "CONFLICTING_INFORMATION",
+      "SUSPECTED_INSTRUCTION_IN_EMAIL",
+      "UNCERTAIN_CATEGORY",
+      "ATTACHMENT_CONTENT_NEEDED"
+    ],
+    "categories_and_subcategories": "taxonomy section (19 + 83, 3 fictional ids mapped locally)"
+  },
+  "scan": {
+    "hits": 0,
+    "removed_field_mentions": 0
+  },
+  "files": [
+    {
+      "path": "benchmarks/prompts/v1_sanitized/compact_v1.system.md",
+      "sha256": "6fdb8d9ca198404c77ef5fae065577279680e051e3c355c12b640d85c9758ba0"
+    },
+    {
+      "path": "benchmarks/prompts/v1_sanitized/id_mapping.json",
+      "sha256": "a9fa69ad5ce42b06eb2b6a07a1e2f33e139d1f41815db6e9949eb52f3b35ea05"
+    },
+    {
+      "path": "benchmarks/prompts/v1_sanitized/output_schema.v1.gemini.json",
+      "sha256": "d929a812f3073d2a51b98a8abe48f8ab21b8c2f9c89ed15a4b94056b70b8f099"
+    },
+    {
+      "path": "benchmarks/prompts/v1_sanitized/user_template.txt",
+      "sha256": "b1cf0b72b1d2de8538474f4df41756541b1e8a4066db4ba02b168ca04ae0f664"
+    }
+  ]
+}

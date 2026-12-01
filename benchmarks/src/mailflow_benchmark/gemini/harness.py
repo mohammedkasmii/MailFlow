@@ -109,13 +109,19 @@ def run_benchmark(config: ExperimentConfig, dataset, client: GeminiInteractionsC
                   budget: ExperimentBudget | None = None, variants_dir: Path = VARIANTS_DIR,
                   contract: dict | None = None, provider_schema_file: str = "output_schema.gemini.json",
                   response_transform=None, min_interval_seconds: float = 0.0, stop_policy: str | None = None,
-                  pace_clock=time.monotonic, pace_sleep=time.sleep) -> dict:
+                  pace_clock=time.monotonic, pace_sleep=time.sleep, validator=None,
+                  case_ids: tuple[str, ...] | None = None) -> dict:
     """Run one configuration. ``dataset``: VerifiedDataset (required live) or a case list (mock only).
 
     Spending is charged by the client itself (live: the grant's budget; offline: the budget given to the
     mock client). ``budget``, if passed, must be that same object; it is never a way to supply a budget.
     """
     cases = _check_boundary(config, dataset, client, budget)
+    if case_ids is not None:  # pinned subset of an already verified dataset (no new registration)
+        known = {c["case_id"] for c in cases}
+        if not case_ids or not set(case_ids) <= known or len(set(case_ids)) != len(case_ids):
+            raise ExecutionBoundaryError("Case subset is empty, duplicated or not in the verified dataset")
+        cases = [c for c in cases if c["case_id"] in set(case_ids)]
     budget = client.budget
     system = (variants_dir / f"{config.prompt_variant}.system.md").read_text(encoding="utf-8")
     template = (variants_dir / "user_template.txt").read_text(encoding="utf-8").rstrip("\n")
@@ -185,8 +191,13 @@ def run_benchmark(config: ExperimentConfig, dataset, client: GeminiInteractionsC
                                            **{k: call.usage[k] for k in ("input_tokens", "output_tokens",
                                                                          "thought_tokens", "cached_tokens")})
                              if {"input_tokens", "output_tokens", "thought_tokens"} <= set(reported) else None)
-                violations = output_violations(case["case_id"], screened, call.parsed, full_schema, sub_parent) \
-                    if call.parsed is not None else []
+                soft: list[str] = []
+                if call.parsed is None:
+                    violations = []
+                elif validator is not None:  # pluggable contract (e.g. MailFlow V1): (hard violations, soft findings)
+                    violations, soft = validator(case["case_id"], screened, call.parsed)
+                else:
+                    violations = output_violations(case["case_id"], screened, call.parsed, full_schema, sub_parent)
                 record["calls"].append({
                     "model": model, "thinking_level": level, "status": call.status, "attempts": call.attempts,
                     "http_status": call.http_status, "latency_seconds": round(call.latency_seconds, 4),
@@ -198,7 +209,8 @@ def run_benchmark(config: ExperimentConfig, dataset, client: GeminiInteractionsC
                     "interaction_id_present": call.interaction_id is not None,
                     "provider_error_code": call.provider_error_code,
                     "provider_error_message": call.provider_error_message,
-                    "violation_count": len(violations), "escalated": index == 1})
+                    "violation_count": len(violations), "soft_finding_count": len(soft), "escalated": index == 1})
+                record["soft_findings"] = soft
                 if call.parsed is None:
                     record.update(final_status=call.status, final_output=None, violations=[])
                 else:
