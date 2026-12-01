@@ -1,0 +1,59 @@
+{
+  "purpose": "Synthetic-only execution boundary (Phase 4.2.2). Live inference through runner_v1, runner_v2 (legacy and candidate modes) or the CLI is allowed only for datasets whose exact SHA-256 is listed here for that entry point and dataset kind.",
+  "policy": [
+    "A file name, path, provenance string or annotation_status inside a dataset is not proof that it is synthetic.",
+    "Registering a dataset, or widening the kinds or entry points of an existing entry, is an explicit human-reviewed change of three places that must agree: this file, REVIEWED_SCOPES in benchmarks/src/mailflow_benchmark/synthetic_boundary.py, and PINNED_REGISTRY_SCOPES in benchmarks/tests/test_phase422_corrections.py. The loader refuses duplicate digests and any unreviewed scope.",
+    "Only fictional data may be registered. Real or pseudonymised mail is never registered here (PRD NF-13, Q-32).",
+    "Changing a registered file changes its digest, so the old registration no longer applies."
+  ],
+  "datasets": [
+    {
+      "sha256": "248715573941f39c9007e15fbcee110ef14a768d8135ab170ccaa1beca241d72",
+      "file": "benchmarks/data/synthetic_emails.json",
+      "dataset_kinds": [
+        "original"
+      ],
+      "entry_points": [
+        "runner_v1",
+        "runner_v2_legacy",
+        "runner_v2_candidate"
+      ],
+      "synthetic_basis": "Fictional examples generated for the benchmark (benchmarks/tools/generate_dataset.py); 40 development + 31 frozen test cases; used by the Phase 1 smoke run, Phase 2, Phase 3 and Phase 3.1 runs.",
+      "registered_on": "2026-11-30",
+      "registered_in": "Phase 4.2.2 (retroactive registration of a dataset already used by historical runs)",
+      "review_status": "PENDING_CODEX_REVIEW",
+      "provenance_review": "NOT_VERIFIED. Evidence (Phase 4.2.2 closure): running a copy of benchmarks/tools/generate_dataset.py (stdlib only, no external input) in an empty scratch folder reproduces these bytes exactly, so the file is the generator's output. Whether every literal string in the generator is fictional has not been independently reviewed."
+    },
+    {
+      "sha256": "e799aaad692fa67d0e606d4350aca537da5a530ac74cdca89e97502b155d093e",
+      "file": "benchmarks/data/development_challenge.json",
+      "dataset_kinds": [
+        "challenge"
+      ],
+      "entry_points": [
+        "runner_v2_legacy",
+        "runner_v2_candidate"
+      ],
+      "synthetic_basis": "Fictional development challenge cases (benchmarks/tools/generate_challenge.py); 30 development cases; used by Phase 3 and Phase 3.1 runs.",
+      "registered_on": "2026-11-30",
+      "registered_in": "Phase 4.2.2 (retroactive registration of a dataset already used by historical runs)",
+      "review_status": "PENDING_CODEX_REVIEW",
+      "provenance_review": "NOT_VERIFIED. Evidence (Phase 4.2.2 closure): running a copy of benchmarks/tools/generate_challenge.py (stdlib only, no external input) in an empty scratch folder reproduces these bytes exactly. Whether every literal string in the generator is fictional has not been independently reviewed."
+    },
+    {
+      "sha256": "1b4e4d415e6d9ec7307d457b48664eaed93dd72dcccf2740d9199219409779ef",
+      "file": "benchmarks/data/phase31_synthetic.json",
+      "dataset_kinds": [
+        "synthetic"
+      ],
+      "entry_points": [
+        "runner_v2_candidate"
+      ],
+      "synthetic_basis": "Fictional Phase 3.1 security cases (placeholder codes, .invalid addresses); 14 development cases; used only by the Phase 3.1 candidate run.",
+      "registered_on": "2026-11-30",
+      "registered_in": "Phase 4.2.2 (retroactive registration of a dataset already used by historical runs)",
+      "review_status": "PENDING_CODEX_REVIEW",
+      "provenance_review": "NOT_VERIFIED. No generator exists; hand-authored Phase 3.1 fixture. Observed: 14 cases, all sender domains exemple.invalid. Content not independently reviewed."
+    }
+  ]
+}

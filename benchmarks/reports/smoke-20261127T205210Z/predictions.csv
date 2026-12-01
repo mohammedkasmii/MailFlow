@@ -1,0 +1,26 @@
+model,case_id,repeat,status,expected_primary,predicted_primary,expected_priority,predicted_priority,latency_seconds,error
+qwen2.5:7b,DEV-001,1,valid,CAT_MISSION_EXPERTISE,CAT_MISSION_EXPERTISE,P3,P3,4.924867199966684,
+qwen2.5:7b,DEV-009,1,valid,CAT_DEVIS,CAT_RECLAMATION_ESCALADE,P1,P2,6.030692500004079,
+qwen2.5:7b,DEV-018,1,valid,CAT_FORFAIT_QUITTANCE,CAT_FORFAIT_QUITTANCE,P2,P3,5.600351299974136,
+qwen2.5:14b,DEV-001,1,valid,CAT_MISSION_EXPERTISE,CAT_MISSION_EXPERTISE,P3,P2,10.24516340001719,
+qwen2.5:14b,DEV-009,1,valid,CAT_DEVIS,CAT_DEVIS,P1,P2,7.879868099989835,
+qwen2.5:14b,DEV-018,1,valid,CAT_FORFAIT_QUITTANCE,CAT_FORFAIT_QUITTANCE,P2,P2,8.707926700008102,
+mistral-nemo:latest,DEV-001,1,schema_violation,CAT_MISSION_EXPERTISE,,P3,,6.878035800007638,"1 validation error for Classification
+  Value error, primary category must appear in category_ids [type=value_error, input_value={'primary_category_id': '...01', 'source': 'body'}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+mistral-nemo:latest,DEV-009,1,schema_violation,CAT_DEVIS,,P1,,5.343967600027099,"1 validation error for Classification
+  Value error, primary category must appear in category_ids [type=value_error, input_value={'primary_category_id': '...tracted_references': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+mistral-nemo:latest,DEV-018,1,schema_violation,CAT_FORFAIT_QUITTANCE,,P2,,6.4076996999792755,"1 validation error for Classification
+  Value error, primary category must appear in category_ids [type=value_error, input_value={'primary_category_id': '...tracted_references': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+llama3.1:8b,DEV-001,1,valid,CAT_MISSION_EXPERTISE,CAT_MISSION_EXPERTISE,P3,P3,4.02366449998226,
+llama3.1:8b,DEV-009,1,schema_violation,CAT_DEVIS,,P1,,4.847522299969569,"1 validation error for Classification
+  Value error, primary category must appear in category_ids [type=value_error, input_value={'primary_category_id': '..., 'source': 'subject'}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+llama3.1:8b,DEV-018,1,valid,CAT_FORFAIT_QUITTANCE,CAT_FORFAIT_QUITTANCE,P2,P3,3.664937400026247,
+mistral:7b,DEV-001,1,valid,CAT_MISSION_EXPERTISE,CAT_MISSION_EXPERTISE,P3,P3,6.05259420000948,
+mistral:7b,DEV-009,1,schema_violation,CAT_DEVIS,,P1,,6.072516499960329,"1 validation error for Classification
+  Value error, primary category must appear in category_ids [type=value_error, input_value={'primary_category_id': '..., 'source': 'subject'}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+mistral:7b,DEV-018,1,valid,CAT_FORFAIT_QUITTANCE,CAT_FORFAIT_QUITTANCE,P2,P3,6.199728099978529,

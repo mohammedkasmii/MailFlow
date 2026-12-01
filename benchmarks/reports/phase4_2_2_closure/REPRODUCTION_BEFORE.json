@@ -1,0 +1,54 @@
+{
+  "source": "C:\\Users\\hp\\Desktop\\MailFlow\\benchmarks\\src",
+  "C1_controls": {
+    "C1a_codex_escaped_nul": {
+      "status": "valid",
+      "route": "pass",
+      "secret_in_request": true,
+      "secret_in_prompts_jsonl": true
+    },
+    "C1b_codex_escaped_backspace": {
+      "status": "valid",
+      "route": "pass",
+      "secret_in_request": true,
+      "secret_in_prompts_jsonl": true
+    },
+    "C1c_escaped_escape_char": {
+      "status": "valid",
+      "route": "pass",
+      "secret_in_request": true,
+      "secret_in_prompts_jsonl": true
+    },
+    "C1d_escaped_c1_control": {
+      "status": "valid",
+      "route": "redact",
+      "secret_in_request": false,
+      "secret_in_prompts_jsonl": false
+    },
+    "C1e_escaped_delete": {
+      "status": "valid",
+      "route": "pass",
+      "secret_in_request": true,
+      "secret_in_prompts_jsonl": true
+    },
+    "C1f_raw_nul": {
+      "status": "valid",
+      "route": "pass",
+      "secret_in_request": true,
+      "secret_in_prompts_jsonl": true
+    },
+    "F1_newline_tab_preserved": {
+      "status": "valid",
+      "route": "pass",
+      "sent_with_newline_and_tab": true
+    }
+  },
+  "R1_registry": {
+    "R1a_broadened_scope": {
+      "accepted_by_loader": true
+    },
+    "R1b_duplicate_digest": {
+      "accepted_by_loader": true
+    }
+  }
+}

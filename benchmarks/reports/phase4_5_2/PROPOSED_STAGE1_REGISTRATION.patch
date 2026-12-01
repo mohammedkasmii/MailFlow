@@ -1,0 +1,107 @@
+--- a/benchmarks/synthetic_dataset_registry.json
++++ b/benchmarks/synthetic_dataset_registry.json
+@@ -54,6 +54,21 @@
+       "registered_in": "Phase 4.2.2 (retroactive registration of a dataset already used by historical runs)",
+       "review_status": "PENDING_CODEX_REVIEW",
+       "provenance_review": "NOT_VERIFIED. No generator exists; hand-authored Phase 3.1 fixture. Observed: 14 cases, all sender domains exemple.invalid. Content not independently reviewed."
++    },
++    {
++      "sha256": "81fa74c3a685ccc35b19d9a470a87ee5ed4de69dba922377128a28293753cac4",
++      "file": "benchmarks/data/phase4_5_1/smoke_case.json",
++      "dataset_kinds": [
++        "facts"
++      ],
++      "entry_points": [
++        "gemini_harness"
++      ],
++      "synthetic_basis": "One fictional e-mail written for the Phase 4.5 Stage 1 two-request compatibility smoke test (Phase 4.5.1): exemple.invalid sender, bracketed placeholders, no agency data; not derived from the frozen or prompt-development examples.",
++      "registered_on": "2026-12-01",
++      "registered_in": "Phase 4.5.2 proposal; effective only once applied after Codex approval and the owner's decision. Stage 1 smoke test only.",
++      "review_status": "CODEX_REVIEWED (Phase 4.5.1 review: accepted for an API compatibility test only)",
++      "provenance_review": "Content reviewed by Codex in Phase 4.5.1 (fictional; one case). Fictional authorship remains a reported provenance claim. Not an evaluation dataset; never scored."
+     }
+   ]
+ }
+--- a/benchmarks/src/mailflow_benchmark/synthetic_boundary.py
++++ b/benchmarks/src/mailflow_benchmark/synthetic_boundary.py
+@@ -33,6 +33,8 @@
+     ("e799aaad692fa67d0e606d4350aca537da5a530ac74cdca89e97502b155d093e", "challenge", "runner_v2_legacy"),
+     ("e799aaad692fa67d0e606d4350aca537da5a530ac74cdca89e97502b155d093e", "challenge", "runner_v2_candidate"),
+     ("1b4e4d415e6d9ec7307d457b48664eaed93dd72dcccf2740d9199219409779ef", "synthetic", "runner_v2_candidate"),
++    # Phase 4.5.2 proposal (Stage 1 smoke only): benchmarks/data/phase4_5_1/smoke_case.json
++    ("81fa74c3a685ccc35b19d9a470a87ee5ed4de69dba922377128a28293753cac4", "facts", "gemini_harness"),
+ })
+ _REQUIRED_FIELDS = ("sha256", "file", "dataset_kinds", "entry_points", "synthetic_basis",
+                     "registered_on", "registered_in", "review_status")
+--- a/benchmarks/tests/test_phase422_corrections.py
++++ b/benchmarks/tests/test_phase422_corrections.py
+@@ -36,11 +36,13 @@
+ _EMAILS = "248715573941f39c9007e15fbcee110ef14a768d8135ab170ccaa1beca241d72"  # data/synthetic_emails.json
+ _CHALLENGE = "e799aaad692fa67d0e606d4350aca537da5a530ac74cdca89e97502b155d093e"  # data/development_challenge.json
+ _PHASE31 = "1b4e4d415e6d9ec7307d457b48664eaed93dd72dcccf2740d9199219409779ef"  # data/phase31_synthetic.json
++_SMOKE = "81fa74c3a685ccc35b19d9a470a87ee5ed4de69dba922377128a28293753cac4"  # data/phase4_5_1/smoke_case.json
+ PINNED_REGISTRY_SCOPES = {
+     (_EMAILS, "original", "runner_v1"), (_EMAILS, "original", "runner_v2_legacy"),
+     (_EMAILS, "original", "runner_v2_candidate"),
+     (_CHALLENGE, "challenge", "runner_v2_legacy"), (_CHALLENGE, "challenge", "runner_v2_candidate"),
+     (_PHASE31, "synthetic", "runner_v2_candidate"),
++    (_SMOKE, "facts", "gemini_harness"),  # Phase 4.5.2 proposal: Stage 1 smoke only
+ }
+ PINNED_REGISTRY_DIGESTS = {digest for digest, _, _ in PINNED_REGISTRY_SCOPES}
+ 
+--- a/benchmarks/tests/test_phase422_closure.py
++++ b/benchmarks/tests/test_phase422_closure.py
+@@ -141,7 +141,9 @@
+ 
+ def test_narrowing_scope_is_allowed_and_provenance_stays_unverified(tmp_path):
+     narrowed = SyntheticRegistry.load(_registry_variant(tmp_path, lambda d: d[0].update(entry_points=["runner_v1"])))
+-    assert len(narrowed.scopes()) == 4
++    assert len(narrowed.scopes()) == 5  # 4 historical scopes after narrowing + the Phase 4.5.2 smoke scope
+     for entry in json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))["datasets"]:
++        if entry["file"] == "benchmarks/data/phase4_5_1/smoke_case.json":
++            continue  # Phase 4.5.2: reviewed by Codex for the Stage 1 compatibility test only (own fields)
+         assert entry["review_status"] == "PENDING_CODEX_REVIEW"
+         assert "VERIFIED" not in entry.get("provenance_review", "").replace("NOT_VERIFIED", "")
+--- a/benchmarks/tests/test_phase451_budget_boundary.py
++++ b/benchmarks/tests/test_phase451_budget_boundary.py
+@@ -522,7 +522,7 @@
+ 
+ def test_unregistered_datasets_are_refused_by_the_canonical_registry(tmp_path):
+     budget = ExperimentBudget("LIVE-T", 0.25, tmp_path / "l.jsonl")
+-    for path in (EVAL2, SMOKE_CASE):
++    for path in (EVAL2,):
+         registry, digest = _injected_registry(path)
+         dataset = verify_dataset(path, "facts", registry)
+         with pytest.raises(ExecutionBoundaryError, match="canonical"):
+@@ -543,13 +543,14 @@
+ 
+ 
+ def test_new_datasets_are_not_registered_and_historical_scopes_are_unchanged():
+-    assert len(REVIEWED_SCOPES) == 6 and not any(point == "gemini_harness" for _, _, point in REVIEWED_SCOPES)
++    harness_scopes = {s for s in REVIEWED_SCOPES if s[2] == "gemini_harness"}
++    assert len(REVIEWED_SCOPES) == 7 and harness_scopes == {(smoke.SMOKE_SHA256, "facts", "gemini_harness")}
+     registry = SyntheticRegistry.load()
+-    for path in (EVAL2, HELD, SMOKE_CASE):
++    for path in (EVAL2, HELD):
+         with pytest.raises(UnregisteredDatasetError):
+             verify_dataset(path, "facts", registry)
+     registered = json.loads((ROOT / "benchmarks/synthetic_dataset_registry.json").read_text(encoding="utf-8"))
+-    digests = {hashlib.sha256(p.read_bytes()).hexdigest() for p in (EVAL2, HELD, SMOKE_CASE)}
++    digests = {hashlib.sha256(p.read_bytes()).hexdigest() for p in (EVAL2, HELD)}
+     assert not digests & {d["sha256"] for d in registered["datasets"]}
+ 
+ 
+@@ -761,9 +762,11 @@
+     return auth_path, ledger, sent
+ 
+ 
+-def test_live_smoke_is_refused_today_without_the_reviewed_registration(tmp_path, monkeypatch):
++def test_live_smoke_is_refused_without_the_reviewed_registration(tmp_path, monkeypatch):
+     auth_path, ledger, sent = _live_smoke_env(tmp_path, monkeypatch, register=False)
+-    with pytest.raises(UnregisteredDatasetError):
++    monkeypatch.setattr(synthetic_boundary, "REVIEWED_SCOPES", frozenset(
++        s for s in synthetic_boundary.REVIEWED_SCOPES if s[0] != smoke.SMOKE_SHA256))
++    with pytest.raises(synthetic_boundary.RegistryError):
+         smoke.run_live_smoke(auth_path, ledger, smoke.CONFIRMATION)
+     assert sent == [] and not ledger.exists() and not auth_path.with_name(auth_path.name + ".consumed").exists()
+ 

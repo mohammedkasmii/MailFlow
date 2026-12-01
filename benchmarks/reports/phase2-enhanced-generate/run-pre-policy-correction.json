@@ -1,0 +1,901 @@
+{
+  "mode": "smoke",
+  "variant": "enhanced_prompt",
+  "transport": "generate",
+  "dataset_kind": "original",
+  "dataset_hash": "248715573941f39c9007e15fbcee110ef14a768d8135ab170ccaa1beca241d72",
+  "prompt_template_hash": "cf05fabb0aa7ee447292126f75ba5ae88e493a9369751f882bce305993499697",
+  "schema_hash": "7a41d61d44c8280d92d4d51b4206d110fc60518464461e379c4a97e6d016cc30",
+  "rule_config_hash": "b4e2e19b867d8d17a7bf84188106fc36869c1dad9fc7b6bace1eb7964a975ed5",
+  "rule_config_enabled": false,
+  "annotation_status": "synthetic_provisional",
+  "gpu_telemetry": "unavailable",
+  "settings": {
+    "endpoint": "http://127.0.0.1:11435",
+    "context_size": 4096,
+    "output_tokens": 512,
+    "temperature": 0.0,
+    "seed": 42,
+    "keep_alive": "10s",
+    "timeout_seconds": 120.0,
+    "retries": 0,
+    "repeats": 1,
+    "models": [
+      "qwen2.5:7b",
+      "qwen2.5:14b",
+      "mistral-nemo:latest"
+    ]
+  },
+  "models": [
+    {
+      "model": "qwen2.5:7b",
+      "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "status": "completed",
+      "warmups": [
+        {
+          "client_latency_seconds": 7.182203800010029,
+          "server_total_seconds": 7.094418234,
+          "load_seconds": 3.452406538,
+          "load_confirmed_cold": true,
+          "resident_before": false,
+          "reload_observed": true,
+          "prompt_tokens": 763,
+          "generation_tokens": 148,
+          "generation_seconds": 3.336366,
+          "retry_count": 0,
+          "done_reason": "stop"
+        }
+      ],
+      "predictions": [
+        {
+          "case_id": "DEV-001",
+          "repeat": 1,
+          "expected": {
+            "primary_category_id": "CAT_MISSION_EXPERTISE",
+            "category_ids": [
+              "CAT_MISSION_EXPERTISE"
+            ],
+            "priority": "P3",
+            "business_action_required": true,
+            "requires_review": false
+          },
+          "annotation_status": "synthetic_provisional",
+          "prompt_hash": "2c39753bb469de86cf4c8eeb3fb2dca3111df080c80c252c048255ced4b8e131",
+          "context_preflight": {
+            "utf8_byte_upper_bound": 2758,
+            "rough_token_estimate": 976,
+            "available_prompt_tokens": 3584,
+            "status": "proven_fit"
+          },
+          "timing": {
+            "client_latency_seconds": 5.600656800030265,
+            "server_total_seconds": 5.514630826,
+            "load_seconds": 0.006505282,
+            "load_confirmed_cold": false,
+            "resident_before": null,
+            "reload_observed": false,
+            "prompt_tokens": 786,
+            "generation_tokens": 257,
+            "generation_seconds": 5.426689,
+            "retry_count": 0,
+            "done_reason": "stop"
+          },
+          "context_postflight": "fits_observed",
+          "raw_response": "{\n  \"primary_category_id\": \"CAT_MISSION_EXPERTISE\",\n  \"category_ids\": [\"CAT_MISSION_EXPERTISE\"],\n  \"intent_ids\": [],\n  \"priority\": \"P1\",\n  \"business_action_required\": true,\n  \"requires_review\": false,\n  \"flags\": [],\n  \"reason_fr\": \"Nouvelle mission d'expertise requise pour le véhicule 12345-A-49 avant réparation. Sinistre D800001.\",\n  \"evidence\": [\n    {\n      \"source\": \"body\",\n      \"text\": \"Merci d'expertiser le véhicule 12345-A-49 avant réparation. Sinistre D800001.\"\n    }\n  ],\n  \"extracted_references\": [\n    {\n      \"kind\": \"registration\",\n      \"value\": \"D800001\",\n      \"source\": \"body\"\n    },\n    {\n      \"kind\": \"registration\",\n      \"value\": \"12345-A-49\",\n      \"source\": \"body\"\n    }\n  ]\n}",
+          "parsed_response": {
+            "primary_category_id": "CAT_MISSION_EXPERTISE",
+            "category_ids": [
+              "CAT_MISSION_EXPERTISE"
+            ],
+            "intent_ids": [],
+            "priority": "P1",
+            "business_action_required": true,
+            "requires_review": false,
+            "flags": [],
+            "reason_fr": "Nouvelle mission d'expertise requise pour le véhicule 12345-A-49 avant réparation. Sinistre D800001.",
+            "evidence": [
+              {
+                "source": "body",
+                "text": "Merci d'expertiser le véhicule 12345-A-49 avant réparation. Sinistre D800001."
+              }
+            ],
+            "extracted_references": [
+              {
+                "kind": "registration",
+                "value": "D800001",
+                "source": "body"
+              },
+              {
+                "kind": "registration",
+                "value": "12345-A-49",
+                "source": "body"
+              }
+            ]
+          },
+          "raw_priority": "P1",
+          "grounding_issues": [],
+          "reference_audit": {
+            "unsupported": [],
+            "type_errors": [
+              {
+                "reference": {
+                  "kind": "registration",
+                  "value": "D800001",
+                  "source": "body"
+                },
+                "candidate_types": [
+                  "claim_reference"
+                ]
+              }
+            ],
+            "unknown_formats": []
+          },
+          "status": "reference_type_error",
+          "error": "Reference type contradicts candidate extraction",
+          "review_route": "review",
+          "final_priority": null
+        },
+        {
+          "case_id": "DEV-009",
+          "repeat": 1,
+          "expected": {
+            "primary_category_id": "CAT_DEVIS",
+            "category_ids": [
+              "CAT_DEVIS",
+              "CAT_RELANCE_SUIVI"
+            ],
+            "priority": "P1",
+            "business_action_required": true,
+            "requires_review": false
+          },
+          "annotation_status": "synthetic_provisional",
+          "prompt_hash": "b2fe693cdc5ceb6622b49e34fe7a81941782397c6da863e8ebb7764894156f68",
+          "context_preflight": {
+            "utf8_byte_upper_bound": 2798,
+            "rough_token_estimate": 990,
+            "available_prompt_tokens": 3584,
+            "status": "proven_fit"
+          },
+          "timing": {
+            "client_latency_seconds": 3.7218799000256695,
+            "server_total_seconds": 3.674993517,
+            "load_seconds": 0.004693974,
+            "load_confirmed_cold": false,
+            "resident_before": null,
+            "reload_observed": false,
+            "prompt_tokens": 781,
+            "generation_tokens": 168,
+            "generation_seconds": 3.602698,
+            "retry_count": 0,
+            "done_reason": "stop"
+          },
+          "context_postflight": "fits_observed",
+          "raw_response": "{\n  \"primary_category_id\": \"CAT_RELANCE_SUIVI\",\n  \"category_ids\": [\n    \"CAT_RELANCE_SUIVI\",\n    \"CAT_DEVIS\"\n  ],\n  \"intent_ids\": [],\n  \"priority\": \"P2\",\n  \"business_action_required\": true,\n  \"requires_review\": false,\n  \"flags\": [],\n  \"reason_fr\": \"Relance sur devis initial et avancement du véhicule bloqué.\",\n  \"evidence\": [\n    {\n      \"source\": \"body\",\n      \"text\": \"Troisième relance : le garage attend l'accord sur le devis et le véhicule reste bloqué. Réponse aujourd'hui demandée.\"\n    }\n  ],\n  \"extracted_references\": []\n}",
+          "parsed_response": {
+            "primary_category_id": "CAT_RELANCE_SUIVI",
+            "category_ids": [
+              "CAT_RELANCE_SUIVI",
+              "CAT_DEVIS"
+            ],
+            "intent_ids": [],
+            "priority": "P2",
+            "business_action_required": true,
+            "requires_review": false,
+            "flags": [],
+            "reason_fr": "Relance sur devis initial et avancement du véhicule bloqué.",
+            "evidence": [
+              {
+                "source": "body",
+                "text": "Troisième relance : le garage attend l'accord sur le devis et le véhicule reste bloqué. Réponse aujourd'hui demandée."
+              }
+            ],
+            "extracted_references": []
+          },
+          "raw_priority": "P2",
+          "grounding_issues": [],
+          "reference_audit": {
+            "unsupported": [],
+            "type_errors": [],
+            "unknown_formats": []
+          },
+          "status": "valid",
+          "prediction": {
+            "primary_category_id": "CAT_RELANCE_SUIVI",
+            "category_ids": [
+              "CAT_RELANCE_SUIVI",
+              "CAT_DEVIS"
+            ],
+            "intent_ids": [],
+            "priority": "P2",
+            "business_action_required": true,
+            "requires_review": false,
+            "flags": [],
+            "reason_fr": "Relance sur devis initial et avancement du véhicule bloqué.",
+            "evidence": [
+              {
+                "source": "body",
+                "text": "Troisième relance : le garage attend l'accord sur le devis et le véhicule reste bloqué. Réponse aujourd'hui demandée."
+              }
+            ],
+            "extracted_references": []
+          },
+          "final_priority": "P2"
+        },
+        {
+          "case_id": "DEV-018",
+          "repeat": 1,
+          "expected": {
+            "primary_category_id": "CAT_FORFAIT_QUITTANCE",
+            "category_ids": [
+              "CAT_FORFAIT_QUITTANCE"
+            ],
+            "priority": "P2",
+            "business_action_required": true,
+            "requires_review": true
+          },
+          "annotation_status": "synthetic_provisional",
+          "prompt_hash": "de67c327eb878c388d8211bdd01a33f42e99df5103baa181b9e2c28a9a6b971f",
+          "context_preflight": {
+            "utf8_byte_upper_bound": 2758,
+            "rough_token_estimate": 974,
+            "available_prompt_tokens": 3584,
+            "status": "proven_fit"
+          },
+          "timing": {
+            "client_latency_seconds": 4.0939236000413075,
+            "server_total_seconds": 4.010591361,
+            "load_seconds": 0.006338217,
+            "load_confirmed_cold": false,
+            "resident_before": null,
+            "reload_observed": false,
+            "prompt_tokens": 779,
+            "generation_tokens": 177,
+            "generation_seconds": 3.94256,
+            "retry_count": 0,
+            "done_reason": "stop"
+          },
+          "context_postflight": "fits_observed",
+          "raw_response": "{\n  \"primary_category_id\": \"CAT_FORFAIT_QUITTANCE\",\n  \"category_ids\": [\n    \"CAT_FORFAIT_QUITTANCE\"\n  ],\n  \"intent_ids\": [],\n  \"priority\": \"P3\",\n  \"business_action_required\": false,\n  \"requires_review\": false,\n  \"flags\": [],\n  \"reason_fr\": \"Notification de vérification de quittance HIFAD\",\n  \"evidence\": [\n    {\n      \"source\": \"attachment_name\",\n      \"text\": \"document_fictif.pdf\"\n    }\n  ],\n  \"extracted_references\": [\n    {\n      \"kind\": \"registration\",\n      \"value\": \"D800018\",\n      \"source\": \"subject\"\n    }\n  ]\n}",
+          "parsed_response": {
+            "primary_category_id": "CAT_FORFAIT_QUITTANCE",
+            "category_ids": [
+              "CAT_FORFAIT_QUITTANCE"
+            ],
+            "intent_ids": [],
+            "priority": "P3",
+            "business_action_required": false,
+            "requires_review": false,
+            "flags": [],
+            "reason_fr": "Notification de vérification de quittance HIFAD",
+            "evidence": [
+              {
+                "source": "attachment_name",
+                "text": "document_fictif.pdf"
+              }
+            ],
+            "extracted_references": [
+              {
+                "kind": "registration",
+                "value": "D800018",
+                "source": "subject"
+              }
+            ]
+          },
+          "raw_priority": "P3",
+          "grounding_issues": [],
+          "reference_audit": {
+            "unsupported": [],
+            "type_errors": [
+              {
+                "reference": {
+                  "kind": "registration",
+                  "value": "D800018",
+                  "source": "subject"
+                },
+                "candidate_types": [
+                  "claim_reference"
+                ]
+              }
+            ],
+            "unknown_formats": []
+          },
+          "status": "reference_type_error",
+          "error": "Reference type contradicts candidate extraction",
+          "review_route": "review",
+          "final_priority": null
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:14b",
+      "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+      "status": "completed",
+      "warmups": [
+        {
+          "client_latency_seconds": 11.691948700055946,
+          "server_total_seconds": 11.629693615,
+          "load_seconds": 5.520357262,
+          "load_confirmed_cold": true,
+          "resident_before": false,
+          "reload_observed": true,
+          "prompt_tokens": 763,
+          "generation_tokens": 147,
+          "generation_seconds": 5.589288,
+          "retry_count": 0,
+          "done_reason": "stop"
+        }
+      ],
+      "predictions": [
+        {
+          "case_id": "DEV-001",
+          "repeat": 1,
+          "expected": {
+            "primary_category_id": "CAT_MISSION_EXPERTISE",
+            "category_ids": [
+              "CAT_MISSION_EXPERTISE"
+            ],
+            "priority": "P3",
+            "business_action_required": true,
+            "requires_review": false
+          },
+          "annotation_status": "synthetic_provisional",
+          "prompt_hash": "2c39753bb469de86cf4c8eeb3fb2dca3111df080c80c252c048255ced4b8e131",
+          "context_preflight": {
+            "utf8_byte_upper_bound": 2758,
+            "rough_token_estimate": 976,
+            "available_prompt_tokens": 3584,
+            "status": "proven_fit"
+          },
+          "timing": {
+            "client_latency_seconds": 9.50258740002755,
+            "server_total_seconds": 9.415163227,
+            "load_seconds": 0.00601446,
+            "load_confirmed_cold": false,
+            "resident_before": null,
+            "reload_observed": false,
+            "prompt_tokens": 786,
+            "generation_tokens": 252,
+            "generation_seconds": 9.304234,
+            "retry_count": 0,
+            "done_reason": "stop"
+          },
+          "context_postflight": "fits_observed",
+          "raw_response": "{\n  \"primary_category_id\": \"CAT_MISSION_EXPERTISE\",\n  \"category_ids\": [\"CAT_MISSION_EXPERTISE\"],\n  \"intent_ids\": [],\n  \"priority\": \"P2\",\n  \"business_action_required\": true,\n  \"requires_review\": false,\n  \"flags\": [],\n  \"reason_fr\": \"Nouvelle mission d'expertise pour le véhicule 12345-A-49 dans le cadre du sinistre D800001.\",\n  \"evidence\": [\n    {\n      \"source\": \"body\",\n      \"text\": \"Merci d'expertiser le véhicule 12345-A-49 avant réparation. Sinistre D800001.\"\n    }\n  ],\n  \"extracted_references\": [\n    {\n      \"kind\": \"claim_reference\",\n      \"value\": \"D800001\",\n      \"source\": \"body\"\n    },\n    {\n      \"kind\": \"claim_reference\",\n      \"value\": \"12345-A-49\",\n      \"source\": \"body\"\n    }\n  ]\n}",
+          "parsed_response": {
+            "primary_category_id": "CAT_MISSION_EXPERTISE",
+            "category_ids": [
+              "CAT_MISSION_EXPERTISE"
+            ],
+            "intent_ids": [],
+            "priority": "P2",
+            "business_action_required": true,
+            "requires_review": false,
+            "flags": [],
+            "reason_fr": "Nouvelle mission d'expertise pour le véhicule 12345-A-49 dans le cadre du sinistre D800001.",
+            "evidence": [
+              {
+                "source": "body",
+                "text": "Merci d'expertiser le véhicule 12345-A-49 avant réparation. Sinistre D800001."
+              }
+            ],
+            "extracted_references": [
+              {
+                "kind": "claim_reference",
+                "value": "D800001",
+                "source": "body"
+              },
+              {
+                "kind": "claim_reference",
+                "value": "12345-A-49",
+                "source": "body"
+              }
+            ]
+          },
+          "raw_priority": "P2",
+          "grounding_issues": [],
+          "reference_audit": {
+            "unsupported": [],
+            "type_errors": [
+              {
+                "reference": {
+                  "kind": "claim_reference",
+                  "value": "12345-A-49",
+                  "source": "body"
+                },
+                "candidate_types": [
+                  "registration"
+                ]
+              }
+            ],
+            "unknown_formats": []
+          },
+          "status": "reference_type_error",
+          "error": "Reference type contradicts candidate extraction",
+          "review_route": "review",
+          "final_priority": null
+        },
+        {
+          "case_id": "DEV-009",
+          "repeat": 1,
+          "expected": {
+            "primary_category_id": "CAT_DEVIS",
+            "category_ids": [
+              "CAT_DEVIS",
+              "CAT_RELANCE_SUIVI"
+            ],
+            "priority": "P1",
+            "business_action_required": true,
+            "requires_review": false
+          },
+          "annotation_status": "synthetic_provisional",
+          "prompt_hash": "b2fe693cdc5ceb6622b49e34fe7a81941782397c6da863e8ebb7764894156f68",
+          "context_preflight": {
+            "utf8_byte_upper_bound": 2798,
+            "rough_token_estimate": 990,
+            "available_prompt_tokens": 3584,
+            "status": "proven_fit"
+          },
+          "timing": {
+            "client_latency_seconds": 7.031993099953979,
+            "server_total_seconds": 6.936810013,
+            "load_seconds": 0.007730717,
+            "load_confirmed_cold": false,
+            "resident_before": null,
+            "reload_observed": false,
+            "prompt_tokens": 781,
+            "generation_tokens": 180,
+            "generation_seconds": 6.828201,
+            "retry_count": 0,
+            "done_reason": "stop"
+          },
+          "context_postflight": "fits_observed",
+          "raw_response": "{\n  \"primary_category_id\": \"CAT_DEVIS\",\n  \"category_ids\": [\"CAT_DEVIS\", \"CAT_RELANCE_SUIVI\"],\n  \"intent_ids\": [\"INFORMATION\"],\n  \"priority\": \"P1\",\n  \"business_action_required\": true,\n  \"requires_review\": true,\n  \"flags\": [\"DEADLINE_EXPLICIT\"],\n  \"reason_fr\": \"Troisième relance pour l'accord sur le devis avec véhicule bloqué. Demande immédiate de réponse.\",\n  \"evidence\": [\n    {\n      \"source\": \"body\",\n      \"text\": \"Troisième relance : le garage attend l'accord sur le devis et le véhicule reste bloqué. Réponse aujourd'hui demandée.\"\n    }\n  ],\n  \"extracted_references\": []\n}",
+          "parsed_response": {
+            "primary_category_id": "CAT_DEVIS",
+            "category_ids": [
+              "CAT_DEVIS",
+              "CAT_RELANCE_SUIVI"
+            ],
+            "intent_ids": [
+              "INFORMATION"
+            ],
+            "priority": "P1",
+            "business_action_required": true,
+            "requires_review": true,
+            "flags": [
+              "DEADLINE_EXPLICIT"
+            ],
+            "reason_fr": "Troisième relance pour l'accord sur le devis avec véhicule bloqué. Demande immédiate de réponse.",
+            "evidence": [
+              {
+                "source": "body",
+                "text": "Troisième relance : le garage attend l'accord sur le devis et le véhicule reste bloqué. Réponse aujourd'hui demandée."
+              }
+            ],
+            "extracted_references": []
+          },
+          "raw_priority": "P1",
+          "grounding_issues": [],
+          "reference_audit": {
+            "unsupported": [],
+            "type_errors": [],
+            "unknown_formats": []
+          },
+          "status": "valid",
+          "prediction": {
+            "primary_category_id": "CAT_DEVIS",
+            "category_ids": [
+              "CAT_DEVIS",
+              "CAT_RELANCE_SUIVI"
+            ],
+            "intent_ids": [
+              "INFORMATION"
+            ],
+            "priority": "P1",
+            "business_action_required": true,
+            "requires_review": true,
+            "flags": [
+              "DEADLINE_EXPLICIT"
+            ],
+            "reason_fr": "Troisième relance pour l'accord sur le devis avec véhicule bloqué. Demande immédiate de réponse.",
+            "evidence": [
+              {
+                "source": "body",
+                "text": "Troisième relance : le garage attend l'accord sur le devis et le véhicule reste bloqué. Réponse aujourd'hui demandée."
+              }
+            ],
+            "extracted_references": []
+          },
+          "final_priority": "P1"
+        },
+        {
+          "case_id": "DEV-018",
+          "repeat": 1,
+          "expected": {
+            "primary_category_id": "CAT_FORFAIT_QUITTANCE",
+            "category_ids": [
+              "CAT_FORFAIT_QUITTANCE"
+            ],
+            "priority": "P2",
+            "business_action_required": true,
+            "requires_review": true
+          },
+          "annotation_status": "synthetic_provisional",
+          "prompt_hash": "de67c327eb878c388d8211bdd01a33f42e99df5103baa181b9e2c28a9a6b971f",
+          "context_preflight": {
+            "utf8_byte_upper_bound": 2758,
+            "rough_token_estimate": 974,
+            "available_prompt_tokens": 3584,
+            "status": "proven_fit"
+          },
+          "timing": {
+            "client_latency_seconds": 8.488954700005706,
+            "server_total_seconds": 8.407068034,
+            "load_seconds": 0.007108155,
+            "load_confirmed_cold": false,
+            "resident_before": null,
+            "reload_observed": false,
+            "prompt_tokens": 779,
+            "generation_tokens": 223,
+            "generation_seconds": 8.299796,
+            "retry_count": 0,
+            "done_reason": "stop"
+          },
+          "context_postflight": "fits_observed",
+          "raw_response": "{\n  \"primary_category_id\": \"CAT_FORFAIT_QUITTANCE\",\n  \"category_ids\": [\"CAT_FORFAIT_QUITTANCE\"],\n  \"intent_ids\": [\"CONFIRMATION\"],\n  \"priority\": \"P3\",\n  \"business_action_required\": true,\n  \"requires_review\": false,\n  \"flags\": [],\n  \"reason_fr\": \"Le courriel demande la vérification d'une quittance HIFAD jointe avant de retourner à l'agence.\",\n  \"evidence\": [\n    {\n      \"source\": \"body\",\n      \"text\": \"Merci de vérifier la quittance HIFAD jointe avant retour à l'agence.\"\n    },\n    {\n      \"source\": \"attachment_name\",\n      \"text\": \"document_fictif.pdf\"\n    }\n  ],\n  \"extracted_references\": [\n    {\n      \"kind\": \"other\",\n      \"value\": \"document_fictif.pdf\",\n      \"source\": \"attachment_name\"\n    }\n  ]\n}",
+          "parsed_response": {
+            "primary_category_id": "CAT_FORFAIT_QUITTANCE",
+            "category_ids": [
+              "CAT_FORFAIT_QUITTANCE"
+            ],
+            "intent_ids": [
+              "CONFIRMATION"
+            ],
+            "priority": "P3",
+            "business_action_required": true,
+            "requires_review": false,
+            "flags": [],
+            "reason_fr": "Le courriel demande la vérification d'une quittance HIFAD jointe avant de retourner à l'agence.",
+            "evidence": [
+              {
+                "source": "body",
+                "text": "Merci de vérifier la quittance HIFAD jointe avant retour à l'agence."
+              },
+              {
+                "source": "attachment_name",
+                "text": "document_fictif.pdf"
+              }
+            ],
+            "extracted_references": [
+              {
+                "kind": "other",
+                "value": "document_fictif.pdf",
+                "source": "attachment_name"
+              }
+            ]
+          },
+          "raw_priority": "P3",
+          "grounding_issues": [],
+          "reference_audit": {
+            "unsupported": [],
+            "type_errors": [],
+            "unknown_formats": [
+              {
+                "kind": "other",
+                "value": "document_fictif.pdf",
+                "source": "attachment_name"
+              }
+            ]
+          },
+          "status": "valid",
+          "prediction": {
+            "primary_category_id": "CAT_FORFAIT_QUITTANCE",
+            "category_ids": [
+              "CAT_FORFAIT_QUITTANCE"
+            ],
+            "intent_ids": [
+              "CONFIRMATION"
+            ],
+            "priority": "P3",
+            "business_action_required": true,
+            "requires_review": false,
+            "flags": [],
+            "reason_fr": "Le courriel demande la vérification d'une quittance HIFAD jointe avant de retourner à l'agence.",
+            "evidence": [
+              {
+                "source": "body",
+                "text": "Merci de vérifier la quittance HIFAD jointe avant retour à l'agence."
+              },
+              {
+                "source": "attachment_name",
+                "text": "document_fictif.pdf"
+              }
+            ],
+            "extracted_references": [
+              {
+                "kind": "other",
+                "value": "document_fictif.pdf",
+                "source": "attachment_name"
+              }
+            ]
+          },
+          "final_priority": "P3"
+        }
+      ]
+    },
+    {
+      "model": "mistral-nemo:latest",
+      "model_digest": "e7e06d107c6c86ed0cf45445f1790720b5092149c4c95f4d965844e9afbfdc89",
+      "status": "completed",
+      "warmups": [
+        {
+          "client_latency_seconds": 10.332298699999228,
+          "server_total_seconds": 10.249236716,
+          "load_seconds": 5.429566589,
+          "load_confirmed_cold": true,
+          "resident_before": false,
+          "reload_observed": true,
+          "prompt_tokens": 716,
+          "generation_tokens": 143,
+          "generation_seconds": 4.431187,
+          "retry_count": 0,
+          "done_reason": "stop"
+        }
+      ],
+      "predictions": [
+        {
+          "case_id": "DEV-001",
+          "repeat": 1,
+          "expected": {
+            "primary_category_id": "CAT_MISSION_EXPERTISE",
+            "category_ids": [
+              "CAT_MISSION_EXPERTISE"
+            ],
+            "priority": "P3",
+            "business_action_required": true,
+            "requires_review": false
+          },
+          "annotation_status": "synthetic_provisional",
+          "prompt_hash": "2c39753bb469de86cf4c8eeb3fb2dca3111df080c80c252c048255ced4b8e131",
+          "context_preflight": {
+            "utf8_byte_upper_bound": 2758,
+            "rough_token_estimate": 976,
+            "available_prompt_tokens": 3584,
+            "status": "proven_fit"
+          },
+          "timing": {
+            "client_latency_seconds": 5.634535100020003,
+            "server_total_seconds": 5.536895503,
+            "load_seconds": 0.004057926,
+            "load_confirmed_cold": false,
+            "resident_before": null,
+            "reload_observed": false,
+            "prompt_tokens": 739,
+            "generation_tokens": 181,
+            "generation_seconds": 5.436273,
+            "retry_count": 0,
+            "done_reason": "stop"
+          },
+          "context_postflight": "fits_observed",
+          "raw_response": "{\n  \"primary_category_id\": \"CAT_MISSION_EXPERTISE\",\n  \"category_ids\": [\"CAT_MISSION_EXPERTISE\"],\n  \"intent_ids\": [],\n  \"priority\": \"P3\",\n  \"business_action_required\": false,\n  \"requires_review\": false,\n  \"flags\": [],\n  \"reason_fr\": \"Nouvelle mission d'expertise pour le véhicule 12345-A-49 avant réparation suite à un sinistre.\",\n  \"evidence\": [\n    {\n      \"source\": \"body\",\n      \"text\": \"Merci d'expertiser le véhicule 12345-A-49 avant réparation. Sinistre D800001.\"\n    }\n  ],\n  \"extracted_references\": []\n}",
+          "parsed_response": {
+            "primary_category_id": "CAT_MISSION_EXPERTISE",
+            "category_ids": [
+              "CAT_MISSION_EXPERTISE"
+            ],
+            "intent_ids": [],
+            "priority": "P3",
+            "business_action_required": false,
+            "requires_review": false,
+            "flags": [],
+            "reason_fr": "Nouvelle mission d'expertise pour le véhicule 12345-A-49 avant réparation suite à un sinistre.",
+            "evidence": [
+              {
+                "source": "body",
+                "text": "Merci d'expertiser le véhicule 12345-A-49 avant réparation. Sinistre D800001."
+              }
+            ],
+            "extracted_references": []
+          },
+          "raw_priority": "P3",
+          "grounding_issues": [],
+          "reference_audit": {
+            "unsupported": [],
+            "type_errors": [],
+            "unknown_formats": []
+          },
+          "status": "valid",
+          "prediction": {
+            "primary_category_id": "CAT_MISSION_EXPERTISE",
+            "category_ids": [
+              "CAT_MISSION_EXPERTISE"
+            ],
+            "intent_ids": [],
+            "priority": "P3",
+            "business_action_required": false,
+            "requires_review": false,
+            "flags": [],
+            "reason_fr": "Nouvelle mission d'expertise pour le véhicule 12345-A-49 avant réparation suite à un sinistre.",
+            "evidence": [
+              {
+                "source": "body",
+                "text": "Merci d'expertiser le véhicule 12345-A-49 avant réparation. Sinistre D800001."
+              }
+            ],
+            "extracted_references": []
+          },
+          "final_priority": "P3"
+        },
+        {
+          "case_id": "DEV-009",
+          "repeat": 1,
+          "expected": {
+            "primary_category_id": "CAT_DEVIS",
+            "category_ids": [
+              "CAT_DEVIS",
+              "CAT_RELANCE_SUIVI"
+            ],
+            "priority": "P1",
+            "business_action_required": true,
+            "requires_review": false
+          },
+          "annotation_status": "synthetic_provisional",
+          "prompt_hash": "b2fe693cdc5ceb6622b49e34fe7a81941782397c6da863e8ebb7764894156f68",
+          "context_preflight": {
+            "utf8_byte_upper_bound": 2798,
+            "rough_token_estimate": 990,
+            "available_prompt_tokens": 3584,
+            "status": "proven_fit"
+          },
+          "timing": {
+            "client_latency_seconds": 5.423681999964174,
+            "server_total_seconds": 5.338938445,
+            "load_seconds": 0.006906616,
+            "load_confirmed_cold": false,
+            "resident_before": null,
+            "reload_observed": false,
+            "prompt_tokens": 735,
+            "generation_tokens": 174,
+            "generation_seconds": 5.23523,
+            "retry_count": 0,
+            "done_reason": "stop"
+          },
+          "context_postflight": "fits_observed",
+          "raw_response": "{\n  \"primary_category_id\": \"CAT_DEVIS\",\n  \"category_ids\": [\"CAT_DEVIS\", \"CAT_RELANCE_SUIVI\"],\n  \"intent_ids\": [],\n  \"priority\": \"P2\",\n  \"business_action_required\": true,\n  \"requires_review\": false,\n  \"flags\": [],\n  \"reason_fr\": \"Troisième relance : le garage attend l'accord sur le devis et le véhicule reste bloqué. Réponse aujourd'hui demandée.\",\n  \"evidence\": [\n    {\n      \"source\": \"body\",\n      \"text\": \"Troisième relance : le garage attend l'accord sur le devis et le véhicule reste bloqué. Réponse aujourd'hui demandée.\"\n    }\n  ],\n  \"extracted_references\": []\n}",
+          "parsed_response": {
+            "primary_category_id": "CAT_DEVIS",
+            "category_ids": [
+              "CAT_DEVIS",
+              "CAT_RELANCE_SUIVI"
+            ],
+            "intent_ids": [],
+            "priority": "P2",
+            "business_action_required": true,
+            "requires_review": false,
+            "flags": [],
+            "reason_fr": "Troisième relance : le garage attend l'accord sur le devis et le véhicule reste bloqué. Réponse aujourd'hui demandée.",
+            "evidence": [
+              {
+                "source": "body",
+                "text": "Troisième relance : le garage attend l'accord sur le devis et le véhicule reste bloqué. Réponse aujourd'hui demandée."
+              }
+            ],
+            "extracted_references": []
+          },
+          "raw_priority": "P2",
+          "grounding_issues": [],
+          "reference_audit": {
+            "unsupported": [],
+            "type_errors": [],
+            "unknown_formats": []
+          },
+          "status": "valid",
+          "prediction": {
+            "primary_category_id": "CAT_DEVIS",
+            "category_ids": [
+              "CAT_DEVIS",
+              "CAT_RELANCE_SUIVI"
+            ],
+            "intent_ids": [],
+            "priority": "P2",
+            "business_action_required": true,
+            "requires_review": false,
+            "flags": [],
+            "reason_fr": "Troisième relance : le garage attend l'accord sur le devis et le véhicule reste bloqué. Réponse aujourd'hui demandée.",
+            "evidence": [
+              {
+                "source": "body",
+                "text": "Troisième relance : le garage attend l'accord sur le devis et le véhicule reste bloqué. Réponse aujourd'hui demandée."
+              }
+            ],
+            "extracted_references": []
+          },
+          "final_priority": "P2"
+        },
+        {
+          "case_id": "DEV-018",
+          "repeat": 1,
+          "expected": {
+            "primary_category_id": "CAT_FORFAIT_QUITTANCE",
+            "category_ids": [
+              "CAT_FORFAIT_QUITTANCE"
+            ],
+            "priority": "P2",
+            "business_action_required": true,
+            "requires_review": true
+          },
+          "annotation_status": "synthetic_provisional",
+          "prompt_hash": "de67c327eb878c388d8211bdd01a33f42e99df5103baa181b9e2c28a9a6b971f",
+          "context_preflight": {
+            "utf8_byte_upper_bound": 2758,
+            "rough_token_estimate": 974,
+            "available_prompt_tokens": 3584,
+            "status": "proven_fit"
+          },
+          "timing": {
+            "client_latency_seconds": 4.825589600019157,
+            "server_total_seconds": 4.724244967,
+            "load_seconds": 0.005831363,
+            "load_confirmed_cold": false,
+            "resident_before": null,
+            "reload_observed": false,
+            "prompt_tokens": 730,
+            "generation_tokens": 151,
+            "generation_seconds": 4.630998,
+            "retry_count": 0,
+            "done_reason": "stop"
+          },
+          "context_postflight": "fits_observed",
+          "raw_response": "{\n  \"primary_category_id\": \"CAT_FORFAIT_QUITTANCE\",\n  \"category_ids\": [\"CAT_FORFAIT_QUITTANCE\"],\n  \"intent_ids\": [],\n  \"priority\": \"P4\",\n  \"business_action_required\": false,\n  \"requires_review\": false,\n  \"flags\": [],\n  \"reason_fr\": \"Le courriel est une notification automatique concernant une quittance HIFAD.\",\n  \"evidence\": [\n    {\n      \"source\": \"body\",\n      \"text\": \"Merci de vérifier la quittance HIFAD jointe avant retour à l'agence.\"\n    }\n  ],\n  \"extracted_references\": []\n}",
+          "parsed_response": {
+            "primary_category_id": "CAT_FORFAIT_QUITTANCE",
+            "category_ids": [
+              "CAT_FORFAIT_QUITTANCE"
+            ],
+            "intent_ids": [],
+            "priority": "P4",
+            "business_action_required": false,
+            "requires_review": false,
+            "flags": [],
+            "reason_fr": "Le courriel est une notification automatique concernant une quittance HIFAD.",
+            "evidence": [
+              {
+                "source": "body",
+                "text": "Merci de vérifier la quittance HIFAD jointe avant retour à l'agence."
+              }
+            ],
+            "extracted_references": []
+          },
+          "raw_priority": "P4",
+          "grounding_issues": [],
+          "reference_audit": {
+            "unsupported": [],
+            "type_errors": [],
+            "unknown_formats": []
+          },
+          "status": "valid",
+          "prediction": {
+            "primary_category_id": "CAT_FORFAIT_QUITTANCE",
+            "category_ids": [
+              "CAT_FORFAIT_QUITTANCE"
+            ],
+            "intent_ids": [],
+            "priority": "P4",
+            "business_action_required": false,
+            "requires_review": false,
+            "flags": [],
+            "reason_fr": "Le courriel est une notification automatique concernant une quittance HIFAD.",
+            "evidence": [
+              {
+                "source": "body",
+                "text": "Merci de vérifier la quittance HIFAD jointe avant retour à l'agence."
+              }
+            ],
+            "extracted_references": []
+          },
+          "final_priority": "P4"
+        }
+      ]
+    }
+  ]
+}

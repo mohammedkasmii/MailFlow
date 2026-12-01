@@ -1,0 +1,183 @@
+{
+  "planned_scored_inference_calls": 408,
+  "planned_warmups": 12,
+  "actual_scored_inference_calls": 408,
+  "actual_warmups": 12,
+  "gpu_telemetry": "unavailable; collected separately by user",
+  "conditions": {
+    "A-original": {
+      "dataset_hash": "248715573941f39c9007e15fbcee110ef14a768d8135ab170ccaa1beca241d72",
+      "prompt_hash": "2f8eac7b6ca75aac441dc2b8d22e18846067d671cb2f92d6d7d4fb54ba97fe41",
+      "schema_hash": "7a41d61d44c8280d92d4d51b4206d110fc60518464461e379c4a97e6d016cc30",
+      "rule_config_hash": "b4e2e19b867d8d17a7bf84188106fc36869c1dad9fc7b6bace1eb7964a975ed5",
+      "transport": "chat",
+      "settings": {
+        "endpoint": "http://127.0.0.1:11435",
+        "context_size": 4096,
+        "output_tokens": 512,
+        "temperature": 0.0,
+        "seed": 42,
+        "keep_alive": "10s",
+        "timeout_seconds": 120.0,
+        "retries": 0,
+        "repeats": 1,
+        "models": [
+          "qwen2.5:7b",
+          "qwen2.5:14b",
+          "mistral-nemo:latest"
+        ]
+      },
+      "model_digests": {
+        "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "qwen2.5:14b": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+        "mistral-nemo:latest": "e7e06d107c6c86ed0cf45445f1790720b5092149c4c95f4d965844e9afbfdc89"
+      },
+      "inference_reused": false
+    },
+    "A-challenge": {
+      "dataset_hash": "e799aaad692fa67d0e606d4350aca537da5a530ac74cdca89e97502b155d093e",
+      "prompt_hash": "2f8eac7b6ca75aac441dc2b8d22e18846067d671cb2f92d6d7d4fb54ba97fe41",
+      "schema_hash": "7a41d61d44c8280d92d4d51b4206d110fc60518464461e379c4a97e6d016cc30",
+      "rule_config_hash": "b4e2e19b867d8d17a7bf84188106fc36869c1dad9fc7b6bace1eb7964a975ed5",
+      "transport": "chat",
+      "settings": {
+        "endpoint": "http://127.0.0.1:11435",
+        "context_size": 4096,
+        "output_tokens": 512,
+        "temperature": 0.0,
+        "seed": 42,
+        "keep_alive": "10s",
+        "timeout_seconds": 120.0,
+        "retries": 0,
+        "repeats": 1,
+        "models": [
+          "qwen2.5:7b",
+          "qwen2.5:14b",
+          "mistral-nemo:latest"
+        ]
+      },
+      "model_digests": {
+        "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "qwen2.5:14b": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+        "mistral-nemo:latest": "e7e06d107c6c86ed0cf45445f1790720b5092149c4c95f4d965844e9afbfdc89"
+      },
+      "inference_reused": false
+    },
+    "B-original": {
+      "dataset_hash": "248715573941f39c9007e15fbcee110ef14a768d8135ab170ccaa1beca241d72",
+      "prompt_hash": "cf05fabb0aa7ee447292126f75ba5ae88e493a9369751f882bce305993499697",
+      "schema_hash": "10c796670746760f975833f8da41f8cf46b695db7963043f01f874baa64b4e4c",
+      "rule_config_hash": "b4e2e19b867d8d17a7bf84188106fc36869c1dad9fc7b6bace1eb7964a975ed5",
+      "transport": "generate",
+      "settings": {
+        "endpoint": "http://127.0.0.1:11435",
+        "context_size": 4096,
+        "output_tokens": 512,
+        "temperature": 0.0,
+        "seed": 42,
+        "keep_alive": "10s",
+        "timeout_seconds": 120.0,
+        "retries": 0,
+        "repeats": 1,
+        "models": [
+          "qwen2.5:7b",
+          "qwen2.5:14b",
+          "mistral-nemo:latest"
+        ]
+      },
+      "model_digests": {
+        "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "qwen2.5:14b": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+        "mistral-nemo:latest": "e7e06d107c6c86ed0cf45445f1790720b5092149c4c95f4d965844e9afbfdc89"
+      },
+      "inference_reused": false
+    },
+    "B-challenge": {
+      "dataset_hash": "e799aaad692fa67d0e606d4350aca537da5a530ac74cdca89e97502b155d093e",
+      "prompt_hash": "cf05fabb0aa7ee447292126f75ba5ae88e493a9369751f882bce305993499697",
+      "schema_hash": "10c796670746760f975833f8da41f8cf46b695db7963043f01f874baa64b4e4c",
+      "rule_config_hash": "b4e2e19b867d8d17a7bf84188106fc36869c1dad9fc7b6bace1eb7964a975ed5",
+      "transport": "generate",
+      "settings": {
+        "endpoint": "http://127.0.0.1:11435",
+        "context_size": 4096,
+        "output_tokens": 512,
+        "temperature": 0.0,
+        "seed": 42,
+        "keep_alive": "10s",
+        "timeout_seconds": 120.0,
+        "retries": 0,
+        "repeats": 1,
+        "models": [
+          "qwen2.5:7b",
+          "qwen2.5:14b",
+          "mistral-nemo:latest"
+        ]
+      },
+      "model_digests": {
+        "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "qwen2.5:14b": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+        "mistral-nemo:latest": "e7e06d107c6c86ed0cf45445f1790720b5092149c4c95f4d965844e9afbfdc89"
+      },
+      "inference_reused": false
+    },
+    "C-original": {
+      "dataset_hash": "248715573941f39c9007e15fbcee110ef14a768d8135ab170ccaa1beca241d72",
+      "prompt_hash": "cf05fabb0aa7ee447292126f75ba5ae88e493a9369751f882bce305993499697",
+      "schema_hash": "10c796670746760f975833f8da41f8cf46b695db7963043f01f874baa64b4e4c",
+      "rule_config_hash": "b4e2e19b867d8d17a7bf84188106fc36869c1dad9fc7b6bace1eb7964a975ed5",
+      "transport": "generate",
+      "settings": {
+        "endpoint": "http://127.0.0.1:11435",
+        "context_size": 4096,
+        "output_tokens": 512,
+        "temperature": 0.0,
+        "seed": 42,
+        "keep_alive": "10s",
+        "timeout_seconds": 120.0,
+        "retries": 0,
+        "repeats": 1,
+        "models": [
+          "qwen2.5:7b",
+          "qwen2.5:14b",
+          "mistral-nemo:latest"
+        ]
+      },
+      "model_digests": {
+        "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "qwen2.5:14b": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+        "mistral-nemo:latest": "e7e06d107c6c86ed0cf45445f1790720b5092149c4c95f4d965844e9afbfdc89"
+      },
+      "inference_reused": true
+    },
+    "C-challenge": {
+      "dataset_hash": "e799aaad692fa67d0e606d4350aca537da5a530ac74cdca89e97502b155d093e",
+      "prompt_hash": "cf05fabb0aa7ee447292126f75ba5ae88e493a9369751f882bce305993499697",
+      "schema_hash": "10c796670746760f975833f8da41f8cf46b695db7963043f01f874baa64b4e4c",
+      "rule_config_hash": "b4e2e19b867d8d17a7bf84188106fc36869c1dad9fc7b6bace1eb7964a975ed5",
+      "transport": "generate",
+      "settings": {
+        "endpoint": "http://127.0.0.1:11435",
+        "context_size": 4096,
+        "output_tokens": 512,
+        "temperature": 0.0,
+        "seed": 42,
+        "keep_alive": "10s",
+        "timeout_seconds": 120.0,
+        "retries": 0,
+        "repeats": 1,
+        "models": [
+          "qwen2.5:7b",
+          "qwen2.5:14b",
+          "mistral-nemo:latest"
+        ]
+      },
+      "model_digests": {
+        "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "qwen2.5:14b": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+        "mistral-nemo:latest": "e7e06d107c6c86ed0cf45445f1790720b5092149c4c95f4d965844e9afbfdc89"
+      },
+      "inference_reused": true
+    }
+  }
+}

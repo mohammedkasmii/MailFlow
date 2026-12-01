@@ -1,0 +1,11 @@
+{
+  "status": "SUPERSEDED (Phase 4.5.1, 2026-12-01) — never run. Replaced by the staged plan docs/PHASE_4_5_STAGED_PLAN.md: stage1_smoke.json (2 requests) then stage2_paired.json (A vs B on 40 reviewed cases); Stage 3 prompt-size and Stage 4 escalation simulation are conditional.",
+  "reason": "Codex Phase 4.5 review: per-configuration max_spend_usd failed open (0 = unlimited, checked after the call, missing usage priced at zero, no shared cap). Spending is now one shared ExperimentBudget with worst-case reservation before every attempt (gemini/budget.py).",
+  "superseded_proposal": {
+    "requests": "240 (A x2, B x2, M x1, D x1 on 40 cases), up to 2 retries each",
+    "estimated_cost_usd": 2.9,
+    "codex_worst_case_usd": 18.35,
+    "per_config_caps_usd": {"A": 1.0, "B": 3.0, "M": 0.5, "D": 1.0},
+    "overall_cap_usd": 6.0
+  }
+}

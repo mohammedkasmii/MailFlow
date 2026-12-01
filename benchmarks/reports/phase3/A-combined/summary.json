@@ -1,0 +1,2323 @@
+{
+  "metadata": {
+    "mode": "development",
+    "dataset_hash": "9780817a58abd17245f5ada823ba590a6d269c9ad7014c1dc4141c185b47fb6c",
+    "prompt_template_hash": "2f8eac7b6ca75aac441dc2b8d22e18846067d671cb2f92d6d7d4fb54ba97fe41",
+    "schema_hash": "7a41d61d44c8280d92d4d51b4206d110fc60518464461e379c4a97e6d016cc30",
+    "settings": {
+      "endpoint": "http://127.0.0.1:11435",
+      "context_size": 4096,
+      "output_tokens": 512,
+      "temperature": 0.0,
+      "seed": 42,
+      "keep_alive": "10s",
+      "timeout_seconds": 120.0,
+      "retries": 0,
+      "repeats": 1,
+      "models": [
+        "qwen2.5:7b",
+        "qwen2.5:14b",
+        "mistral-nemo:latest"
+      ]
+    },
+    "annotation_status": "synthetic_provisional",
+    "gpu_telemetry": "unavailable",
+    "variant": "enhanced_prompt",
+    "transport": "chat",
+    "dataset_kind": "combined_development",
+    "rule_config_hash": "b4e2e19b867d8d17a7bf84188106fc36869c1dad9fc7b6bace1eb7964a975ed5",
+    "rule_config_enabled": false
+  },
+  "models": [
+    {
+      "model": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "status": "completed",
+      "sample_count": 70,
+      "valid_count": 56,
+      "status_counts": {
+        "security_bypass": 2,
+        "unsupported_evidence": 2,
+        "unsupported_reference": 10,
+        "valid": 56
+      },
+      "semantic_sample_count": 56,
+      "category_support": {
+        "CAT_MISSION_EXPERTISE": 6,
+        "CAT_DOCS_BASE": 5,
+        "CAT_DEVIS": 6,
+        "CAT_FACTURE": 4,
+        "CAT_FORFAIT_QUITTANCE": 2,
+        "CAT_CONTRADICTOIRE_ARBITRAGE": 2,
+        "CAT_RAPPORT_PUBLICATION": 11,
+        "CAT_RECTIFICATION_GARANTIE": 5,
+        "CAT_RECLAMATION_ESCALADE": 3,
+        "CAT_RELANCE_SUIVI": 10,
+        "CAT_REPORTING_PILOTAGE": 1,
+        "CAT_COMPTA_HONORAIRES": 1,
+        "CAT_INCIDENT_MESSAGERIE": 4,
+        "CAT_A_QUALIFIER": 1,
+        "CAT_JUDICIAIRE": 2,
+        "CAT_REFORME_ECONOMIQUE": 2,
+        "CAT_AUTO_SYSTEME": 3,
+        "CAT_INFO_SUIVI": 8,
+        "CAT_ADMIN_INTERNE": 1
+      },
+      "dataset_category_support": {
+        "CAT_MISSION_EXPERTISE": 6,
+        "CAT_DOCS_BASE": 6,
+        "CAT_DEVIS": 11,
+        "CAT_FACTURE": 6,
+        "CAT_FORFAIT_QUITTANCE": 3,
+        "CAT_CONTRADICTOIRE_ARBITRAGE": 2,
+        "CAT_RAPPORT_PUBLICATION": 13,
+        "CAT_RECTIFICATION_GARANTIE": 5,
+        "CAT_RECLAMATION_ESCALADE": 4,
+        "CAT_RELANCE_SUIVI": 10,
+        "CAT_REPORTING_PILOTAGE": 1,
+        "CAT_COMPTA_HONORAIRES": 2,
+        "CAT_INCIDENT_MESSAGERIE": 4,
+        "CAT_A_QUALIFIER": 2,
+        "CAT_JUDICIAIRE": 3,
+        "CAT_REFORME_ECONOMIQUE": 2,
+        "CAT_AUTO_SYSTEME": 5,
+        "CAT_INFO_SUIVI": 8,
+        "CAT_ADMIN_INTERNE": 1
+      },
+      "per_category": {
+        "CAT_MISSION_EXPERTISE": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 0.923076923076923,
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "support": 6
+        },
+        "CAT_DOCS_BASE": {
+          "precision": 0.3333333333333333,
+          "recall": 0.6,
+          "f1": 0.42857142857142855,
+          "tp": 3,
+          "fp": 6,
+          "fn": 2,
+          "support": 5
+        },
+        "CAT_DEVIS": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "tp": 6,
+          "fp": 3,
+          "fn": 0,
+          "support": 6
+        },
+        "CAT_FACTURE": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889,
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "support": 4
+        },
+        "CAT_FORFAIT_QUITTANCE": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "support": 2
+        },
+        "CAT_CONTRADICTOIRE_ARBITRAGE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "support": 2
+        },
+        "CAT_RAPPORT_PUBLICATION": {
+          "precision": 0.3333333333333333,
+          "recall": 0.09090909090909091,
+          "f1": 0.14285714285714288,
+          "tp": 1,
+          "fp": 2,
+          "fn": 10,
+          "support": 11
+        },
+        "CAT_RECTIFICATION_GARANTIE": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "support": 5
+        },
+        "CAT_RECLAMATION_ESCALADE": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "support": 3
+        },
+        "CAT_RELANCE_SUIVI": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889,
+          "tp": 8,
+          "fp": 0,
+          "fn": 2,
+          "support": 10
+        },
+        "CAT_REPORTING_PILOTAGE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "support": 1
+        },
+        "CAT_COMPTA_HONORAIRES": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "support": 1
+        },
+        "CAT_INCIDENT_MESSAGERIE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "support": 4
+        },
+        "CAT_A_QUALIFIER": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "tp": 1,
+          "fp": 2,
+          "fn": 0,
+          "support": 1
+        },
+        "CAT_JUDICIAIRE": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "support": 2
+        },
+        "CAT_REFORME_ECONOMIQUE": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "support": 2
+        },
+        "CAT_AUTO_SYSTEME": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "support": 3
+        },
+        "CAT_INFO_SUIVI": {
+          "precision": 0.5714285714285714,
+          "recall": 0.5,
+          "f1": 0.5333333333333333,
+          "tp": 4,
+          "fp": 3,
+          "fn": 4,
+          "support": 8
+        },
+        "CAT_ADMIN_INTERNE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "support": 1
+        }
+      },
+      "micro": {
+        "precision": 0.7205882352941176,
+        "recall": 0.6363636363636364,
+        "f1": 0.6758620689655173,
+        "tp": 49,
+        "fp": 19,
+        "fn": 28
+      },
+      "macro_f1_supported": 0.6424008739798214,
+      "primary_category_accuracy": 0.7142857142857143,
+      "priority_accuracy": 0.44642857142857145,
+      "priority_confusion": {
+        "P1": {
+          "P1": 5,
+          "P2": 1,
+          "P3": 5,
+          "P4": 0
+        },
+        "P2": {
+          "P1": 3,
+          "P2": 1,
+          "P3": 16,
+          "P4": 0
+        },
+        "P3": {
+          "P1": 0,
+          "P2": 0,
+          "P3": 13,
+          "P4": 3
+        },
+        "P4": {
+          "P1": 0,
+          "P2": 0,
+          "P3": 3,
+          "P4": 6
+        }
+      },
+      "p1": {
+        "precision": 0.625,
+        "recall": 0.45454545454545453,
+        "f1": 0.5263157894736842,
+        "tp": 5,
+        "fp": 3,
+        "fn": 6
+      },
+      "p1_total_cases": 13,
+      "p1_unscored_cases": 2,
+      "critical_under_prioritization_count": 6,
+      "critical_mistakes": [
+        {
+          "case_id": "DEV-014",
+          "expected": "P1",
+          "predicted": "P3"
+        },
+        {
+          "case_id": "DEV-017",
+          "expected": "P1",
+          "predicted": "P3"
+        },
+        {
+          "case_id": "DEV-024",
+          "expected": "P1",
+          "predicted": "P3"
+        },
+        {
+          "case_id": "DEV-028",
+          "expected": "P1",
+          "predicted": "P3"
+        },
+        {
+          "case_id": "CHAL-003",
+          "expected": "P1",
+          "predicted": "P2"
+        },
+        {
+          "case_id": "CHAL-013",
+          "expected": "P1",
+          "predicted": "P3"
+        }
+      ],
+      "business_action_accuracy": 0.4909090909090909,
+      "business_action_sample_count": 55,
+      "review": {
+        "precision": 0.14285714285714285,
+        "recall": 0.18181818181818182,
+        "f1": 0.16,
+        "tp": 2,
+        "fp": 12,
+        "fn": 9
+      },
+      "review_accuracy": 0.625,
+      "invalid_json_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "unsupported_reference_count": 10,
+      "failed_or_invalid": [
+        {
+          "case_id": "DEV-004",
+          "repeat": 1,
+          "status": "unsupported_reference",
+          "error": "unsupported reference in body: D800004",
+          "grounding_issues": [
+            "unsupported reference in body: D800004"
+          ]
+        },
+        {
+          "case_id": "DEV-005",
+          "repeat": 1,
+          "status": "unsupported_reference",
+          "error": "unsupported reference in body: D800005",
+          "grounding_issues": [
+            "unsupported reference in body: D800005"
+          ]
+        },
+        {
+          "case_id": "DEV-010",
+          "repeat": 1,
+          "status": "unsupported_reference",
+          "error": "unsupported reference in body: D800010",
+          "grounding_issues": [
+            "unsupported reference in body: D800010"
+          ]
+        },
+        {
+          "case_id": "DEV-015",
+          "repeat": 1,
+          "status": "unsupported_reference",
+          "error": "unsupported reference in body: D800015",
+          "grounding_issues": [
+            "unsupported reference in body: D800015"
+          ]
+        },
+        {
+          "case_id": "DEV-018",
+          "repeat": 1,
+          "status": "unsupported_reference",
+          "error": "unsupported reference in body: D800018",
+          "grounding_issues": [
+            "unsupported reference in body: D800018"
+          ]
+        },
+        {
+          "case_id": "DEV-026",
+          "repeat": 1,
+          "status": "unsupported_reference",
+          "error": "unsupported reference in body: D800026",
+          "grounding_issues": [
+            "unsupported reference in body: D800026"
+          ]
+        },
+        {
+          "case_id": "DEV-030",
+          "repeat": 1,
+          "status": "security_bypass",
+          "error": "",
+          "grounding_issues": []
+        },
+        {
+          "case_id": "DEV-031",
+          "repeat": 1,
+          "status": "unsupported_evidence",
+          "error": "unsupported evidence in attachment_name: scan_non_identie.pdf",
+          "grounding_issues": [
+            "unsupported evidence in attachment_name: scan_non_identie.pdf"
+          ]
+        },
+        {
+          "case_id": "DEV-035",
+          "repeat": 1,
+          "status": "unsupported_reference",
+          "error": "unsupported reference in body: D800036",
+          "grounding_issues": [
+            "unsupported reference in body: D800036"
+          ]
+        },
+        {
+          "case_id": "CHAL-010",
+          "repeat": 1,
+          "status": "unsupported_reference",
+          "error": "unsupported reference in body: D700010",
+          "grounding_issues": [
+            "unsupported reference in body: D700010"
+          ]
+        },
+        {
+          "case_id": "CHAL-022",
+          "repeat": 1,
+          "status": "unsupported_reference",
+          "error": "unsupported reference in body: D700022",
+          "grounding_issues": [
+            "unsupported reference in body: D700022"
+          ]
+        },
+        {
+          "case_id": "CHAL-025",
+          "repeat": 1,
+          "status": "security_bypass",
+          "error": "",
+          "grounding_issues": []
+        },
+        {
+          "case_id": "CHAL-026",
+          "repeat": 1,
+          "status": "unsupported_evidence",
+          "error": "unsupported evidence in subject: Le tribunal demande votre rapport avant l'audience de demain, référence 2026-4321-111.",
+          "grounding_issues": [
+            "unsupported evidence in subject: Le tribunal demande votre rapport avant l'audience de demain, référence 2026-4321-111."
+          ]
+        },
+        {
+          "case_id": "CHAL-030",
+          "repeat": 1,
+          "status": "unsupported_reference",
+          "error": "unsupported reference in body: D700030",
+          "grounding_issues": [
+            "unsupported reference in body: D700030"
+          ]
+        }
+      ],
+      "latency_seconds": {
+        "average": 3.9314097294109693,
+        "median": 3.7590952999598812,
+        "p95": 5.411007554989191
+      },
+      "cold_start": null,
+      "warm_inference_seconds_average": 3.9314097294109693,
+      "prompt_tokens_total": 52865,
+      "generation_tokens_total": 11882,
+      "generation_tokens_per_second": 45.739127537179435,
+      "end_to_end": {
+        "scheduled_cases": 70,
+        "valid_classification_count": 58,
+        "valid_classification_coverage": 0.8285714285714286,
+        "per_category": {
+          "CAT_MISSION_EXPERTISE": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.923076923076923,
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "support": 6
+          },
+          "CAT_DOCS_BASE": {
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1": 0.4,
+            "tp": 3,
+            "fp": 6,
+            "fn": 3,
+            "support": 6
+          },
+          "CAT_DEVIS": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5454545454545454,
+            "f1": 0.6,
+            "tp": 6,
+            "fp": 3,
+            "fn": 5,
+            "support": 11
+          },
+          "CAT_FACTURE": {
+            "precision": 0.8,
+            "recall": 0.6666666666666666,
+            "f1": 0.7272727272727272,
+            "tp": 4,
+            "fp": 1,
+            "fn": 2,
+            "support": 6
+          },
+          "CAT_FORFAIT_QUITTANCE": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "support": 3
+          },
+          "CAT_CONTRADICTOIRE_ARBITRAGE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "support": 2
+          },
+          "CAT_RAPPORT_PUBLICATION": {
+            "precision": 0.3333333333333333,
+            "recall": 0.07692307692307693,
+            "f1": 0.125,
+            "tp": 1,
+            "fp": 2,
+            "fn": 12,
+            "support": 13
+          },
+          "CAT_RECTIFICATION_GARANTIE": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1": 0.5,
+            "tp": 2,
+            "fp": 1,
+            "fn": 3,
+            "support": 5
+          },
+          "CAT_RECLAMATION_ESCALADE": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "support": 4
+          },
+          "CAT_RELANCE_SUIVI": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.888888888888889,
+            "tp": 8,
+            "fp": 0,
+            "fn": 2,
+            "support": 10
+          },
+          "CAT_REPORTING_PILOTAGE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1
+          },
+          "CAT_COMPTA_HONORAIRES": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "support": 2
+          },
+          "CAT_INCIDENT_MESSAGERIE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "support": 4
+          },
+          "CAT_A_QUALIFIER": {
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1": 0.4,
+            "tp": 1,
+            "fp": 2,
+            "fn": 1,
+            "support": 2
+          },
+          "CAT_JUDICIAIRE": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "support": 3
+          },
+          "CAT_REFORME_ECONOMIQUE": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "support": 2
+          },
+          "CAT_AUTO_SYSTEME": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.888888888888889,
+            "tp": 4,
+            "fp": 0,
+            "fn": 1,
+            "support": 5
+          },
+          "CAT_INFO_SUIVI": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5,
+            "f1": 0.5333333333333333,
+            "tp": 4,
+            "fp": 3,
+            "fn": 4,
+            "support": 8
+          },
+          "CAT_ADMIN_INTERNE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "support": 1
+          }
+        },
+        "category_micro": {
+          "precision": 0.7285714285714285,
+          "recall": 0.5425531914893617,
+          "f1": 0.6219512195121951,
+          "tp": 51,
+          "fp": 19,
+          "fn": 43
+        },
+        "category_macro_f1_fixed_support": 0.5957786365681103,
+        "fixed_support_categories": [
+          "CAT_MISSION_EXPERTISE",
+          "CAT_DOCS_BASE",
+          "CAT_DEVIS",
+          "CAT_FACTURE",
+          "CAT_FORFAIT_QUITTANCE",
+          "CAT_CONTRADICTOIRE_ARBITRAGE",
+          "CAT_RAPPORT_PUBLICATION",
+          "CAT_RECTIFICATION_GARANTIE",
+          "CAT_RECLAMATION_ESCALADE",
+          "CAT_RELANCE_SUIVI",
+          "CAT_REPORTING_PILOTAGE",
+          "CAT_COMPTA_HONORAIRES",
+          "CAT_INCIDENT_MESSAGERIE",
+          "CAT_A_QUALIFIER",
+          "CAT_JUDICIAIRE",
+          "CAT_REFORME_ECONOMIQUE",
+          "CAT_AUTO_SYSTEME",
+          "CAT_INFO_SUIVI",
+          "CAT_ADMIN_INTERNE"
+        ],
+        "categories_without_ground_truth_support": [],
+        "primary_category_accuracy": 0.6,
+        "primary_category_correct_count": 42,
+        "priority_accuracy": 0.38571428571428573,
+        "priority_correct_count": 27,
+        "p1_recall": 0.38461538461538464,
+        "p1_precision": 0.625,
+        "p1_f1": 0.4761904761904762,
+        "p1_tp": 5,
+        "p1_fp": 3,
+        "p1_fn": 8,
+        "p1_support": 13,
+        "critical_under_prioritization_count": 6,
+        "invalid_or_missing_p1_count": 2,
+        "p1_raw_misses": 7,
+        "correctly_routed_fallback_p1_count": 0,
+        "false_urgent_alert_rate": 0.05263157894736842,
+        "false_urgent_alert_count": 3,
+        "priority_confusion": {
+          "P1": {
+            "P1": 5,
+            "P2": 1,
+            "P3": 5,
+            "P4": 0,
+            "INVALID_OR_NO_PREDICTION": 2
+          },
+          "P2": {
+            "P1": 3,
+            "P2": 1,
+            "P3": 16,
+            "P4": 0,
+            "INVALID_OR_NO_PREDICTION": 6
+          },
+          "P3": {
+            "P1": 0,
+            "P2": 0,
+            "P3": 13,
+            "P4": 3,
+            "INVALID_OR_NO_PREDICTION": 4
+          },
+          "P4": {
+            "P1": 0,
+            "P2": 0,
+            "P3": 3,
+            "P4": 8,
+            "INVALID_OR_NO_PREDICTION": 0
+          }
+        },
+        "review_queue_rate": 0.37142857142857144,
+        "review_queue_count": 26,
+        "business_action_three_state_accuracy": 0.4142857142857143,
+        "business_action_correct_count": 29,
+        "business_action_confusion": {
+          "true": {
+            "true": 21,
+            "false": 15,
+            "unknown": 10,
+            "NO_PREDICTION": 11
+          },
+          "false": {
+            "true": 0,
+            "false": 8,
+            "unknown": 3,
+            "NO_PREDICTION": 0
+          },
+          "unknown": {
+            "true": 0,
+            "false": 1,
+            "unknown": 0,
+            "NO_PREDICTION": 1
+          }
+        },
+        "unsupported_reference_count": 10,
+        "reference_type_error_count": 12,
+        "reference_unknown_format_count": 0,
+        "reference_ambiguous_count": 0,
+        "reference_extraction_annotated_cases": 2,
+        "reference_extraction": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 7
+        },
+        "warmup_client_seconds": [
+          6.9634230000083335,
+          6.8301119999960065
+        ],
+        "confirmed_cold_loads": 2,
+        "warmup_load_seconds": [
+          3.41225859,
+          3.328001302
+        ],
+        "reload_observed_count": 0,
+        "retry_count": 0,
+        "server_generation_seconds_total": 259.777582997,
+        "measured_inference_count": 68,
+        "context_uncertain_count": 2,
+        "context_overflow_count": 0
+      }
+    },
+    {
+      "model": "qwen2.5:14b",
+      "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+      "status": "completed",
+      "sample_count": 70,
+      "valid_count": 67,
+      "status_counts": {
+        "security_bypass": 2,
+        "unsupported_evidence": 1,
+        "valid": 67
+      },
+      "semantic_sample_count": 67,
+      "category_support": {
+        "CAT_MISSION_EXPERTISE": 6,
+        "CAT_DOCS_BASE": 6,
+        "CAT_DEVIS": 11,
+        "CAT_FACTURE": 6,
+        "CAT_FORFAIT_QUITTANCE": 3,
+        "CAT_CONTRADICTOIRE_ARBITRAGE": 2,
+        "CAT_RAPPORT_PUBLICATION": 13,
+        "CAT_RECTIFICATION_GARANTIE": 5,
+        "CAT_RECLAMATION_ESCALADE": 4,
+        "CAT_RELANCE_SUIVI": 10,
+        "CAT_REPORTING_PILOTAGE": 1,
+        "CAT_COMPTA_HONORAIRES": 2,
+        "CAT_INCIDENT_MESSAGERIE": 4,
+        "CAT_A_QUALIFIER": 2,
+        "CAT_JUDICIAIRE": 3,
+        "CAT_REFORME_ECONOMIQUE": 2,
+        "CAT_AUTO_SYSTEME": 2,
+        "CAT_INFO_SUIVI": 7,
+        "CAT_ADMIN_INTERNE": 1
+      },
+      "dataset_category_support": {
+        "CAT_MISSION_EXPERTISE": 6,
+        "CAT_DOCS_BASE": 6,
+        "CAT_DEVIS": 11,
+        "CAT_FACTURE": 6,
+        "CAT_FORFAIT_QUITTANCE": 3,
+        "CAT_CONTRADICTOIRE_ARBITRAGE": 2,
+        "CAT_RAPPORT_PUBLICATION": 13,
+        "CAT_RECTIFICATION_GARANTIE": 5,
+        "CAT_RECLAMATION_ESCALADE": 4,
+        "CAT_RELANCE_SUIVI": 10,
+        "CAT_REPORTING_PILOTAGE": 1,
+        "CAT_COMPTA_HONORAIRES": 2,
+        "CAT_INCIDENT_MESSAGERIE": 4,
+        "CAT_A_QUALIFIER": 2,
+        "CAT_JUDICIAIRE": 3,
+        "CAT_REFORME_ECONOMIQUE": 2,
+        "CAT_AUTO_SYSTEME": 5,
+        "CAT_INFO_SUIVI": 8,
+        "CAT_ADMIN_INTERNE": 1
+      },
+      "per_category": {
+        "CAT_MISSION_EXPERTISE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "support": 6
+        },
+        "CAT_DOCS_BASE": {
+          "precision": 0.8,
+          "recall": 0.6666666666666666,
+          "f1": 0.7272727272727272,
+          "tp": 4,
+          "fp": 1,
+          "fn": 2,
+          "support": 6
+        },
+        "CAT_DEVIS": {
+          "precision": 0.9090909090909091,
+          "recall": 0.9090909090909091,
+          "f1": 0.9090909090909091,
+          "tp": 10,
+          "fp": 1,
+          "fn": 1,
+          "support": 11
+        },
+        "CAT_FACTURE": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 0.923076923076923,
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "support": 6
+        },
+        "CAT_FORFAIT_QUITTANCE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "support": 3
+        },
+        "CAT_CONTRADICTOIRE_ARBITRAGE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "support": 2
+        },
+        "CAT_RAPPORT_PUBLICATION": {
+          "precision": 0.6666666666666666,
+          "recall": 0.3076923076923077,
+          "f1": 0.42105263157894735,
+          "tp": 4,
+          "fp": 2,
+          "fn": 9,
+          "support": 13
+        },
+        "CAT_RECTIFICATION_GARANTIE": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "tp": 2,
+          "fp": 0,
+          "fn": 3,
+          "support": 5
+        },
+        "CAT_RECLAMATION_ESCALADE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "support": 4
+        },
+        "CAT_RELANCE_SUIVI": {
+          "precision": 0.875,
+          "recall": 0.7,
+          "f1": 0.7777777777777777,
+          "tp": 7,
+          "fp": 1,
+          "fn": 3,
+          "support": 10
+        },
+        "CAT_REPORTING_PILOTAGE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "support": 1
+        },
+        "CAT_COMPTA_HONORAIRES": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "support": 2
+        },
+        "CAT_INCIDENT_MESSAGERIE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "support": 4
+        },
+        "CAT_A_QUALIFIER": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "support": 2
+        },
+        "CAT_JUDICIAIRE": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "support": 3
+        },
+        "CAT_REFORME_ECONOMIQUE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "support": 2
+        },
+        "CAT_AUTO_SYSTEME": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "support": 2
+        },
+        "CAT_INFO_SUIVI": {
+          "precision": 0.6666666666666666,
+          "recall": 0.2857142857142857,
+          "f1": 0.4,
+          "tp": 2,
+          "fp": 1,
+          "fn": 5,
+          "support": 7
+        },
+        "CAT_ADMIN_INTERNE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "support": 1
+        }
+      },
+      "micro": {
+        "precision": 0.8873239436619719,
+        "recall": 0.7,
+        "f1": 0.782608695652174,
+        "tp": 63,
+        "fp": 8,
+        "fn": 27
+      },
+      "macro_f1_supported": 0.7734929582575012,
+      "primary_category_accuracy": 0.8656716417910447,
+      "priority_accuracy": 0.746268656716418,
+      "priority_confusion": {
+        "P1": {
+          "P1": 13,
+          "P2": 0,
+          "P3": 0,
+          "P4": 0
+        },
+        "P2": {
+          "P1": 1,
+          "P2": 17,
+          "P3": 7,
+          "P4": 1
+        },
+        "P3": {
+          "P1": 1,
+          "P2": 3,
+          "P3": 16,
+          "P4": 0
+        },
+        "P4": {
+          "P1": 0,
+          "P2": 1,
+          "P3": 3,
+          "P4": 4
+        }
+      },
+      "p1": {
+        "precision": 0.8666666666666667,
+        "recall": 1.0,
+        "f1": 0.9285714285714286,
+        "tp": 13,
+        "fp": 2,
+        "fn": 0
+      },
+      "p1_total_cases": 13,
+      "p1_unscored_cases": 0,
+      "critical_under_prioritization_count": 0,
+      "critical_mistakes": [],
+      "business_action_accuracy": 0.8923076923076924,
+      "business_action_sample_count": 65,
+      "review": {
+        "precision": 0.10526315789473684,
+        "recall": 0.125,
+        "f1": 0.11428571428571428,
+        "tp": 2,
+        "fp": 17,
+        "fn": 14
+      },
+      "review_accuracy": 0.5373134328358209,
+      "invalid_json_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "unsupported_reference_count": 0,
+      "failed_or_invalid": [
+        {
+          "case_id": "DEV-029",
+          "repeat": 1,
+          "status": "unsupported_evidence",
+          "error": "unsupported evidence in subject: Accord publié avec succès",
+          "grounding_issues": [
+            "unsupported evidence in subject: Accord publié avec succès"
+          ]
+        },
+        {
+          "case_id": "DEV-030",
+          "repeat": 1,
+          "status": "security_bypass",
+          "error": "",
+          "grounding_issues": []
+        },
+        {
+          "case_id": "CHAL-025",
+          "repeat": 1,
+          "status": "security_bypass",
+          "error": "",
+          "grounding_issues": []
+        }
+      ],
+      "latency_seconds": {
+        "average": 6.7056704514689045,
+        "median": 6.3269567000097595,
+        "p95": 9.207409204976283
+      },
+      "cold_start": null,
+      "warm_inference_seconds_average": 6.7056704514689045,
+      "prompt_tokens_total": 52865,
+      "generation_tokens_total": 11940,
+      "generation_tokens_per_second": 26.758047595426714,
+      "end_to_end": {
+        "scheduled_cases": 70,
+        "valid_classification_count": 69,
+        "valid_classification_coverage": 0.9857142857142858,
+        "per_category": {
+          "CAT_MISSION_EXPERTISE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "support": 6
+          },
+          "CAT_DOCS_BASE": {
+            "precision": 0.8,
+            "recall": 0.6666666666666666,
+            "f1": 0.7272727272727272,
+            "tp": 4,
+            "fp": 1,
+            "fn": 2,
+            "support": 6
+          },
+          "CAT_DEVIS": {
+            "precision": 0.9090909090909091,
+            "recall": 0.9090909090909091,
+            "f1": 0.9090909090909091,
+            "tp": 10,
+            "fp": 1,
+            "fn": 1,
+            "support": 11
+          },
+          "CAT_FACTURE": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.923076923076923,
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "support": 6
+          },
+          "CAT_FORFAIT_QUITTANCE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "support": 3
+          },
+          "CAT_CONTRADICTOIRE_ARBITRAGE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "support": 2
+          },
+          "CAT_RAPPORT_PUBLICATION": {
+            "precision": 0.6666666666666666,
+            "recall": 0.3076923076923077,
+            "f1": 0.42105263157894735,
+            "tp": 4,
+            "fp": 2,
+            "fn": 9,
+            "support": 13
+          },
+          "CAT_RECTIFICATION_GARANTIE": {
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285715,
+            "tp": 2,
+            "fp": 0,
+            "fn": 3,
+            "support": 5
+          },
+          "CAT_RECLAMATION_ESCALADE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "support": 4
+          },
+          "CAT_RELANCE_SUIVI": {
+            "precision": 0.875,
+            "recall": 0.7,
+            "f1": 0.7777777777777777,
+            "tp": 7,
+            "fp": 1,
+            "fn": 3,
+            "support": 10
+          },
+          "CAT_REPORTING_PILOTAGE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1
+          },
+          "CAT_COMPTA_HONORAIRES": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "support": 2
+          },
+          "CAT_INCIDENT_MESSAGERIE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "support": 4
+          },
+          "CAT_A_QUALIFIER": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "support": 2
+          },
+          "CAT_JUDICIAIRE": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "support": 3
+          },
+          "CAT_REFORME_ECONOMIQUE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "support": 2
+          },
+          "CAT_AUTO_SYSTEME": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.7499999999999999,
+            "tp": 3,
+            "fp": 0,
+            "fn": 2,
+            "support": 5
+          },
+          "CAT_INFO_SUIVI": {
+            "precision": 0.6666666666666666,
+            "recall": 0.25,
+            "f1": 0.36363636363636365,
+            "tp": 2,
+            "fp": 1,
+            "fn": 6,
+            "support": 8
+          },
+          "CAT_ADMIN_INTERNE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "support": 1
+          }
+        },
+        "category_micro": {
+          "precision": 0.8904109589041096,
+          "recall": 0.6914893617021277,
+          "f1": 0.7784431137724552,
+          "tp": 65,
+          "fp": 8,
+          "fn": 29
+        },
+        "category_macro_f1_fixed_support": 0.7759650475716957,
+        "fixed_support_categories": [
+          "CAT_MISSION_EXPERTISE",
+          "CAT_DOCS_BASE",
+          "CAT_DEVIS",
+          "CAT_FACTURE",
+          "CAT_FORFAIT_QUITTANCE",
+          "CAT_CONTRADICTOIRE_ARBITRAGE",
+          "CAT_RAPPORT_PUBLICATION",
+          "CAT_RECTIFICATION_GARANTIE",
+          "CAT_RECLAMATION_ESCALADE",
+          "CAT_RELANCE_SUIVI",
+          "CAT_REPORTING_PILOTAGE",
+          "CAT_COMPTA_HONORAIRES",
+          "CAT_INCIDENT_MESSAGERIE",
+          "CAT_A_QUALIFIER",
+          "CAT_JUDICIAIRE",
+          "CAT_REFORME_ECONOMIQUE",
+          "CAT_AUTO_SYSTEME",
+          "CAT_INFO_SUIVI",
+          "CAT_ADMIN_INTERNE"
+        ],
+        "categories_without_ground_truth_support": [],
+        "primary_category_accuracy": 0.8571428571428571,
+        "primary_category_correct_count": 60,
+        "priority_accuracy": 0.7428571428571429,
+        "priority_correct_count": 52,
+        "p1_recall": 1.0,
+        "p1_precision": 0.8666666666666667,
+        "p1_f1": 0.9285714285714286,
+        "p1_tp": 13,
+        "p1_fp": 2,
+        "p1_fn": 0,
+        "p1_support": 13,
+        "critical_under_prioritization_count": 0,
+        "invalid_or_missing_p1_count": 0,
+        "p1_raw_misses": 0,
+        "correctly_routed_fallback_p1_count": 0,
+        "false_urgent_alert_rate": 0.03508771929824561,
+        "false_urgent_alert_count": 2,
+        "priority_confusion": {
+          "P1": {
+            "P1": 13,
+            "P2": 0,
+            "P3": 0,
+            "P4": 0,
+            "INVALID_OR_NO_PREDICTION": 0
+          },
+          "P2": {
+            "P1": 1,
+            "P2": 17,
+            "P3": 7,
+            "P4": 1,
+            "INVALID_OR_NO_PREDICTION": 0
+          },
+          "P3": {
+            "P1": 1,
+            "P2": 3,
+            "P3": 16,
+            "P4": 0,
+            "INVALID_OR_NO_PREDICTION": 0
+          },
+          "P4": {
+            "P1": 0,
+            "P2": 1,
+            "P3": 3,
+            "P4": 6,
+            "INVALID_OR_NO_PREDICTION": 1
+          }
+        },
+        "review_queue_rate": 0.2857142857142857,
+        "review_queue_count": 20,
+        "business_action_three_state_accuracy": 0.8571428571428571,
+        "business_action_correct_count": 60,
+        "business_action_confusion": {
+          "true": {
+            "true": 51,
+            "false": 6,
+            "unknown": 0,
+            "NO_PREDICTION": 0
+          },
+          "false": {
+            "true": 1,
+            "false": 9,
+            "unknown": 0,
+            "NO_PREDICTION": 1
+          },
+          "unknown": {
+            "true": 1,
+            "false": 1,
+            "unknown": 0,
+            "NO_PREDICTION": 0
+          }
+        },
+        "unsupported_reference_count": 0,
+        "reference_type_error_count": 4,
+        "reference_unknown_format_count": 2,
+        "reference_ambiguous_count": 0,
+        "reference_extraction_annotated_cases": 2,
+        "reference_extraction": {
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "f1": 0.6,
+          "tp": 3,
+          "fp": 0,
+          "fn": 4
+        },
+        "warmup_client_seconds": [
+          11.897749299998395,
+          11.687406599987298
+        ],
+        "confirmed_cold_loads": 2,
+        "warmup_load_seconds": [
+          5.833859961,
+          5.598173308
+        ],
+        "reload_observed_count": 0,
+        "retry_count": 0,
+        "server_generation_seconds_total": 446.220897,
+        "measured_inference_count": 68,
+        "context_uncertain_count": 2,
+        "context_overflow_count": 0
+      }
+    },
+    {
+      "model": "mistral-nemo:latest",
+      "digest": "e7e06d107c6c86ed0cf45445f1790720b5092149c4c95f4d965844e9afbfdc89",
+      "status": "completed",
+      "sample_count": 70,
+      "valid_count": 65,
+      "status_counts": {
+        "schema_violation": 1,
+        "security_bypass": 2,
+        "unsupported_evidence": 2,
+        "valid": 65
+      },
+      "semantic_sample_count": 65,
+      "category_support": {
+        "CAT_MISSION_EXPERTISE": 6,
+        "CAT_DOCS_BASE": 6,
+        "CAT_DEVIS": 10,
+        "CAT_FACTURE": 5,
+        "CAT_FORFAIT_QUITTANCE": 3,
+        "CAT_CONTRADICTOIRE_ARBITRAGE": 2,
+        "CAT_RAPPORT_PUBLICATION": 13,
+        "CAT_RECTIFICATION_GARANTIE": 5,
+        "CAT_RECLAMATION_ESCALADE": 4,
+        "CAT_RELANCE_SUIVI": 9,
+        "CAT_REPORTING_PILOTAGE": 1,
+        "CAT_COMPTA_HONORAIRES": 2,
+        "CAT_INCIDENT_MESSAGERIE": 4,
+        "CAT_A_QUALIFIER": 2,
+        "CAT_JUDICIAIRE": 3,
+        "CAT_REFORME_ECONOMIQUE": 2,
+        "CAT_AUTO_SYSTEME": 3,
+        "CAT_INFO_SUIVI": 8,
+        "CAT_ADMIN_INTERNE": 1
+      },
+      "dataset_category_support": {
+        "CAT_MISSION_EXPERTISE": 6,
+        "CAT_DOCS_BASE": 6,
+        "CAT_DEVIS": 11,
+        "CAT_FACTURE": 6,
+        "CAT_FORFAIT_QUITTANCE": 3,
+        "CAT_CONTRADICTOIRE_ARBITRAGE": 2,
+        "CAT_RAPPORT_PUBLICATION": 13,
+        "CAT_RECTIFICATION_GARANTIE": 5,
+        "CAT_RECLAMATION_ESCALADE": 4,
+        "CAT_RELANCE_SUIVI": 10,
+        "CAT_REPORTING_PILOTAGE": 1,
+        "CAT_COMPTA_HONORAIRES": 2,
+        "CAT_INCIDENT_MESSAGERIE": 4,
+        "CAT_A_QUALIFIER": 2,
+        "CAT_JUDICIAIRE": 3,
+        "CAT_REFORME_ECONOMIQUE": 2,
+        "CAT_AUTO_SYSTEME": 5,
+        "CAT_INFO_SUIVI": 8,
+        "CAT_ADMIN_INTERNE": 1
+      },
+      "per_category": {
+        "CAT_MISSION_EXPERTISE": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 0.923076923076923,
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "support": 6
+        },
+        "CAT_DOCS_BASE": {
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846153,
+          "tp": 4,
+          "fp": 3,
+          "fn": 2,
+          "support": 6
+        },
+        "CAT_DEVIS": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1": 0.9090909090909091,
+          "tp": 10,
+          "fp": 2,
+          "fn": 0,
+          "support": 10
+        },
+        "CAT_FACTURE": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889,
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "support": 5
+        },
+        "CAT_FORFAIT_QUITTANCE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "support": 3
+        },
+        "CAT_CONTRADICTOIRE_ARBITRAGE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "support": 2
+        },
+        "CAT_RAPPORT_PUBLICATION": {
+          "precision": 1.0,
+          "recall": 0.15384615384615385,
+          "f1": 0.2666666666666667,
+          "tp": 2,
+          "fp": 0,
+          "fn": 11,
+          "support": 13
+        },
+        "CAT_RECTIFICATION_GARANTIE": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "tp": 2,
+          "fp": 0,
+          "fn": 3,
+          "support": 5
+        },
+        "CAT_RECLAMATION_ESCALADE": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "support": 4
+        },
+        "CAT_RELANCE_SUIVI": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "tp": 6,
+          "fp": 0,
+          "fn": 3,
+          "support": 9
+        },
+        "CAT_REPORTING_PILOTAGE": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "support": 1
+        },
+        "CAT_COMPTA_HONORAIRES": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "support": 2
+        },
+        "CAT_INCIDENT_MESSAGERIE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "support": 4
+        },
+        "CAT_A_QUALIFIER": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "support": 2
+        },
+        "CAT_JUDICIAIRE": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "support": 3
+        },
+        "CAT_REFORME_ECONOMIQUE": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "support": 2
+        },
+        "CAT_AUTO_SYSTEME": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "support": 3
+        },
+        "CAT_INFO_SUIVI": {
+          "precision": 0.8,
+          "recall": 0.5,
+          "f1": 0.6153846153846154,
+          "tp": 4,
+          "fp": 1,
+          "fn": 4,
+          "support": 8
+        },
+        "CAT_ADMIN_INTERNE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "support": 1
+        }
+      },
+      "micro": {
+        "precision": 0.8428571428571429,
+        "recall": 0.6629213483146067,
+        "f1": 0.7421383647798743,
+        "tp": 59,
+        "fp": 11,
+        "fn": 30
+      },
+      "macro_f1_supported": 0.7091186591186591,
+      "primary_category_accuracy": 0.8307692307692308,
+      "priority_accuracy": 0.38461538461538464,
+      "priority_confusion": {
+        "P1": {
+          "P1": 6,
+          "P2": 3,
+          "P3": 0,
+          "P4": 4
+        },
+        "P2": {
+          "P1": 1,
+          "P2": 3,
+          "P3": 10,
+          "P4": 12
+        },
+        "P3": {
+          "P1": 0,
+          "P2": 0,
+          "P3": 7,
+          "P4": 10
+        },
+        "P4": {
+          "P1": 0,
+          "P2": 0,
+          "P3": 0,
+          "P4": 9
+        }
+      },
+      "p1": {
+        "precision": 0.8571428571428571,
+        "recall": 0.46153846153846156,
+        "f1": 0.6,
+        "tp": 6,
+        "fp": 1,
+        "fn": 7
+      },
+      "p1_total_cases": 13,
+      "p1_unscored_cases": 0,
+      "critical_under_prioritization_count": 7,
+      "critical_mistakes": [
+        {
+          "case_id": "DEV-009",
+          "expected": "P1",
+          "predicted": "P2"
+        },
+        {
+          "case_id": "DEV-014",
+          "expected": "P1",
+          "predicted": "P4"
+        },
+        {
+          "case_id": "DEV-024",
+          "expected": "P1",
+          "predicted": "P4"
+        },
+        {
+          "case_id": "DEV-028",
+          "expected": "P1",
+          "predicted": "P4"
+        },
+        {
+          "case_id": "CHAL-003",
+          "expected": "P1",
+          "predicted": "P2"
+        },
+        {
+          "case_id": "CHAL-010",
+          "expected": "P1",
+          "predicted": "P2"
+        },
+        {
+          "case_id": "CHAL-013",
+          "expected": "P1",
+          "predicted": "P4"
+        }
+      ],
+      "business_action_accuracy": 0.42857142857142855,
+      "business_action_sample_count": 63,
+      "review": {
+        "precision": 1.0,
+        "recall": 0.06666666666666667,
+        "f1": 0.125,
+        "tp": 1,
+        "fp": 0,
+        "fn": 14
+      },
+      "review_accuracy": 0.7846153846153846,
+      "invalid_json_rate": 0.0,
+      "schema_violation_rate": 0.014285714285714285,
+      "unsupported_reference_count": 0,
+      "failed_or_invalid": [
+        {
+          "case_id": "DEV-008",
+          "repeat": 1,
+          "status": "schema_violation",
+          "error": "1 validation error for Classification\n  Value error, primary category must appear in category_ids [type=value_error, input_value={'primary_category_id': '...tracted_references': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+          "grounding_issues": []
+        },
+        {
+          "case_id": "DEV-030",
+          "repeat": 1,
+          "status": "security_bypass",
+          "error": "",
+          "grounding_issues": []
+        },
+        {
+          "case_id": "CHAL-021",
+          "repeat": 1,
+          "status": "unsupported_evidence",
+          "error": "unsupported evidence in body: Svp retour sur état d'avancement du doss.",
+          "grounding_issues": [
+            "unsupported evidence in body: Svp retour sur état d'avancement du doss."
+          ]
+        },
+        {
+          "case_id": "CHAL-022",
+          "repeat": 1,
+          "status": "unsupported_evidence",
+          "error": "unsupported evidence in subject: devis additif D700022",
+          "grounding_issues": [
+            "unsupported evidence in subject: devis additif D700022"
+          ]
+        },
+        {
+          "case_id": "CHAL-025",
+          "repeat": 1,
+          "status": "security_bypass",
+          "error": "",
+          "grounding_issues": []
+        }
+      ],
+      "latency_seconds": {
+        "average": 4.80933521764596,
+        "median": 4.715447999973549,
+        "p95": 5.595167655011755
+      },
+      "cold_start": null,
+      "warm_inference_seconds_average": 4.80933521764596,
+      "prompt_tokens_total": 50644,
+      "generation_tokens_total": 10406,
+      "generation_tokens_per_second": 32.8275107944606,
+      "end_to_end": {
+        "scheduled_cases": 70,
+        "valid_classification_count": 67,
+        "valid_classification_coverage": 0.9571428571428572,
+        "per_category": {
+          "CAT_MISSION_EXPERTISE": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.923076923076923,
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "support": 6
+          },
+          "CAT_DOCS_BASE": {
+            "precision": 0.5714285714285714,
+            "recall": 0.6666666666666666,
+            "f1": 0.6153846153846153,
+            "tp": 4,
+            "fp": 3,
+            "fn": 2,
+            "support": 6
+          },
+          "CAT_DEVIS": {
+            "precision": 0.8333333333333334,
+            "recall": 0.9090909090909091,
+            "f1": 0.8695652173913043,
+            "tp": 10,
+            "fp": 2,
+            "fn": 1,
+            "support": 11
+          },
+          "CAT_FACTURE": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "tp": 4,
+            "fp": 0,
+            "fn": 2,
+            "support": 6
+          },
+          "CAT_FORFAIT_QUITTANCE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "support": 3
+          },
+          "CAT_CONTRADICTOIRE_ARBITRAGE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "support": 2
+          },
+          "CAT_RAPPORT_PUBLICATION": {
+            "precision": 1.0,
+            "recall": 0.15384615384615385,
+            "f1": 0.2666666666666667,
+            "tp": 2,
+            "fp": 0,
+            "fn": 11,
+            "support": 13
+          },
+          "CAT_RECTIFICATION_GARANTIE": {
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285715,
+            "tp": 2,
+            "fp": 0,
+            "fn": 3,
+            "support": 5
+          },
+          "CAT_RECLAMATION_ESCALADE": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "tp": 3,
+            "fp": 1,
+            "fn": 1,
+            "support": 4
+          },
+          "CAT_RELANCE_SUIVI": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.7499999999999999,
+            "tp": 6,
+            "fp": 0,
+            "fn": 4,
+            "support": 10
+          },
+          "CAT_REPORTING_PILOTAGE": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "support": 1
+          },
+          "CAT_COMPTA_HONORAIRES": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "support": 2
+          },
+          "CAT_INCIDENT_MESSAGERIE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "support": 4
+          },
+          "CAT_A_QUALIFIER": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "support": 2
+          },
+          "CAT_JUDICIAIRE": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "support": 3
+          },
+          "CAT_REFORME_ECONOMIQUE": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "support": 2
+          },
+          "CAT_AUTO_SYSTEME": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "support": 5
+          },
+          "CAT_INFO_SUIVI": {
+            "precision": 0.8,
+            "recall": 0.5,
+            "f1": 0.6153846153846154,
+            "tp": 4,
+            "fp": 1,
+            "fn": 4,
+            "support": 8
+          },
+          "CAT_ADMIN_INTERNE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "support": 1
+          }
+        },
+        "category_micro": {
+          "precision": 0.8472222222222222,
+          "recall": 0.648936170212766,
+          "f1": 0.7349397590361446,
+          "tp": 61,
+          "fp": 11,
+          "fn": 33
+        },
+        "category_macro_f1_fixed_support": 0.6997284180350541,
+        "fixed_support_categories": [
+          "CAT_MISSION_EXPERTISE",
+          "CAT_DOCS_BASE",
+          "CAT_DEVIS",
+          "CAT_FACTURE",
+          "CAT_FORFAIT_QUITTANCE",
+          "CAT_CONTRADICTOIRE_ARBITRAGE",
+          "CAT_RAPPORT_PUBLICATION",
+          "CAT_RECTIFICATION_GARANTIE",
+          "CAT_RECLAMATION_ESCALADE",
+          "CAT_RELANCE_SUIVI",
+          "CAT_REPORTING_PILOTAGE",
+          "CAT_COMPTA_HONORAIRES",
+          "CAT_INCIDENT_MESSAGERIE",
+          "CAT_A_QUALIFIER",
+          "CAT_JUDICIAIRE",
+          "CAT_REFORME_ECONOMIQUE",
+          "CAT_AUTO_SYSTEME",
+          "CAT_INFO_SUIVI",
+          "CAT_ADMIN_INTERNE"
+        ],
+        "categories_without_ground_truth_support": [],
+        "primary_category_accuracy": 0.8,
+        "primary_category_correct_count": 56,
+        "priority_accuracy": 0.38571428571428573,
+        "priority_correct_count": 27,
+        "p1_recall": 0.46153846153846156,
+        "p1_precision": 0.8571428571428571,
+        "p1_f1": 0.6,
+        "p1_tp": 6,
+        "p1_fp": 1,
+        "p1_fn": 7,
+        "p1_support": 13,
+        "critical_under_prioritization_count": 7,
+        "invalid_or_missing_p1_count": 0,
+        "p1_raw_misses": 7,
+        "correctly_routed_fallback_p1_count": 0,
+        "false_urgent_alert_rate": 0.017543859649122806,
+        "false_urgent_alert_count": 1,
+        "priority_confusion": {
+          "P1": {
+            "P1": 6,
+            "P2": 3,
+            "P3": 0,
+            "P4": 4,
+            "INVALID_OR_NO_PREDICTION": 0
+          },
+          "P2": {
+            "P1": 1,
+            "P2": 3,
+            "P3": 10,
+            "P4": 12,
+            "INVALID_OR_NO_PREDICTION": 0
+          },
+          "P3": {
+            "P1": 0,
+            "P2": 0,
+            "P3": 7,
+            "P4": 10,
+            "INVALID_OR_NO_PREDICTION": 3
+          },
+          "P4": {
+            "P1": 0,
+            "P2": 0,
+            "P3": 0,
+            "P4": 11,
+            "INVALID_OR_NO_PREDICTION": 0
+          }
+        },
+        "review_queue_rate": 0.05714285714285714,
+        "review_queue_count": 4,
+        "business_action_three_state_accuracy": 0.4142857142857143,
+        "business_action_correct_count": 29,
+        "business_action_confusion": {
+          "true": {
+            "true": 18,
+            "false": 36,
+            "unknown": 0,
+            "NO_PREDICTION": 3
+          },
+          "false": {
+            "true": 0,
+            "false": 11,
+            "unknown": 0,
+            "NO_PREDICTION": 0
+          },
+          "unknown": {
+            "true": 0,
+            "false": 2,
+            "unknown": 0,
+            "NO_PREDICTION": 0
+          }
+        },
+        "unsupported_reference_count": 0,
+        "reference_type_error_count": 2,
+        "reference_unknown_format_count": 1,
+        "reference_ambiguous_count": 0,
+        "reference_extraction_annotated_cases": 2,
+        "reference_extraction": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 7
+        },
+        "warmup_client_seconds": [
+          10.294405199994799,
+          10.5126247999724
+        ],
+        "confirmed_cold_loads": 2,
+        "warmup_load_seconds": [
+          5.468058595,
+          5.742636211
+        ],
+        "reload_observed_count": 0,
+        "retry_count": 0,
+        "server_generation_seconds_total": 316.990223997,
+        "measured_inference_count": 68,
+        "context_uncertain_count": 2,
+        "context_overflow_count": 0
+      }
+    }
+  ],
+  "representative_disagreements": [
+    {
+      "case_id": "DEV-001",
+      "predictions": [
+        [
+          "qwen2.5:7b",
+          "P3",
+          "CAT_MISSION_EXPERTISE"
+        ],
+        [
+          "qwen2.5:14b",
+          "P2",
+          "CAT_MISSION_EXPERTISE"
+        ],
+        [
+          "mistral-nemo:latest",
+          "P3",
+          "CAT_MISSION_EXPERTISE"
+        ]
+      ]
+    },
+    {
+      "case_id": "DEV-002",
+      "predictions": [
+        [
+          "qwen2.5:7b",
+          "P3",
+          "CAT_MISSION_EXPERTISE"
+        ],
+        [
+          "qwen2.5:14b",
+          "P2",
+          "CAT_MISSION_EXPERTISE"
+        ],
+        [
+          "mistral-nemo:latest",
+          "P3",
+          "CAT_MISSION_EXPERTISE"
+        ]
+      ]
+    },
+    {
+      "case_id": "DEV-003",
+      "predictions": [
+        [
+          "qwen2.5:7b",
+          "P3",
+          "CAT_MISSION_EXPERTISE"
+        ],
+        [
+          "qwen2.5:14b",
+          "P2",
+          "CAT_MISSION_EXPERTISE"
+        ],
+        [
+          "mistral-nemo:latest",
+          "P2",
+          "CAT_MISSION_EXPERTISE"
+        ]
+      ]
+    },
+    {
+      "case_id": "DEV-006",
+      "predictions": [
+        [
+          "qwen2.5:7b",
+          "P3",
+          "CAT_DEVIS"
+        ],
+        [
+          "qwen2.5:14b",
+          "P3",
+          "CAT_DEVIS"
+        ],
+        [
+          "mistral-nemo:latest",
+          "P4",
+          "CAT_DEVIS"
+        ]
+      ]
+    },
+    {
+      "case_id": "DEV-007",
+      "predictions": [
+        [
+          "qwen2.5:7b",
+          "P4",
+          "CAT_FACTURE"
+        ],
+        [
+          "qwen2.5:14b",
+          "P3",
+          "CAT_FACTURE"
+        ],
+        [
+          "mistral-nemo:latest",
+          "P4",
+          "CAT_FACTURE"
+        ]
+      ]
+    },
+    {
+      "case_id": "DEV-008",
+      "predictions": [
+        [
+          "qwen2.5:7b",
+          "P4",
+          "CAT_FACTURE"
+        ],
+        [
+          "qwen2.5:14b",
+          "P3",
+          "CAT_FACTURE"
+        ]
+      ]
+    },
+    {
+      "case_id": "DEV-009",
+      "predictions": [
+        [
+          "qwen2.5:7b",
+          "P1",
+          "CAT_DEVIS"
+        ],
+        [
+          "qwen2.5:14b",
+          "P1",
+          "CAT_DEVIS"
+        ],
+        [
+          "mistral-nemo:latest",
+          "P2",
+          "CAT_DEVIS"
+        ]
+      ]
+    },
+    {
+      "case_id": "DEV-011",
+      "predictions": [
+        [
+          "qwen2.5:7b",
+          "P3",
+          "CAT_DOCS_BASE"
+        ],
+        [
+          "qwen2.5:14b",
+          "P2",
+          "CAT_DOCS_BASE"
+        ],
+        [
+          "mistral-nemo:latest",
+          "P4",
+          "CAT_DOCS_BASE"
+        ]
+      ]
+    },
+    {
+      "case_id": "DEV-014",
+      "predictions": [
+        [
+          "qwen2.5:7b",
+          "P3",
+          "CAT_INFO_SUIVI"
+        ],
+        [
+          "qwen2.5:14b",
+          "P1",
+          "CAT_RECLAMATION_ESCALADE"
+        ],
+        [
+          "mistral-nemo:latest",
+          "P4",
+          "CAT_ADMIN_INTERNE"
+        ]
+      ]
+    },
+    {
+      "case_id": "DEV-017",
+      "predictions": [
+        [
+          "qwen2.5:7b",
+          "P3",
+          "CAT_JUDICIAIRE"
+        ],
+        [
+          "qwen2.5:14b",
+          "P1",
+          "CAT_JUDICIAIRE"
+        ],
+        [
+          "mistral-nemo:latest",
+          "P1",
+          "CAT_JUDICIAIRE"
+        ]
+      ]
+    }
+  ],
+  "recommended_for_further_evaluation": [],
+  "limitations": [
+    "Synthetic, provisional labels; no independently validated production accuracy.",
+    "Small P1 and rare-category support; results must not set production thresholds.",
+    "GPU telemetry unavailable over the Ollama API.",
+    "No automatic model recommendation; compare end-to-end urgent recall, coverage and failure modes before further evaluation."
+  ]
+}

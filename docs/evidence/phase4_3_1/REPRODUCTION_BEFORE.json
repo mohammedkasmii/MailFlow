@@ -1,0 +1,52 @@
+{
+  "root": "other copy",
+  "F1_manifest_confidentiality": {
+    "redaction_map_terms_found_in_manifest": 38,
+    "manifest_has_raw_denylist_key": true,
+    "validator_excludes_manifest_from_scan": true,
+    "generated_files_with_any_term": [
+      "01_CLASSIFICATION_TAXONOMY.md",
+      "02_BUSINESS_RULES.md",
+      "04_BUSINESS_GLOSSARY.md",
+      "05_SENDER_PATTERNS.md",
+      "MANIFEST.json"
+    ]
+  },
+  "F2_edge30": {
+    "requires_request_instance_identity": false,
+    "relies_on_same_reference_and_type": true
+  },
+  "F3_document_analysis_review": {
+    "STUDIO-EX-01": {
+      "document_analysis_needed": true,
+      "requires_review": false,
+      "contradiction": true
+    },
+    "STUDIO-EX-09": {
+      "document_analysis_needed": true,
+      "requires_review": false,
+      "contradiction": true
+    }
+  },
+  "F4_request_identifiers": {
+    "single_mixed_list": true,
+    "mixed_list_size": 2,
+    "separated_current_superseded_historical": false
+  },
+  "F5_priority_levels_in_model_facing_files": {
+    "total": 37,
+    "per_file": {
+      "SKILL_INSTRUCTIONS.md": 2,
+      "02_BUSINESS_RULES.md": 24,
+      "03_PRIORITY_SIGNALS.md": 6,
+      "07_SECURITY_INSTRUCTIONS.md": 1,
+      "WORKFLOW_PROMPT.md": 2,
+      "OUTPUT_SCHEMA.json": 2
+    }
+  },
+  "F6_phase44_plan": {
+    "e1_depends_on_e2_and_e2_on_e1": true,
+    "defines_observation_of_model_bound_input": false,
+    "defines_inconclusive_outcome": false
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "MailFlow Phase 3.1 candidate",
+  "status": "development_evaluation_only",
+  "model": "qwen2.5:14b",
+  "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "transport": "chat",
+  "schema": "simplified_schema",
+  "generation_settings": {
+    "context_size": 4096,
+    "output_tokens": 512,
+    "temperature": 0,
+    "seed": 42,
+    "keep_alive": "10s",
+    "timeout_seconds": 120,
+    "retries": 0,
+    "repeats": 1
+  },
+  "phase3_b_schema_hash": "10c796670746760f975833f8da41f8cf46b695db7963043f01f874baa64b4e4c",
+  "candidate_schema_hash": "10c796670746760f975833f8da41f8cf46b695db7963043f01f874baa64b4e4c",
+  "phase3_b_prompt_hash": "cf05fabb0aa7ee447292126f75ba5ae88e493a9369751f882bce305993499697",
+  "candidate_chat_prompt_hash": "2f8eac7b6ca75aac441dc2b8d22e18846067d671cb2f92d6d7d4fb54ba97fe41",
+  "prompt_content_equal_after_role_split": true,
+  "candidate_security_enabled": true,
+  "candidate_review_enabled": true,
+  "priority_guardrails_enabled": false,
+  "frozen_test_inference_calls": 0,
+  "scored_inference_calls": 79,
+  "warmup_requests": 3,
+  "source_sha256": {
+    "MailFlow-Phase3-Review.zip": "f271819cfe20aa5afc3b5c439b10574a14008091e3ca856ebe966e4362070831",
+    "docs/PRD.md": "07459c72015782e6c06d4ffb1ec936aeffd9416168c8ba8085547b3770f75e85",
+    "evaluation/email_test_dataset.json": "e8d91e68e5757bc9d69a00a1778a4632a8659c05dbefba1a617897be878d5ede",
+    "benchmarks/data/synthetic_emails.json": "248715573941f39c9007e15fbcee110ef14a768d8135ab170ccaa1beca241d72",
+    "benchmarks/data/development_challenge.json": "e799aaad692fa67d0e606d4350aca537da5a530ac74cdca89e97502b155d093e",
+    "benchmarks/candidate_rules.json": "b4e2e19b867d8d17a7bf84188106fc36869c1dad9fc7b6bace1eb7964a975ed5",
+    "knowledge-base/attachment_types.json": "b56e4f10b6bd9e291474b363291600883ccf8f159d752c4b191a18b66879d23a",
+    "knowledge-base/business_glossary.json": "1f5366398a4dbddcd541eed98f5144017f1a774f283b192b4942e253f7644ae6",
+    "knowledge-base/classification_rules.json": "df68c34dffd42132db26029a4746550ae371fb1d6a08851edd6a09aa2525e011",
+    "knowledge-base/edge_cases.json": "078990f4951c6c0c5a9f0ad2de2493ea165feec094a8b0903df2e8954d9798b9",
+    "knowledge-base/extraction_patterns.json": "27189332485a9c2c08da10f95245c4a0d6ecc614ce6c0b7c94ebb99af5ac10d7",
+    "knowledge-base/open_questions.json": "0c4b36f74b7500cf68ffa3591e903a862677e9b335fc1860776564c650ca4ddd",
+    "knowledge-base/priority_rules.json": "fc052615e7db7cc034dc1a7ac86860c9eac127fff3e51ad801dfd100be5ea0dc",
+    "knowledge-base/sender_patterns.json": "e14371136d3a6cb906b208d5267f08480483fbdb3c1133460646b0df09ddda2d",
+    "knowledge-base/taxonomy.json": "b98e4e2df7aecd3ed0b1f0ec62f069fd9e519660ae1e830d49f8f1132c4d7a83"
+  },
+  "run_sha256": {
+    "original": "e49d9b5a751d8996f37773300600748348c1e3008e6c50ee6e01fae1f1105e88",
+    "challenge": "5287b037e1787c383c26a7d83086be39672f30e3779174cc5d02cb83de38f74a",
+    "synthetic": "5fca651b7f6b7c736a28d28a856ca6f93a4d61b61b849d14ea30c02a2319cf47"
+  },
+  "synthetic_suite_sha256": "1b4e4d415e6d9ec7307d457b48664eaed93dd72dcccf2740d9199219409779ef"
+}

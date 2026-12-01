@@ -1,0 +1,847 @@
+{
+  "metadata": {
+    "schema_version": "1.1.3-draft.1",
+    "project": "MailFlow V1",
+    "resource": "business_glossary",
+    "validation_status": "PENDING_HUMAN_VALIDATION",
+    "production_enabled": false,
+    "source_basis": [
+      "J4",
+      "A1",
+      "A3",
+      "INT-20261130",
+      "GWS-20261130"
+    ],
+    "language": "fr",
+    "as_of": "2026-11-30",
+    "note": "Définitions proposées, usages rapportés; aucun délai ou seuil ne constitue une politique exécutable.",
+    "revision_history": [
+      {
+        "version": "1.0.0-draft.1",
+        "as_of": "2026-11-27",
+        "note": "Version précédente (Phase 4.0 antérieure)."
+      },
+      {
+        "version": "1.1.0-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Ajout GLOS_024 (arrêt de valeur), GLOS_025 (accord irrévocable), GLOS_026 (Trier/Trié), GLOS_027 (application métier Wexia/Workday)."
+      },
+      {
+        "version": "1.1.1-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Alignement de version du paquet (Phase 4.2); aucun changement de contenu."
+      },
+      {
+        "version": "1.1.2-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.2.1 : alignement de version uniquement; contenu inchangé."
+      },
+      {
+        "version": "1.1.3-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.3.1 : alignement de version uniquement; contenu inchangé."
+      }
+    ],
+    "provenance_vocabulary": "Voir taxonomy.json metadata.provenance_values"
+  },
+  "terms": [
+    {
+      "term_id": "GLOS_001",
+      "acronym_or_term": "PEC",
+      "observed_meaning": "Prise en charge",
+      "hypothesis_meaning": null,
+      "synonyms": [
+        "prise en charge",
+        "prise en charge de expertise véhicule"
+      ],
+      "spelling_variants": [
+        "PEC",
+        "pec",
+        "P.E.C"
+      ],
+      "interlocutor_specific_expressions": [
+        "Cover Edge / AXA : 'ci-joint la prise en charge' avec fichier 'PEC.pdf'"
+      ],
+      "associated_categories": [
+        "CAT_MISSION_EXPERTISE"
+      ],
+      "requires_human_confirmation": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_001"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_002",
+      "acronym_or_term": "HIFAD / HIFAD Express",
+      "observed_meaning": "Procédure d'indemnisation rapide avec quittance HIFAD à faire signer par l'assuré sous 48 heures",
+      "hypothesis_meaning": null,
+      "synonyms": [
+        "quittance HIFAD",
+        "procédure Hifad Express",
+        "rapport d'expertise Hifad"
+      ],
+      "spelling_variants": [
+        "HIFAD",
+        "Hifad",
+        "HIFAD EXPRESS",
+        "Hifad Express"
+      ],
+      "interlocutor_specific_expressions": [
+        "Agences RMA : 'procédure HIFAD EXPRESS', 'la quittance Hifad signé par l'assuré'"
+      ],
+      "associated_categories": [
+        "CAT_FORFAIT_QUITTANCE"
+      ],
+      "requires_human_confirmation": true,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_002"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_003",
+      "acronym_or_term": "A.A.EXPRESS",
+      "observed_meaning": "Amane Auto Express (rapport d'expertise et acceptation forfaitaire d'indemnité)",
+      "hypothesis_meaning": null,
+      "synonyms": [
+        "Amane Auto Express",
+        "AMAN AUTO EXPRESS"
+      ],
+      "spelling_variants": [
+        "A.A.EXPRESS",
+        "AMAN AUTO EXPRESS",
+        "Amane Auto Express"
+      ],
+      "interlocutor_specific_expressions": [
+        "Bureaux MAMDA-MCMA : objet 'A.A.EXPRESS : [ASSURE] / [MARQUE]'"
+      ],
+      "associated_categories": [
+        "CAT_FORFAIT_QUITTANCE"
+      ],
+      "requires_human_confirmation": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_003"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_004",
+      "acronym_or_term": "CID",
+      "observed_meaning": "Convention d'indemnisation directe (protocole inter-compagnies mentionnant un délai de 3 jours ouvrables)",
+      "hypothesis_meaning": null,
+      "synonyms": [
+        "Convention d'indemnisation direct",
+        "protocole inter compagnie"
+      ],
+      "spelling_variants": [
+        "CID"
+      ],
+      "interlocutor_specific_expressions": [
+        "SanlamAllianz (avis dommages) : 'Conformément aux délais précisés au niveau de la CID, vous disposez de trois jours ouvrables'"
+      ],
+      "associated_categories": [
+        "CAT_CONTRADICTOIRE_ARBITRAGE"
+      ],
+      "requires_human_confirmation": true,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_004"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_005",
+      "acronym_or_term": "RC",
+      "observed_meaning": "Responsabilité Civile",
+      "hypothesis_meaning": null,
+      "synonyms": [
+        "garantie RC",
+        "Responsabilité Civile"
+      ],
+      "spelling_variants": [
+        "RC",
+        "R.C"
+      ],
+      "interlocutor_specific_expressions": [
+        "Compagnies / Agences : 'garantie RC', 'et non en RC'"
+      ],
+      "associated_categories": [
+        "CAT_RECTIFICATION_GARANTIE",
+        "CAT_REPORTING_PILOTAGE"
+      ],
+      "requires_human_confirmation": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_005"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_006",
+      "acronym_or_term": "DC",
+      "observed_meaning": "Dommages Collision / Dommage Collision",
+      "hypothesis_meaning": null,
+      "synonyms": [
+        "Dommage Collision",
+        "Dommages Collision",
+        "garantie Collision"
+      ],
+      "spelling_variants": [
+        "DC",
+        "D.C"
+      ],
+      "interlocutor_specific_expressions": [
+        "Agences RMA / AXA : 'dans le cadre de DC', 'au titre de la garantie DC'"
+      ],
+      "associated_categories": [
+        "CAT_RECTIFICATION_GARANTIE"
+      ],
+      "requires_human_confirmation": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_006"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_007",
+      "acronym_or_term": "DTA",
+      "observed_meaning": "Dommages Tous Accidents",
+      "hypothesis_meaning": null,
+      "synonyms": [
+        "Dommages Tous Accidents",
+        "garantie DTA",
+        "Tierce"
+      ],
+      "spelling_variants": [
+        "DTA",
+        "RC & DTA"
+      ],
+      "interlocutor_specific_expressions": [
+        "Agences AXA / Excel SanlamAllianz : 'dans le cadre de la garantie DTA', 'CONTRAT TIERCES'"
+      ],
+      "associated_categories": [
+        "CAT_RECTIFICATION_GARANTIE",
+        "CAT_DOCS_BASE"
+      ],
+      "requires_human_confirmation": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_007"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_008",
+      "acronym_or_term": "FFT",
+      "observed_meaning": "Fiche fin de travaux",
+      "hypothesis_meaning": null,
+      "synonyms": [
+        "fiche fin de travaux"
+      ],
+      "spelling_variants": [
+        "FFT"
+      ],
+      "interlocutor_specific_expressions": [
+        "Garages / Concessionnaires (Hyundai, Westpoort) : 'attente de la FFT signé et cacheté', objet 'FFT / [ASSURE]'"
+      ],
+      "associated_categories": [
+        "CAT_FACTURE"
+      ],
+      "requires_human_confirmation": true,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_008"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_009",
+      "acronym_or_term": "VV",
+      "observed_meaning": "Valeur vénale",
+      "hypothesis_meaning": null,
+      "synonyms": [
+        "valeur vénale",
+        "valeur vénale HT",
+        "valeur vénale TTC",
+        "arrêt des valeurs"
+      ],
+      "spelling_variants": [
+        "VV"
+      ],
+      "interlocutor_specific_expressions": [
+        "Experts / Compagnies : 'VV = [MONTANT] Dhs HT', 'mode de calcul de la valeur vénale', 'arrêts des valeurs'"
+      ],
+      "associated_categories": [
+        "CAT_CONTRADICTOIRE_ARBITRAGE",
+        "CAT_DOCS_BASE",
+        "CAT_REFORME_ECONOMIQUE"
+      ],
+      "requires_human_confirmation": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_009"
+        }
+      ],
+      "production_enabled": false,
+      "revision_notes": [
+        "30/11/2026 : 'arrêt de valeur' est désormais suivi séparément (GLOS_024) car identifié comme catégorie prioritaire par la référente."
+      ]
+    },
+    {
+      "term_id": "GLOS_010",
+      "acronym_or_term": "PV",
+      "observed_meaning": "Procès-verbal",
+      "hypothesis_meaning": null,
+      "synonyms": [
+        "procès-verbal",
+        "PV complet"
+      ],
+      "spelling_variants": [
+        "PV",
+        "Pv",
+        "procès verbale",
+        "procès-verbal"
+      ],
+      "interlocutor_specific_expressions": [
+        "Agences : 'Le Pv est encours d'instruction', 'pas encore reçu le procès-verbal'"
+      ],
+      "associated_categories": [
+        "CAT_DOCS_BASE",
+        "CAT_RELANCE_SUIVI"
+      ],
+      "requires_human_confirmation": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_010"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_011",
+      "acronym_or_term": "SR",
+      "observed_meaning": "Sous réserve (pièces mises sous réserve lors de l'accord sur devis, à contrôler au démontage)",
+      "hypothesis_meaning": null,
+      "synonyms": [
+        "pièces sous réserve",
+        "sous réserves"
+      ],
+      "spelling_variants": [
+        "SR",
+        "sous réserve",
+        "sous réserves"
+      ],
+      "interlocutor_specific_expressions": [
+        "Garages / Agences : 'pièces SR', 'contrôle des pièces sous réserve'"
+      ],
+      "associated_categories": [
+        "CAT_DEVIS",
+        "CAT_MISSION_EXPERTISE"
+      ],
+      "requires_human_confirmation": true,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_011"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_012",
+      "acronym_or_term": "GED",
+      "observed_meaning": "Système documentaire auquel sont rattachées les factures de réparation (SanlamAllianz)",
+      "hypothesis_meaning": "Gestion Électronique de Documents",
+      "synonyms": [],
+      "spelling_variants": [
+        "GED"
+      ],
+      "interlocutor_specific_expressions": [
+        "SanlamAllianz : 'factures de réparation rattachées à la GED et dont les rapports ne sont toujours pas publiés sur ARDEX'"
+      ],
+      "associated_categories": [
+        "CAT_REPORTING_PILOTAGE",
+        "CAT_RAPPORT_PUBLICATION"
+      ],
+      "requires_human_confirmation": true,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_012"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_013",
+      "acronym_or_term": "ARDEX / Omega / Ecosys / My-auto",
+      "observed_meaning": "Plateformes numériques assureurs utilisées pour publier rapports, devis, factures d'honoraires ou télécharger les documents de sinistre",
+      "hypothesis_meaning": null,
+      "synonyms": [
+        "le système",
+        "la plateforme de gestion",
+        "l'application Omega"
+      ],
+      "spelling_variants": [
+        "ARDEX",
+        "Omega",
+        "OMEGA",
+        "OmegaFlow",
+        "Ecosys",
+        "My-auto"
+      ],
+      "interlocutor_specific_expressions": [
+        "SanlamAllianz : 'publiés sur ARDEX', 'Uploader la facture d'honoraires sur Ecosys', 'indexation sur My-auto'",
+        "RMA : 'publié sur OMEGA', 'n'apparaît toujours pas sur l'application Omega'"
+      ],
+      "associated_categories": [
+        "CAT_RAPPORT_PUBLICATION",
+        "CAT_REPORTING_PILOTAGE",
+        "CAT_COMPTA_HONORAIRES"
+      ],
+      "requires_human_confirmation": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_013"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_014",
+      "acronym_or_term": "BR",
+      "observed_meaning": "Bonne réception (utilisé aussi bien comme accusé que comme formule unique accompagnant l'envoi d'une pièce jointe)",
+      "hypothesis_meaning": null,
+      "synonyms": [
+        "Bonne réception",
+        "BONNE RÉCEPTION",
+        "Bien reçu"
+      ],
+      "spelling_variants": [
+        "BR",
+        "Bonne reception",
+        "BONNE RECEPTION",
+        "BONNE RÉCEPTION"
+      ],
+      "interlocutor_specific_expressions": [
+        "Garages et agences (Westpoort, Fatmi, Chtioui, MAMDA Taourirt) : envoi de facture, carte grise ou rapport signé avec pour seul texte 'BR' ou 'BONNE RECEPTION'"
+      ],
+      "associated_categories": [
+        "CAT_A_QUALIFIER",
+        "CAT_FACTURE",
+        "CAT_DOCS_BASE",
+        "CAT_FORFAIT_QUITTANCE"
+      ],
+      "requires_human_confirmation": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_014"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_015",
+      "acronym_or_term": "EAD",
+      "observed_meaning": null,
+      "hypothesis_meaning": "Expertise À Distance (procédure alternative entraînant l'annulation d'une mission terrain classique)",
+      "synonyms": [
+        "procédure EAD"
+      ],
+      "spelling_variants": [
+        "EAD"
+      ],
+      "interlocutor_specific_expressions": [
+        "Agence SanlamAllianz : 'le client a opté pour la procédure EAD merci d'annuler cette mission'"
+      ],
+      "associated_categories": [
+        "CAT_RELANCE_SUIVI"
+      ],
+      "requires_human_confirmation": true,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_015"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_016",
+      "acronym_or_term": "SAVA",
+      "observed_meaning": null,
+      "hypothesis_meaning": "Procédure spécifique AXA / Cover Edge liée aux prises en charge assistance automobile",
+      "synonyms": [
+        "procédure SAVA AXA"
+      ],
+      "spelling_variants": [
+        "SAVA"
+      ],
+      "interlocutor_specific_expressions": [
+        "Cabinet (en réponse à Cover Edge) : 'Dans le cadre de la procédure SAVA AXA, nous vous avisons suite au sinistre...'"
+      ],
+      "associated_categories": [
+        "CAT_MISSION_EXPERTISE"
+      ],
+      "requires_human_confirmation": true,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_016"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_017",
+      "acronym_or_term": "BGD / BD",
+      "observed_meaning": "Bureau Direct d'assurance (identifiant d'agence directe dans les noms et adresses e-mail)",
+      "hypothesis_meaning": "BGD = Bureau de Gestion Directe / Bureau Direct",
+      "synonyms": [
+        "Bureau Direct"
+      ],
+      "spelling_variants": [
+        "BGD",
+        "BD",
+        "bdg (faute de frappe observée)"
+      ],
+      "interlocutor_specific_expressions": [
+        "RMA / AtlantaSanad / SanlamAllianz : 'BGD OUJDA...', 'BD OUJDA...', 'Bureau Direct...'"
+      ],
+      "associated_categories": [
+        "CAT_INCIDENT_MESSAGERIE"
+      ],
+      "requires_human_confirmation": true,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_017"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_018",
+      "acronym_or_term": "WW",
+      "observed_meaning": "Immatriculation provisoire de véhicule neuf au Maroc",
+      "hypothesis_meaning": null,
+      "synonyms": [
+        "immatriculation WW"
+      ],
+      "spelling_variants": [
+        "WW"
+      ],
+      "interlocutor_specific_expressions": [
+        "Agences : 'le véhicule est actuellement muni d'une immatriculation WW' (argument fréquent en contestation remplacement vs réparation)"
+      ],
+      "associated_categories": [
+        "CAT_RECLAMATION_ESCALADE",
+        "CAT_MISSION_EXPERTISE"
+      ],
+      "requires_human_confirmation": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_018"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_019",
+      "acronym_or_term": "VHC / AVD / ARG",
+      "observed_meaning": "Abréviations carrosserie : véhicule (VHC), avant droit (AVD), arrière gauche (ARG)",
+      "hypothesis_meaning": null,
+      "synonyms": [
+        "véhicule",
+        "porte avant droite",
+        "porte arrière gauche"
+      ],
+      "spelling_variants": [
+        "VHC",
+        "vch",
+        "AVD",
+        "ARG"
+      ],
+      "interlocutor_specific_expressions": [
+        "Agences : 'Le VHC est pret', 'le vch et pret pour les photo apres', 'portes AVD et ARG'"
+      ],
+      "associated_categories": [
+        "CAT_MISSION_EXPERTISE",
+        "CAT_RECLAMATION_ESCALADE"
+      ],
+      "requires_human_confirmation": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_019"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_020",
+      "acronym_or_term": "FMSAR",
+      "observed_meaning": "Organisme émetteur de la liste d'arbitrage citée lors de la désignation d'un expert arbitre",
+      "hypothesis_meaning": "Fédération Marocaine des Sociétés d'Assurances et de Réassurance",
+      "synonyms": [],
+      "spelling_variants": [
+        "FMSAR"
+      ],
+      "interlocutor_specific_expressions": [
+        "AXA : 'conformément à la liste d'arbitrage communiqué par la FMSAR, nous vous désignons comme expert arbitre'"
+      ],
+      "associated_categories": [
+        "CAT_CONTRADICTOIRE_ARBITRAGE"
+      ],
+      "requires_human_confirmation": true,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_020"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_021",
+      "acronym_or_term": "MASG / MASL / MASA / CAC / VAS / VAD / 7DAK",
+      "observed_meaning": null,
+      "hypothesis_meaning": "Codes internes SanlamAllianz : entités organisationnelles (MASG/MASL/MASA), colonnes Excel (VAS = Véhicule Assuré, VAD = Véhicule Adverse, CAC = inconnu), mode d'assistance (ALLIANZ 7DAK)",
+      "synonyms": [],
+      "spelling_variants": [
+        "MASG",
+        "MASL",
+        "MASA",
+        "CAC",
+        "VAS",
+        "VAD",
+        "ALLIANZ 7DAK"
+      ],
+      "interlocutor_specific_expressions": [
+        "SanlamAllianz : suffixes d'affichage d'expéditeurs et en-têtes du fichier Excel 'ETAT SHOUL.xlsx'"
+      ],
+      "associated_categories": [
+        "CAT_REPORTING_PILOTAGE",
+        "CAT_COMPTA_HONORAIRES"
+      ],
+      "requires_human_confirmation": true,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_021"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_022",
+      "acronym_or_term": "Rapport de carence / Rapport estimatif",
+      "observed_meaning": "Types de rapports exigés pour les missions en suspens : carence après 1 mois sans suite et 3 relances ; estimatif après 6 mois suivant la prise de photos",
+      "hypothesis_meaning": null,
+      "synonyms": [
+        "missions en suspend"
+      ],
+      "spelling_variants": [
+        "rapport de carence",
+        "rapport estimatif"
+      ],
+      "interlocutor_specific_expressions": [
+        "AtlantaSanad (démarche qualité) : règles de clôture des missions en suspens"
+      ],
+      "associated_categories": [
+        "CAT_REPORTING_PILOTAGE",
+        "CAT_RELANCE_SUIVI"
+      ],
+      "requires_human_confirmation": true,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_022"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "term_id": "GLOS_023",
+      "acronym_or_term": "SRV",
+      "observed_meaning": null,
+      "hypothesis_meaning": "Pièces sous réserve (usage exact à confirmer)",
+      "synonyms": [],
+      "spelling_variants": [
+        "SRV"
+      ],
+      "interlocutor_specific_expressions": [],
+      "associated_categories": [
+        "CAT_DEVIS",
+        "CAT_MISSION_EXPERTISE"
+      ],
+      "requires_human_confirmation": true,
+      "source_refs": [
+        {
+          "source_id": "A1",
+          "pages": "10"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "term_id": "GLOS_024",
+      "acronym_or_term": "Arrêt de valeur / arrêt des valeurs",
+      "observed_meaning": null,
+      "hypothesis_meaning": "Fixation de la valeur (vénale) du véhicule dans une procédure de réforme économique / épave; rapproché de SUB_ARRET_VALEURS.",
+      "synonyms": [
+        "arrêt des valeurs",
+        "arrêts des valeurs",
+        "VV"
+      ],
+      "spelling_variants": [
+        "arret de valeur",
+        "arrêt de valeurs"
+      ],
+      "interlocutor_specific_expressions": [],
+      "associated_categories": [
+        "CAT_REFORME_ECONOMIQUE",
+        "CAT_CONTRADICTOIRE_ARBITRAGE"
+      ],
+      "requires_human_confirmation": true,
+      "provenance": "EMPLOYEE_CONFIRMED (importance) / PROPOSED (définition)",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        },
+        {
+          "source_id": "J4",
+          "entry_id": "GLOS_009"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "term_id": "GLOS_025",
+      "acronym_or_term": "Accord irrévocable / lettre irrévocable",
+      "observed_meaning": "Lettre irrévocable cachetée/légalisée retournée par l'assuré (observée dans les audits).",
+      "hypothesis_meaning": "Le terme employé 'accord irrévocable' désignerait ce même document ou l'accord associé; équivalence à confirmer.",
+      "synonyms": [
+        "lettre irrévocable"
+      ],
+      "spelling_variants": [
+        "accord irrevocable",
+        "lettre irrevocable"
+      ],
+      "interlocutor_specific_expressions": [],
+      "associated_categories": [
+        "CAT_FORFAIT_QUITTANCE",
+        "CAT_REFORME_ECONOMIQUE"
+      ],
+      "requires_human_confirmation": true,
+      "provenance": "EMPLOYEE_CONFIRMED (importance) / OBSERVED_IN_MAILBOX_AUDIT (lettre irrévocable)",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        },
+        {
+          "source_id": "J1",
+          "entry_id": "CAT_FORFAIT_QUITTANCE"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "term_id": "GLOS_026",
+      "acronym_or_term": "Trier / Trié (interface MailFlow)",
+      "observed_meaning": null,
+      "hypothesis_meaning": "Action de l'utilisatrice indiquant que l'e-mail a été pris en compte dans MailFlow; ne signifie pas que la mission ou le dossier est traité.",
+      "synonyms": [],
+      "spelling_variants": [
+        "Traité (libellé antérieur PRD 0.1.0)"
+      ],
+      "interlocutor_specific_expressions": [],
+      "associated_categories": [],
+      "requires_human_confirmation": true,
+      "provenance": "EXTERNAL_REVIEW + PROPOSED",
+      "source_refs": [
+        {
+          "source_id": "REV-A-20261130"
+        },
+        {
+          "source_id": "REV-B-20261128"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "term_id": "GLOS_027",
+      "acronym_or_term": "Application métier de gestion des missions (Wexia / Workday)",
+      "observed_meaning": "Application existante qui gère l'attribution, le cycle de vie des missions et les opérations métier; MailFlow ne la duplique pas.",
+      "hypothesis_meaning": "Historiquement appelée Wexia dans le projet; 'Workday' mentionné lors de l'entretien du 30/11. Même produit, produits distincts ou erreur de transcription : non déterminé.",
+      "synonyms": [],
+      "spelling_variants": [
+        "Wexia",
+        "Workday"
+      ],
+      "interlocutor_specific_expressions": [],
+      "associated_categories": [],
+      "requires_human_confirmation": true,
+      "provenance": "EMPLOYEE_CONFIRMED (rôle) / PENDING (nom)",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ]
+    }
+  ]
+}

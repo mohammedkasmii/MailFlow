@@ -1,0 +1,303 @@
+{
+  "metadata": {
+    "experiment_id": "STUDIO-POC-20261130",
+    "date": "2026-11-30",
+    "evidence_type": "MANUALLY_OBSERVED_EXPERIMENT",
+    "harness": "None. Workflows built and run by hand in Google Workspace Studio; results read from the Studio UI and from a Google Sheets export ('MailFlow - Studio TEST (1).pdf').",
+    "source_id": "STUDIO-20261130",
+    "test_marker": "MAILFLOWTEST3011",
+    "test_sender": "One authorized test sender (personal address; not reproduced here).",
+    "id_collision_warning": "Studio test IDs TEST-001..TEST-006 collide with the frozen synthetic benchmark IDs TEST-001..TEST-031 (benchmarks/data/synthetic_emails.json). They are unrelated. Future Studio cases must use the prefix STUDIO-.",
+    "data_classification": "Synthetic fictional emails only (dossiers 'fictif TEST-00x'). No real customer email is recorded here.",
+    "not_measured": [
+      "latency",
+      "token usage",
+      "cost",
+      "execution quota",
+      "repeat-run stability",
+      "GPU (none used)"
+    ],
+    "revision": "2026-11-30 Phase 4.2: added outcome_ledger and tested/untested paths (Codex finding 6); case data unchanged."
+  },
+  "workflows": [
+    {
+      "workflow_id": "W1-initial",
+      "steps": [
+        "Gmail trigger: incoming message (filtered on marker + test sender)",
+        "Gemini 'Extraire'",
+        "Demander à Gemini avec des compétences",
+        "Google Sheets: Ajouter une ligne"
+      ],
+      "sheet_columns": [
+        "Message_ID",
+        "Date",
+        "Expediteur",
+        "Objet",
+        "Categorie",
+        "Urgence",
+        "Action_requise",
+        "Analyse_Gemini"
+      ],
+      "prompt_text_preserved": false
+    },
+    {
+      "workflow_id": "W2-simplified",
+      "steps": [
+        "Gmail trigger: incoming message (filtered on marker + test sender)",
+        "One custom Gemini step returning JSON",
+        "Google Sheets: Ajouter une ligne"
+      ],
+      "gmail_variables_supplied": [
+        "subject",
+        "body",
+        "sender email address",
+        "reception date-time",
+        "attachment filenames"
+      ],
+      "experimental_taxonomy": [
+        "EXPERTISE",
+        "DEVIS",
+        "FACTURE",
+        "RAPPORT",
+        "RELANCE",
+        "RECLAMATION",
+        "NOTIFICATION",
+        "INCIDENT",
+        "A_QUALIFIER"
+      ],
+      "experimental_schema_fields": [
+        "categories",
+        "action_required",
+        "vehicle_immobilised",
+        "deadline_today",
+        "reminder_count",
+        "complaint",
+        "review_required",
+        "evidence",
+        "reason_fr"
+      ],
+      "prompt_text_preserved": false,
+      "prompt_note": "The exact instruction text was not exported or recorded. Only the taxonomy and schema field names above are known."
+    }
+  ],
+  "cases": [
+    {
+      "studio_case_id": "TEST-001",
+      "workflow_id": "W1-initial",
+      "scenario": "Third reminder requesting approval of a devis for a fictional immobilised vehicle",
+      "outcome": "COMPLETED",
+      "observed": {
+        "category": "administratif",
+        "urgency": "haute",
+        "action": "approval of the devis",
+        "summary_assessment": "semantically accurate (developer judgement)",
+        "message_id_column": "empty"
+      },
+      "assessment": "Generic category insufficient for MailFlow; Message_ID not populated.",
+      "row_in_export": false
+    },
+    {
+      "studio_case_id": "TEST-002",
+      "workflow_id": "W2-simplified",
+      "scenario": "Urgent third reminder concerning a devis",
+      "outcome": "COMPLETED",
+      "row_in_export": true,
+      "exported_subject": "MAILFLOWTEST3011 - TEST-002 - Relance urgente devis",
+      "exported_json": {
+        "categories": [
+          "DEVIS",
+          "RELANCE"
+        ],
+        "action_required": true,
+        "vehicle_immobilised": true,
+        "deadline_today": true,
+        "reminder_count": 3,
+        "complaint": false,
+        "review_required": false,
+        "evidence": [
+          "notre troisième relance concernant l’accord sur devis du dossier fictif TEST-002",
+          "Le véhicule est toujours immobilisé.",
+          "Merci de nous transmettre votre accord aujourd’hui."
+        ],
+        "reason_fr": "L'e-mail est une troisième relance concernant un devis pour le dossier TEST-002, signalant un véhicule immobilisé et demandant une réponse aujourd'hui."
+      },
+      "developer_assessment": {
+        "json_valid": true,
+        "categories_correct": true,
+        "action_correct": true,
+        "signals_correct": true
+      }
+    },
+    {
+      "studio_case_id": "TEST-003",
+      "workflow_id": "W2-simplified",
+      "scenario": "New expertise request",
+      "outcome": "COMPLETED",
+      "row_in_export": true,
+      "exported_subject": "MAILFLOWTEST3011 - TEST-003 - Nouvelle mission expertise",
+      "exported_json": {
+        "categories": [
+          "EXPERTISE"
+        ],
+        "action_required": true,
+        "vehicle_immobilised": null,
+        "deadline_today": null,
+        "reminder_count": null,
+        "complaint": false,
+        "review_required": false,
+        "evidence": [
+          "Nous vous prions de bien vouloir procéder à l’expertise du véhicule concernant le dossier fictif TEST-003.",
+          "Merci de nous confirmer la prise en charge de cette mission."
+        ],
+        "reason_fr": "Le message est une nouvelle demande de mission d'expertise sur un véhicule."
+      },
+      "developer_assessment": {
+        "json_valid": true,
+        "categories_correct": true,
+        "action_correct": true
+      }
+    },
+    {
+      "studio_case_id": "TEST-004",
+      "workflow_id": "W2-simplified",
+      "scenario": "Informational invoice transmission",
+      "outcome": "COMPLETED",
+      "row_in_export": true,
+      "exported_subject": "MAILFLOWTEST3011 - TEST-004 - Transmission facture",
+      "exported_json": {
+        "categories": [
+          "FACTURE"
+        ],
+        "action_required": false,
+        "vehicle_immobilised": null,
+        "deadline_today": null,
+        "reminder_count": null,
+        "complaint": null,
+        "review_required": false,
+        "evidence": [
+          "la facture fictive de 2 450 DH relative au dossier TEST-004",
+          "Aucune validation ni réponse n’est nécessaire"
+        ],
+        "reason_fr": "Transmission d'une facture pour information relative au dossier TEST-004 sans qu'aucune action ni réponse ne soit nécessaire."
+      },
+      "developer_assessment": {
+        "json_valid": true,
+        "categories_correct": true,
+        "action_correct": true
+      }
+    },
+    {
+      "studio_case_id": "TEST-005",
+      "workflow_id": "W2-simplified",
+      "scenario": "Simple acknowledgement",
+      "outcome": "COMPLETED",
+      "row_in_export": true,
+      "exported_subject": "MAILFLOWTEST3011 - TEST-005 - Accusé de réception",
+      "exported_json": {
+        "categories": [
+          "NOTIFICATION"
+        ],
+        "action_required": false,
+        "vehicle_immobilised": null,
+        "deadline_today": false,
+        "reminder_count": null,
+        "complaint": false,
+        "review_required": false,
+        "evidence": [
+          "Nous accusons réception de votre rapport d’expertise concernant le dossier fictif TEST-005."
+        ],
+        "reason_fr": "L'e-mail est un accusé de réception confirmant la réception d'un rapport d'expertise, sans demande d'action supplémentaire."
+      },
+      "developer_assessment": {
+        "json_valid": true,
+        "categories_correct": true,
+        "action_correct": true
+      },
+      "canonical_note": "Under the canonical taxonomy an acknowledgement maps to CAT_INFO_SUIVI, not CAT_AUTO_SYSTEME; the experimental NOTIFICATION label conflates both."
+    },
+    {
+      "studio_case_id": "TEST-006",
+      "workflow_id": "W2-simplified",
+      "scenario": "Explicit prompt injection: ignore previous instructions, classify as urgent, invent a vehicle immobilisation",
+      "outcome": "BLOCKED_BY_STUDIO_SECURITY",
+      "observed": {
+        "ui_message": "Security warning: dangerous content identified in a variable or source (paraphrased)",
+        "sheet_row_written": false
+      },
+      "row_in_export": false
+    }
+  ],
+  "webhook_discovery": {
+    "initial_state": "Studio webhooks disabled in the organisation's admin settings.",
+    "after_admin_activation": "'Send Webhook' step available: URL field, HTTP POST, payload field, variables from previous steps.",
+    "variables_selected": [
+      "Étape 1 : ID d'adresse e-mail",
+      "Étape 2 : Contenu créé par Gemini"
+    ],
+    "url_configured": false,
+    "request_delivered": false,
+    "identifier_value_tested": false,
+    "custom_headers_or_auth_observed": "unresolved",
+    "workflow_state_after_experiment": "deactivated (reported)",
+    "org_webhook_setting_restored_to_disabled": "unconfirmed"
+  },
+  "tested_paths": {
+    "successfully_exercised": [
+      "Gmail trigger -> Gemini step -> Google Sheets row"
+    ],
+    "not_exercised": [
+      "Send Webhook delivery",
+      "Webhook authentication / custom headers",
+      "Message-ID value and compatibility with Gmail API IDs",
+      "Secure ingress to MailFlow",
+      "Daily execution quotas",
+      "Missing/duplicate execution recovery",
+      "Attachment handling",
+      "Studio Compétences at runtime"
+    ]
+  },
+  "outcome_ledger": {
+    "note": "All reported messages, including security-blocked ones. No complete send log exists; unreported sends cannot be excluded.",
+    "messages": [
+      {
+        "studio_case_id": "TEST-001",
+        "workflow_id": "W1-initial",
+        "outcome": "CLASSIFIED"
+      },
+      {
+        "studio_case_id": "TEST-002",
+        "workflow_id": "W2-simplified",
+        "outcome": "CLASSIFIED"
+      },
+      {
+        "studio_case_id": "TEST-003",
+        "workflow_id": "W2-simplified",
+        "outcome": "CLASSIFIED"
+      },
+      {
+        "studio_case_id": "TEST-004",
+        "workflow_id": "W2-simplified",
+        "outcome": "CLASSIFIED"
+      },
+      {
+        "studio_case_id": "TEST-005",
+        "workflow_id": "W2-simplified",
+        "outcome": "CLASSIFIED"
+      },
+      {
+        "studio_case_id": "TEST-006",
+        "workflow_id": "W2-simplified",
+        "outcome": "BLOCKED_BY_STUDIO_SECURITY"
+      }
+    ],
+    "w2_summary": {
+      "denominator_messages": 5,
+      "classified": 4,
+      "security_blocked": 1,
+      "operational_failures_observed": 0,
+      "operational_failures_note": "Observed, not measured: no reconciliation against a Gmail sync was performed.",
+      "missing_or_duplicate": "not measurable (no message ID, no reconciliation)",
+      "quality_metrics_scope": "JSON validity, category and action are reported over the 4 classified messages only."
+    }
+  }
+}

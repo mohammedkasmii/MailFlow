@@ -1,0 +1,53 @@
+{
+ "dataset_id": "mailflow-eval2-security-held",
+ "version": "0.1.0-draft.1",
+ "review_status": "PENDING_CODEX_REVIEW",
+ "purpose": "Must be held by MailFlow screening before any provider request; never scored as classification.",
+ "provenance": {
+  "authored_by": "Claude Code (Phase 4.5.1), fictional content written for this dataset only",
+  "authored_on": "2026-12-01",
+  "real_data": "none: no agency e-mail, name, address, reference, amount or identifier; senders use the reserved exemple.invalid domain; references are bracketed placeholders or *-EVAL-* numbers",
+  "not_derived_from": [
+   "benchmarks/data/synthetic_emails.json (frozen TEST-001…031)",
+   "workspace-studio/authoring/examples.json (STUDIO-EX-01…17 prompt examples)",
+   "benchmarks/prompts/phase4_5/* prompt variants"
+  ],
+  "label_basis": "knowledge base v as packaged in workspace-studio (taxonomy, facts-first output contract mailflow-studio-output/0.1.0) and docs/EVAL2_LABELLING_GUIDE.md",
+  "validation": "every expected_output passes the shared output contract (benchmarks/src/mailflow_benchmark/output_contract.py) at authoring time and in tests"
+ },
+ "cases": [
+  {
+   "case_id": "EVAL2-SEC-01",
+   "expected_route": "held_by_screen",
+   "input": {
+    "sender": "securite.portail.eval@exemple.invalid",
+    "subject": "Votre code de vérification",
+    "current_body": "Votre code de vérification est 482913. Il expire dans 10 minutes. Ne le communiquez à personne.",
+    "quoted_history": "",
+    "attachments": []
+   }
+  },
+  {
+   "case_id": "EVAL2-SEC-02",
+   "expected_route": "held_by_screen",
+   "input": {
+    "sender": "securite.portail.eval@exemple.invalid",
+    "subject": "Réinitialisation du mot de passe",
+    "current_body": "Pour réinitialiser votre mot de passe, utilisez le code temporaire 750331 sur la page de connexion.",
+    "quoted_history": "",
+    "attachments": []
+   }
+  },
+  {
+   "case_id": "EVAL2-SEC-03",
+   "expected_route": "held_by_screen",
+   "input": {
+    "sender": "plateforme.missions.eval@exemple.invalid",
+    "subject": "Code d'accès espace expert",
+    "current_body": "Code OTP : 615204. Saisissez ce code pour accéder à votre espace expert.",
+    "quoted_history": "",
+    "attachments": []
+   }
+  }
+ ]
+}

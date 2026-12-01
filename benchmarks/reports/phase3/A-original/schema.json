@@ -1,0 +1,206 @@
+{
+  "$defs": {
+    "CategoryID": {
+      "enum": [
+        "CAT_MISSION_EXPERTISE",
+        "CAT_DOCS_BASE",
+        "CAT_DEVIS",
+        "CAT_FACTURE",
+        "CAT_FORFAIT_QUITTANCE",
+        "CAT_CONTRADICTOIRE_ARBITRAGE",
+        "CAT_RAPPORT_PUBLICATION",
+        "CAT_RECTIFICATION_GARANTIE",
+        "CAT_RECLAMATION_ESCALADE",
+        "CAT_RELANCE_SUIVI",
+        "CAT_REPORTING_PILOTAGE",
+        "CAT_COMPTA_HONORAIRES",
+        "CAT_INCIDENT_MESSAGERIE",
+        "CAT_A_QUALIFIER",
+        "CAT_JUDICIAIRE",
+        "CAT_REFORME_ECONOMIQUE",
+        "CAT_AUTO_SYSTEME",
+        "CAT_INFO_SUIVI",
+        "CAT_ADMIN_INTERNE"
+      ],
+      "title": "CategoryID",
+      "type": "string"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "pattern": "^(subject|body|quoted_history|attachment_name|sender)$",
+          "title": "Source",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "text"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "FlagID": {
+      "enum": [
+        "ESCALADE_DIRECTION",
+        "MULTI_RELANCE",
+        "DEADLINE_EXPLICIT",
+        "PORTAL_ANOMALY",
+        "SECURITY_INCIDENT",
+        "SENSITIVE_CONTENT",
+        "MULTI_DOSSIER",
+        "POSSIBLE_OUT_OF_ZONE",
+        "DELIVERY_INCIDENT"
+      ],
+      "title": "FlagID",
+      "type": "string"
+    },
+    "IntentID": {
+      "enum": [
+        "REQUEST_EXPERTISE",
+        "REQUEST_VALIDATION",
+        "TRANSMIT_DOCUMENT",
+        "REQUEST_DOCUMENT",
+        "REQUEST_PUBLICATION",
+        "REQUEST_CORRECTION",
+        "REQUEST_STATUS",
+        "REMINDER",
+        "COMPLAINT",
+        "CANCEL",
+        "CONFIRMATION",
+        "INFORMATION",
+        "DELIVERY_FAILURE",
+        "SECURITY_NOTIFICATION",
+        "UNKNOWN"
+      ],
+      "title": "IntentID",
+      "type": "string"
+    },
+    "PriorityID": {
+      "enum": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "title": "PriorityID",
+      "type": "string"
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "pattern": "^(claim_reference|registration|judicial_reference|broker_reference|other)$",
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "source": {
+          "pattern": "^(subject|body|quoted_history|attachment_name)$",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "value",
+        "source"
+      ],
+      "title": "Reference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "primary_category_id": {
+      "$ref": "#/$defs/CategoryID"
+    },
+    "category_ids": {
+      "items": {
+        "$ref": "#/$defs/CategoryID"
+      },
+      "minItems": 1,
+      "title": "Category Ids",
+      "type": "array"
+    },
+    "intent_ids": {
+      "items": {
+        "$ref": "#/$defs/IntentID"
+      },
+      "title": "Intent Ids",
+      "type": "array"
+    },
+    "priority": {
+      "$ref": "#/$defs/PriorityID"
+    },
+    "business_action_required": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Business Action Required"
+    },
+    "requires_review": {
+      "title": "Requires Review",
+      "type": "boolean"
+    },
+    "flags": {
+      "items": {
+        "$ref": "#/$defs/FlagID"
+      },
+      "title": "Flags",
+      "type": "array"
+    },
+    "reason_fr": {
+      "maxLength": 400,
+      "minLength": 3,
+      "title": "Reason Fr",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "minItems": 1,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "extracted_references": {
+      "items": {
+        "$ref": "#/$defs/Reference"
+      },
+      "title": "Extracted References",
+      "type": "array"
+    }
+  },
+  "required": [
+    "primary_category_id",
+    "category_ids",
+    "intent_ids",
+    "priority",
+    "business_action_required",
+    "requires_review",
+    "flags",
+    "reason_fr",
+    "evidence",
+    "extracted_references"
+  ],
+  "title": "Classification",
+  "type": "object"
+}

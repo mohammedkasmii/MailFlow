@@ -1,0 +1,81 @@
+{
+  "source": "C:\\Users\\hp\\Desktop\\MailFlow\\benchmarks\\src",
+  "E1_escapes": {
+    "E1a_unicode_escape_key": {
+      "status": "valid",
+      "gate_route": "redact",
+      "secret_in_request": false,
+      "secret_in_prompts_jsonl": false
+    },
+    "E1b_unicode_escape_cue": {
+      "status": "valid",
+      "gate_route": "redact",
+      "secret_in_request": false,
+      "secret_in_prompts_jsonl": false
+    },
+    "E1c_double_backslash": {
+      "status": "valid",
+      "gate_route": "redact",
+      "secret_in_request": false,
+      "secret_in_prompts_jsonl": false
+    },
+    "E1d_escaped_backslash": {
+      "status": "valid",
+      "gate_route": "redact",
+      "secret_in_request": false,
+      "secret_in_prompts_jsonl": false
+    },
+    "E1e_html_then_unicode": {
+      "status": "valid",
+      "gate_route": "redact",
+      "secret_in_request": false,
+      "secret_in_prompts_jsonl": false
+    },
+    "E1f_hex_escape": {
+      "status": "valid",
+      "gate_route": "redact",
+      "secret_in_request": false,
+      "secret_in_prompts_jsonl": false
+    }
+  },
+  "E2_dataset_id_in_exception": {
+    "E2a_free_text_id": {
+      "raised": true,
+      "exception": "DatasetValidationError",
+      "secret_in_exception_or_traceback": false,
+      "secret_in_console": false,
+      "secret_in_logs": false,
+      "secret_in_progress": false,
+      "provider_requests": 0
+    },
+    "E2b_code_shaped_id": {
+      "raised": true,
+      "exception": "DatasetValidationError",
+      "secret_in_exception_or_traceback": false,
+      "secret_in_console": false,
+      "secret_in_logs": false,
+      "secret_in_progress": false,
+      "provider_requests": 0
+    }
+  },
+  "E3_legacy_entry_points": {
+    "runner_v2_legacy": {
+      "refused": true,
+      "exception": "UnregisteredDatasetError",
+      "provider_requests": 0,
+      "secret_sent": false
+    },
+    "runner_v1": {
+      "refused": true,
+      "exception": "UnregisteredDatasetError",
+      "provider_requests": 0,
+      "secret_sent": false
+    },
+    "cli_run_live_dataset_path": {
+      "refused": true,
+      "exit_code": 2,
+      "provider_requests": 0,
+      "secret_sent": false
+    }
+  }
+}

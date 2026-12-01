@@ -1,0 +1,133 @@
+{
+ "dataset_id": "mailflow-smoke-compat",
+ "version": "0.1.0-draft.1",
+ "review_status": "PENDING_CODEX_REVIEW",
+ "purpose": "Stage 1 two-request compatibility smoke test only (one fictional e-mail, not part of the 40).",
+ "provenance": {
+  "authored_by": "Claude Code (Phase 4.5.1), fictional content written for this dataset only",
+  "authored_on": "2026-12-01",
+  "real_data": "none: no agency e-mail, name, address, reference, amount or identifier; senders use the reserved exemple.invalid domain; references are bracketed placeholders or *-EVAL-* numbers",
+  "not_derived_from": [
+   "benchmarks/data/synthetic_emails.json (frozen TEST-001…031)",
+   "workspace-studio/authoring/examples.json (STUDIO-EX-01…17 prompt examples)",
+   "benchmarks/prompts/phase4_5/* prompt variants"
+  ],
+  "label_basis": "knowledge base v as packaged in workspace-studio (taxonomy, facts-first output contract mailflow-studio-output/0.1.0) and docs/EVAL2_LABELLING_GUIDE.md",
+  "validation": "every expected_output passes the shared output contract (benchmarks/src/mailflow_benchmark/output_contract.py) at authoring time and in tests"
+ },
+ "cases": [
+  {
+   "case_id": "SMOKE-01",
+   "area": "devis",
+   "scenarios": [
+    "smoke_compatibility"
+   ],
+   "input": {
+    "sender": "atelier.eval@exemple.invalid",
+    "subject": "Devis [DOSSIER_SMOKE_01]",
+    "current_body": "Bonjour, veuillez trouver ci-joint le devis de réparation du véhicule [IMMAT_SMOKE_01] pour validation. Cordialement.",
+    "quoted_history": "",
+    "attachments": [
+     {
+      "name": "devis_smoke01.pdf",
+      "mime_type": "application/pdf"
+     }
+    ]
+   },
+   "expected_output": {
+    "schema_version": "mailflow-studio-output/0.1.0",
+    "message_ref": "SMOKE-01",
+    "primary_category_id": "CAT_DEVIS",
+    "category_ids": [
+     "CAT_DEVIS"
+    ],
+    "subcategory_ids": [
+     "SUB_DEVIS_INITIAL"
+    ],
+    "intent_ids": [
+     "REQUEST_VALIDATION",
+     "TRANSMIT_DOCUMENT"
+    ],
+    "flags": [],
+    "business_action_required": true,
+    "email_summary_fr": "Le garage transmet le devis de réparation du véhicule [IMMAT_SMOKE_01] (dossier [DOSSIER_SMOKE_01]) pour validation.",
+    "business_references": [
+     {
+      "kind": "DOSSIER_REFERENCE",
+      "value": "[DOSSIER_SMOKE_01]",
+      "source": "SUBJECT"
+     },
+     {
+      "kind": "REGISTRATION",
+      "value": "[IMMAT_SMOKE_01]",
+      "source": "CURRENT_BODY"
+     }
+    ],
+    "urgency_facts": {
+     "deadline_today_or_past": {
+      "value": false,
+      "evidence_ids": []
+     },
+     "deadline_text": null,
+     "vehicle_immobilised": {
+      "value": false,
+      "evidence_ids": []
+     },
+     "escalation_or_complaint": {
+      "value": false,
+      "evidence_ids": []
+     },
+     "legal_or_judicial": {
+      "value": false,
+      "evidence_ids": []
+     },
+     "signal_only_in_quoted_history": false
+    },
+    "reminder_signals": {
+     "is_reminder": {
+      "value": false,
+      "evidence_ids": []
+     },
+     "reminder_count_stated": {
+      "value": null,
+      "evidence_ids": []
+     }
+    },
+    "request_identifiers": {
+     "current": [],
+     "superseded": [],
+     "related_historical": []
+    },
+    "attachments": [
+     {
+      "name": "devis_smoke01.pdf",
+      "document_type_candidate": "DOC_DEVIS",
+      "basis": "FILENAME_ONLY"
+     }
+    ],
+    "attachment_mentioned_but_missing": {
+     "value": false,
+     "evidence_ids": []
+    },
+    "document_content_analyzed": false,
+    "document_analysis_needed": {
+     "value": true,
+     "evidence_ids": [
+      "E1"
+     ]
+    },
+    "requires_review": true,
+    "review_reasons": [
+     "ATTACHMENT_CONTENT_NEEDED"
+    ],
+    "evidence": [
+     {
+      "evidence_id": "E1",
+      "source": "CURRENT_BODY",
+      "quote": "veuillez trouver ci-joint le devis de réparation du véhicule [IMMAT_SMOKE_01] pour validation"
+     }
+    ]
+   }
+  }
+ ]
+}

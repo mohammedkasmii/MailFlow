@@ -1,0 +1,855 @@
+{
+  "metadata": {
+    "schema_version": "1.1.3-draft.1",
+    "project": "MailFlow V1",
+    "resource": "open_questions",
+    "validation_status": "PENDING_HUMAN_VALIDATION",
+    "production_enabled": false,
+    "source_basis": [
+      "A1",
+      "A2",
+      "A3",
+      "S1",
+      "DESIGN",
+      "INT-20261130",
+      "GWS-20261130",
+      "STUDIO-20261130",
+      "REV-A-20261130",
+      "REV-B-20261128"
+    ],
+    "language": "fr",
+    "as_of": "2026-11-30",
+    "revision_history": [
+      {
+        "version": "1.0.0-draft.1",
+        "as_of": "2026-11-27",
+        "note": "Version précédente (Phase 4.0 antérieure)."
+      },
+      {
+        "version": "1.1.0-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Réponses partielles Q-01, Q-02, Q-08, Q-12, Q-14, Q-15; ajout Q-26 à Q-45."
+      },
+      {
+        "version": "1.1.1-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Alignement de version du paquet (Phase 4.2); aucun changement de contenu."
+      },
+      {
+        "version": "1.1.2-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.2.1 : Q-28 précise la méthode d'identification de l'instance de demande et le traitement des versions modifiées."
+      },
+      {
+        "version": "1.1.3-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.3.1 : alignement de version uniquement; contenu inchangé."
+      }
+    ],
+    "provenance_vocabulary": "Voir taxonomy.json metadata.provenance_values"
+  },
+  "questions": [
+    {
+      "question_id": "Q-01",
+      "title": "Taxonomie et libellés",
+      "owner": "Direction + référent métier",
+      "gate": "PILOT",
+      "question": "Valider familles, sous-types, catégories multiples, label MailFlow et visibilité.",
+      "status": "PARTIALLY_ANSWERED",
+      "answer": "Référente : trois catégories prioritaires à rendre visibles avec compteurs — Devis, Arrêt de valeur, Accord irrévocable. Rattachement aux IDs proposé (employee_focus_views), non validé. Reste : familles, libellés, autres vues.",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "24–26"
+        },
+        {
+          "source_id": "INT-20261130"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "answer_as_of": "2026-11-30"
+    },
+    {
+      "question_id": "Q-02",
+      "title": "Priorités et escalades",
+      "owner": "Direction + référent métier",
+      "gate": "PILOT",
+      "question": "Confirmer P1–P4 et critères; 2 ou 3 relances? Cas véhicule immobilisé?",
+      "status": "PARTIALLY_ANSWERED",
+      "answer": "Référente : les devis doivent toujours recevoir une attention prioritaire. Planchers et critères P1/P2 exacts non validés (FLOOR_*).",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "24–26"
+        },
+        {
+          "source_id": "INT-20261130"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "answer_as_of": "2026-11-30"
+    },
+    {
+      "question_id": "Q-03",
+      "title": "SLA et délais",
+      "owner": "Direction + référent métier",
+      "gate": "PILOT",
+      "question": "Confirmer HIFAD 48h, CID 3 jours ouvrés, carence, estimatif et échéances spécifiques; pas de règle universelle.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "24–26"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-04",
+      "title": "Glossaire",
+      "owner": "Référent métier",
+      "gate": "PILOT",
+      "question": "FFT, EAD, SAVA, SRV, GED, BGD, codes internes et seuils contradictoires.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "24–26"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-05",
+      "title": "OmegaFlow et portails",
+      "owner": "Référent métier + Gmail API",
+      "gate": "PILOT",
+      "question": "Échantillons de notifications actionnables et informatives; ARDEX, Weproov Go, Cover Edge, OOO.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "24–26"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-06",
+      "title": "Zone géographique",
+      "owner": "Direction",
+      "gate": "PILOT",
+      "question": "Confirmer zones PEC et exceptions; ne jamais refuser automatiquement.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "24–26"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-07",
+      "title": "Volumes exacts",
+      "owner": "Gmail API autorisée",
+      "gate": "PILOT",
+      "question": "30/90 jours messages et fils entrants/sortants, PJ, langues, heures, comptes, métriques distinctes.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "24–26"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-08",
+      "title": "Gmail OAuth",
+      "owner": "Administrateur Workspace",
+      "gate": "REAL_DATA",
+      "question": "Projet agence, consentement, scopes, refresh token, accès boîte partagée; read-only initial.",
+      "status": "PARTIALLY_ANSWERED",
+      "answer": "Workspace Business Standard confirmé (domaine expertiseshoul.net). Projet Cloud 'mailflow-expertise-shoul' créé, Gmail API activée, audience OAuth Internal, scope gmail.readonly sélectionné (persistance à revérifier). Non fait : client OAuth, URL de rappel, autorisation boîte, refresh token.",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "24–26"
+        },
+        {
+          "source_id": "GWS-20261130"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "answer_as_of": "2026-11-30"
+    },
+    {
+      "question_id": "Q-09",
+      "title": "Conformité et rétention",
+      "owner": "Direction + responsable données",
+      "gate": "REAL_DATA",
+      "question": "Autoriser accès aux mails, minimisation, chiffrement, sauvegarde, durée de rétention, obligations applicables dont loi 09-08/CNDP à vérifier.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "24–26"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-10",
+      "title": "IA cloud",
+      "owner": "Direction + administrateur",
+      "gate": "CLOUD",
+      "question": "Approbation explicite fournisseur et transfert; facturation agence. Aucun fallback externe par défaut.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "24–26"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-11",
+      "title": "Jeu de test validé",
+      "owner": "Collaborateurs",
+      "gate": "PILOT",
+      "question": "300–500 messages proposés, cas rares, annoter catégories/priorité/revue, dédupliquer, split par fil; seuils d’acceptation à confirmer.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "24–26"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-12",
+      "title": "Pièces jointes",
+      "owner": "Référent métier + ingénieur",
+      "gate": "PILOT",
+      "question": "Confirmer nécessité OCR, PDF/XLSX, limites taille/pages/cellules, temps et stockage.",
+      "status": "PARTIALLY_ANSWERED",
+      "answer": "Référente : souhaite un résumé des e-mails et des documents joints. Besoin confirmé; faisabilité, formats, limites et autorisation non validés (Phase 4.6).",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "24–26"
+        },
+        {
+          "source_id": "INT-20261130"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "answer_as_of": "2026-11-30"
+    },
+    {
+      "question_id": "Q-13",
+      "title": "Boîtes secondaires",
+      "owner": "Direction + IT",
+      "gate": "OPERATIONS",
+      "question": "Vérifier quotas, ownership, redirection autorisée; hors modifications MailFlow.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "24–26"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-14",
+      "title": "État opérationnel",
+      "owner": "Collaborateurs",
+      "gate": "PILOT",
+      "question": "Ne pas assimiler non lu, envoi ou silence au traitement métier; quels signaux sont utiles?",
+      "status": "PARTIALLY_ANSWERED",
+      "answer": "Référente : elle répartit/attribue le travail dans l'application métier existante après avoir identifié les demandes. MailFlow n'attribue pas. Signification exacte du tri MailFlow à valider (Q-31).",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "24–26"
+        },
+        {
+          "source_id": "INT-20261130"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "answer_as_of": "2026-11-30"
+    },
+    {
+      "question_id": "Q-15",
+      "title": "Rôles et accès",
+      "owner": "Direction + IT",
+      "gate": "DEPLOYMENT",
+      "question": "Comptes nominatifs, rôles, politique Tailscale et accès LAN/HTTPS.",
+      "status": "PARTIALLY_ANSWERED",
+      "answer": "13 licences Workspace attribuées; une référente principale. Liste nominative des utilisateurs MailFlow autorisés non établie.",
+      "source_refs": [
+        {
+          "source_id": "DESIGN",
+          "pages": null
+        },
+        {
+          "source_id": "GWS-20261130"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "answer_as_of": "2026-11-30"
+    },
+    {
+      "question_id": "Q-16",
+      "title": "GPU partagé",
+      "owner": "Responsable Wexia / IT",
+      "gate": "GPU_TEST",
+      "question": "Autorisation tests Ollama, fenêtres, concurrence et seuils d’arrêt; snapshot idle non garantie.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "S1",
+          "pages": null
+        },
+        {
+          "source_id": "S2",
+          "pages": null
+        },
+        {
+          "source_id": "DESIGN",
+          "pages": null
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-17",
+      "title": "Ressources en pointe",
+      "owner": "IT",
+      "gate": "DEPLOYMENT",
+      "question": "Observer CPU/RAM/I/O/GPU aux heures actives; vérifier limites, sauvegarde et restauration.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "S1",
+          "pages": null
+        },
+        {
+          "source_id": "S2",
+          "pages": null
+        },
+        {
+          "source_id": "DESIGN",
+          "pages": null
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-18",
+      "title": "Déploiement",
+      "owner": "IT",
+      "gate": "DEPLOYMENT",
+      "question": "Projet Compose isolé, port 18080 candidat local, TLS production, comptes non partagés, volume et destination backup.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "S1",
+          "pages": null
+        },
+        {
+          "source_id": "S2",
+          "pages": null
+        },
+        {
+          "source_id": "DESIGN",
+          "pages": null
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-19",
+      "title": "Contrat commercial",
+      "owner": "Direction + développeur",
+      "gate": "PRODUCTION",
+      "question": "Prix, propriété, support, acceptation, périmètre V1, coûts IA.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "DESIGN",
+          "pages": null
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-20",
+      "title": "Indicateurs de succès",
+      "owner": "Direction + collaborateurs",
+      "gate": "PILOT",
+      "question": "Temps tri/recherche, P1 recall, macro-F1, charge de revue; baseline et objectifs validés.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "DESIGN",
+          "pages": null
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-21",
+      "title": "Corrections Gmail",
+      "owner": "Collaborateurs + développeur",
+      "gate": "PILOT",
+      "question": "Définir sens sync labels gérés, conflits et corrections manuelles; éviter feedback loop.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "DESIGN",
+          "pages": null
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-22",
+      "title": "Données exemples",
+      "owner": "Gmail API + collaborateurs",
+      "gate": "REAL_DATA",
+      "question": "Remplacer paraphrases par données minimisées autorisées, identifiants pseudonymisés, dédupliquer et valider.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "DESIGN",
+          "pages": null
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-23",
+      "title": "Sécurité services existants",
+      "owner": "IT",
+      "gate": "DEPLOYMENT",
+      "question": "Examiner services en écoute et conteneurs unhealthy sans modification MailFlow.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "S1",
+          "pages": null
+        },
+        {
+          "source_id": "S2",
+          "pages": null
+        },
+        {
+          "source_id": "DESIGN",
+          "pages": null
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-24",
+      "title": "Périmètre historique",
+      "owner": "Direction",
+      "gate": "PILOT",
+      "question": "30 jours + non lus pertinents proposés; accès contexte plus ancien à la demande.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "DESIGN",
+          "pages": null
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "question_id": "Q-25",
+      "title": "Incidents SMTP",
+      "owner": "IT + référent métier",
+      "gate": "PILOT",
+      "question": "Valider corrélation, criticité selon destinataire et message original, cas partiels.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "DESIGN",
+          "pages": null
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-26",
+      "title": "Plancher de priorité Devis",
+      "owner": "Référente + direction",
+      "gate": "PILOT",
+      "question": "Un devis actif à traiter reçoit-il P2 minimum (FLOOR_DEVIS_ACTIF)? Quels signaux exacts le font passer P1 (échéance, immobilisation, nombre de relances)?",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-27",
+      "title": "Rattachement Arrêt de valeur / Accord irrévocable",
+      "owner": "Référente",
+      "gate": "PILOT",
+      "question": "Confirmer l'équivalence avec SUB_ARRET_VALEURS et SUB_LETTRE_IRREVOCABLE_EPAVE, le périmètre (valeur vénale, épave) et l'éventuelle promotion en catégories de premier niveau; planchers et exceptions.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-28",
+      "title": "Règles de regroupement des relances",
+      "owner": "Référente + développeur",
+      "gate": "PILOT",
+      "question": "Fenêtre temporelle, regroupement inter-fils par référence, affichage du compteur, seuil éventuel de promotion. Phase 4.2.1 : méthode d'identification de l'instance de demande (numéro de devis/facture/demande, référence au message initial) et traitement des versions modifiées ou complémentaires.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-29",
+      "title": "Contenu des résumés",
+      "owner": "Référente",
+      "gate": "PILOT",
+      "question": "Longueur, éléments attendus (demande, référence, action, échéance) et format des résumés e-mail et documentaires.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-30",
+      "title": "Wexia ou Workday",
+      "owner": "Référente + direction",
+      "gate": "PILOT",
+      "question": "Nom exact de l'application métier de gestion des missions; même produit ou deux produits?",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-31",
+      "title": "Vocabulaire de tri",
+      "owner": "Référente",
+      "gate": "PILOT",
+      "question": "Libellés 'Trié' vs 'Traité', 'Reporté' vs 'En attente'; signification exacte du tri MailFlow.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "REV-A-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-32",
+      "title": "Autorisation IA sur e-mails et documents réels",
+      "owner": "Direction (propriétaire)",
+      "gate": "REAL_DATA",
+      "question": "Autorisation écrite du traitement IA (Workspace Studio et/ou Vertex AI) des e-mails et pièces jointes réels, région, rétention, journalisation.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "GWS-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-33",
+      "title": "Facturation Cloud et plafond de dépenses",
+      "owner": "Direction + administrateur",
+      "gate": "CLOUD",
+      "question": "Activer la facturation Google Cloud? Budget, alertes et plafond de dépenses; vérifier l'existence et le comportement d'un plafond Vertex AI (affirmation non vérifiée des revues).",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "GWS-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-34",
+      "title": "Statut réel du paiement Workspace",
+      "owner": "Administrateur Workspace",
+      "gate": "OPERATIONS",
+      "question": "L'avis d'échec de paiement (suspension possible au 7/12/2026) est-il résolu? Avertissement sur le moyen de paiement secondaire.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "GWS-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-35",
+      "title": "Client OAuth final",
+      "owner": "Administrateur + développeur",
+      "gate": "REAL_DATA",
+      "question": "Création du client OAuth, URL de rappel, stockage chiffré du refresh token, vérification de la persistance du scope gmail.readonly.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "GWS-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-36",
+      "title": "Limites d'exécution Workspace Studio",
+      "owner": "Administrateur + développeur",
+      "gate": "CLOUD",
+      "question": "Quotas quotidiens d'exécutions/étapes Gemini pour Business Standard, comportement au dépassement, historique et réessai.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "STUDIO-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-37",
+      "title": "Identifiant de message Studio",
+      "owner": "Développeur",
+      "gate": "CLOUD",
+      "question": "La variable 'ID d'adresse e-mail' correspond-elle à l'ID Gmail API, au Message-ID RFC 822 ou à un identifiant propre à Studio?",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "STUDIO-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-38",
+      "title": "Authentification et réception sécurisée du webhook",
+      "owner": "Développeur + IT",
+      "gate": "DEPLOYMENT",
+      "question": "En-têtes personnalisés/secret partagé possibles? Point d'entrée sans exposer le serveur de production ni Wexia; allowlist d'URL selon l'édition.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "STUDIO-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-39",
+      "title": "Écran pré-inférence dans Studio",
+      "owner": "Développeur",
+      "gate": "CLOUD",
+      "question": "Peut-on empêcher Studio de traiter un message avant l'écran de secrets MailFlow (OTP, liens de réinitialisation, jetons)? Sinon limitation matérielle de l'option A.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "STUDIO-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-40",
+      "title": "Restauration du paramètre webhook",
+      "owner": "Administrateur Workspace",
+      "gate": "OPERATIONS",
+      "question": "Le paramètre organisationnel des webhooks Studio a-t-il été remis à 'désactivé' après l'expérience? Le workflow de test est-il bien désactivé?",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "STUDIO-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-41",
+      "title": "Pièces jointes dans Studio",
+      "owner": "Développeur",
+      "gate": "CLOUD",
+      "question": "Studio peut-il lire/résumer les PJ (formats, tailles) et avec quelles garanties de données?",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "STUDIO-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-42",
+      "title": "Utilisateurs autorisés et accès externe",
+      "owner": "Direction + IT",
+      "gate": "DEPLOYMENT",
+      "question": "Liste nominative des comptes MailFlow; accès hors réseau agence (Tailscale) nécessaire?",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-43",
+      "title": "Revue indépendante des correctifs de sécurité Phase 3.1",
+      "owner": "Développeur + relecteur indépendant",
+      "gate": "REAL_DATA",
+      "question": "Les quatre contre-exemples sont corrigés dans la source locale (37/37 tests en mode UTF-8); revue humaine indépendante et portabilité Windows des tests restent à faire.",
+      "status": "PARTIALLY_ANSWERED",
+      "answer": "Phase 4.2 : selon le demandeur, les 4 contre-exemples passent les tests indépendants de Codex. Tests rendus portables (77/77 en encodage Windows par défaut et en UTF-8). Suite de régression étendue (40 cas) et écran candidat renforcé : revue indépendante Codex en attente. Revue humaine de sécurité avant données réelles toujours requise.",
+      "source_refs": [
+        {
+          "source_id": "MPR-20261128"
+        }
+      ],
+      "answer_as_of": "2026-11-30"
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-44",
+      "title": "Exécutions Studio sur courriels réels",
+      "owner": "Administrateur Workspace",
+      "gate": "OPERATIONS",
+      "question": "Vérifier dans l'historique Studio que seuls les messages de test marqués MAILFLOWTEST3011 ont atteint l'étape Gemini pendant l'expérience.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "STUDIO-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "question_id": "Q-45",
+      "title": "Revue sécurité du serveur partagé",
+      "owner": "IT",
+      "gate": "DEPLOYMENT",
+      "question": "Revue de durcissement de l'hôte (conteneurs unhealthy, ports ouverts, voisins sans limites) ou hébergement dédié avant données réelles.",
+      "status": "OPEN",
+      "answer": null,
+      "source_refs": [
+        {
+          "source_id": "REV-B-20261128"
+        }
+      ]
+    }
+  ]
+}

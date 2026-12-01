@@ -1,0 +1,123 @@
+{
+  "source": "C:\\Users\\hp\\Desktop\\MailFlow\\benchmarks\\src",
+  "screen": {
+    "H1a_short_api_key": {
+      "route": "redact",
+      "secret_in_sanitized_email": false
+    },
+    "H1b_short_basic": {
+      "route": "redact",
+      "secret_in_sanitized_email": false
+    },
+    "H1c_short_bearer": {
+      "route": "redact",
+      "secret_in_sanitized_email": false
+    },
+    "H1d_html_entity_fr_cue": {
+      "route": "redact",
+      "secret_in_sanitized_email": false
+    },
+    "H1e_decomposed_accent_cue": {
+      "route": "redact",
+      "secret_in_sanitized_email": false
+    },
+    "H1f_two_credentials": {
+      "route": "redact",
+      "secret_in_sanitized_email": false
+    }
+  },
+  "runner": {
+    "H1a_short_api_key": {
+      "status": "valid",
+      "route": "redact",
+      "leak_model_requests": false,
+      "leak_checkpoint": false,
+      "leak_prompts_jsonl": false,
+      "leak_console": false,
+      "leak_logs": false
+    },
+    "H1b_short_basic": {
+      "status": "valid",
+      "route": "redact",
+      "leak_model_requests": false,
+      "leak_checkpoint": false,
+      "leak_prompts_jsonl": false,
+      "leak_console": false,
+      "leak_logs": false
+    },
+    "H1c_short_bearer": {
+      "status": "valid",
+      "route": "redact",
+      "leak_model_requests": false,
+      "leak_checkpoint": false,
+      "leak_prompts_jsonl": false,
+      "leak_console": false,
+      "leak_logs": false
+    },
+    "H1d_html_entity_fr_cue": {
+      "status": "valid",
+      "route": "redact",
+      "leak_model_requests": false,
+      "leak_checkpoint": false,
+      "leak_prompts_jsonl": false,
+      "leak_console": false,
+      "leak_logs": false
+    },
+    "H1e_decomposed_accent_cue": {
+      "status": "valid",
+      "route": "redact",
+      "leak_model_requests": false,
+      "leak_checkpoint": false,
+      "leak_prompts_jsonl": false,
+      "leak_console": false,
+      "leak_logs": false
+    },
+    "H1f_two_credentials": {
+      "status": "valid",
+      "route": "redact",
+      "leak_model_requests": false,
+      "leak_checkpoint": false,
+      "leak_prompts_jsonl": false,
+      "leak_console": false,
+      "leak_logs": false
+    }
+  },
+  "false_positive": {
+    "M1a_dossier_reference": {
+      "route": "pass",
+      "reference_preserved_in_screen_output": true
+    },
+    "M1b_attachment_filename": {
+      "route": "review",
+      "reference_preserved_in_screen_output": true
+    }
+  },
+  "malformed": {
+    "M2a_email_none": {
+      "outcome": "returned",
+      "route": "review",
+      "secret_in_output": false
+    },
+    "M2b_email_list": {
+      "outcome": "returned",
+      "route": "review",
+      "secret_in_output": false
+    },
+    "M2c_runner_list_body": {
+      "outcome": "returned",
+      "statuses": [
+        "security_review",
+        "valid"
+      ],
+      "secret_in_requests": false,
+      "secret_in_run_or_checkpoint": false,
+      "secret_in_console": false
+    }
+  },
+  "runner_summary": {
+    "requests_after_warmup": 6,
+    "cases_with_secret_in_model_request": 0,
+    "cases_with_secret_in_prompts_jsonl": 0,
+    "any_secret_any_surface": false
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "metadata": {
+    "schema_version": "1.1.3-draft.1",
+    "project": "MailFlow V1",
+    "resource": "attachment_types",
+    "validation_status": "PENDING_HUMAN_VALIDATION",
+    "production_enabled": false,
+    "source_basis": [
+      "A1",
+      "A2",
+      "A3",
+      "INT-20261130",
+      "REV-A-20261130",
+      "REV-B-20261128"
+    ],
+    "language": "fr",
+    "as_of": "2026-11-30",
+    "revision_history": [
+      {
+        "version": "1.0.0-draft.1",
+        "as_of": "2026-11-27",
+        "note": "Version précédente (Phase 4.0 antérieure)."
+      },
+      {
+        "version": "1.1.0-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Besoin confirmé de résumé documentaire; traitement progressif en 6 étapes; exigences de sécurité. Aucun traitement activé."
+      },
+      {
+        "version": "1.1.1-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Alignement de version du paquet (Phase 4.2); aucun changement de contenu."
+      },
+      {
+        "version": "1.1.2-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.2.1 : alignement de version uniquement; contenu inchangé."
+      },
+      {
+        "version": "1.1.3-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.3.1 : alignement de version uniquement; contenu inchangé."
+      }
+    ],
+    "provenance_vocabulary": "Voir taxonomy.json metadata.provenance_values"
+  },
+  "sample_reported": {
+    "selection": "50 emails avec PJ métier (non représentatif de toute boîte)",
+    "subject_only": 9,
+    "subject_body": 25,
+    "metadata_additional": 5,
+    "content_needed": 8,
+    "uncertain": 3,
+    "reported_extraction_test": {
+      "tested": 10,
+      "readable_reported": 7,
+      "unreadable_reported": 3,
+      "caveat": "Liste de fichiers lisibles semble incohérente avec le total; pas de logs indépendants."
+    },
+    "source_refs": [
+      {
+        "source_id": "A2",
+        "pages": "40–46"
+      }
+    ]
+  },
+  "policy": {
+    "levels": [
+      "SUBJECT_BODY_METADATA",
+      "THREAD_CONTEXT",
+      "LOCAL_TEXT_IF_NEEDED",
+      "REVIEW_OR_CONDITIONAL_OCR"
+    ],
+    "max_file_bytes": null,
+    "max_pdf_pages": null,
+    "max_excel_cells": null,
+    "timeout_seconds": null,
+    "require_sandbox_and_size_limits": true,
+    "external_binary_upload_enabled": false,
+    "persist_raw_attachments": false,
+    "follow_remote_links": false,
+    "ocr_enabled": false,
+    "notes": "Limites à fixer avant exécution; jamais interpréter une signature ou une expertise comme décision métier.",
+    "employee_requirement": {
+      "provenance": "EMPLOYEE_CONFIRMED",
+      "statement_paraphrase": "La référente souhaite comprendre le contenu des pièces jointes et recevoir un résumé de l'e-mail et de ses documents.",
+      "technical_validation": "PENDING_VALIDATION (Phase 4.6)",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ]
+    },
+    "progressive_processing_candidate": {
+      "provenance": "PROPOSED",
+      "validation": "PENDING_VALIDATION",
+      "enabled": false,
+      "steps": [
+        "1. Métadonnées : nom, type MIME déclaré et détecté, taille, nombre de pages si disponible.",
+        "2. Décider si le contenu est nécessaire pour comprendre la demande (texte + métadonnées insuffisants, scan opaque, 'BR' + PJ).",
+        "3. Extraction locale du texte des documents numériques supportés (couche texte PDF, cellules tableur) en sous-processus isolé.",
+        "4. Compréhension documentaire IA sélective seulement si nécessaire ET autorisée (fournisseur, données, coût approuvés).",
+        "5. Analyse à la demande depuis l'interface (bouton), journalisée.",
+        "6. Affichage : résumé français, type de document, faits pertinents, valeurs incertaines signalées, preuve/provenance (fichier, page)."
+      ],
+      "never": [
+        "Approuver un devis, valider un montant ou déclencher une opération financière.",
+        "Analyser toutes les PJ avec un modèle coûteux par défaut.",
+        "Suivre des liens, exécuter macros/scripts, décompresser des archives en V1.",
+        "Inventer une valeur illisible : marquer 'incertain' ou 'illisible'."
+      ],
+      "safety_requirements": [
+        "Validation du type réel (signature de fichier) vs extension/MIME déclaré; liste blanche de formats.",
+        "Limites de taille, pages, cellules, temps CPU et mémoire (valeurs null à fixer).",
+        "Extraction en bac à sable (sous-processus restreint, sans réseau, répertoire temporaire nettoyé).",
+        "Écran de secrets sur le texte extrait avant tout appel IA (même règles que corps/objet).",
+        "Minimisation : n'envoyer que les passages nécessaires; pas d'upload binaire externe sans autorisation.",
+        "Documents non supportés/illisibles → état explicite + revue, jamais P4 par défaut.",
+        "Provenance de chaque fait extrait (PJ, page, méthode : texte natif / OCR / IA) et marquage des valeurs incertaines."
+      ],
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        },
+        {
+          "source_id": "REV-A-20261130"
+        },
+        {
+          "source_id": "REV-B-20261128"
+        },
+        {
+          "source_id": "MPR-20261128"
+        }
+      ]
+    }
+  },
+  "types": [
+    {
+      "type_id": "ATT_PDF_TEXT",
+      "document_type_ids": [
+        "DOC_DEVIS",
+        "DOC_FACTURE",
+        "DOC_PEC",
+        "DOC_RAPPORT"
+      ],
+      "formats": [
+        "application/pdf"
+      ],
+      "minimum_candidate_level": "LOCAL_TEXT_IF_NEEDED",
+      "notes": "Nom et texte email d’abord; PDF natif si intention ou zone non déterminée; aucun lien externe suivi.",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "40–46"
+        },
+        {
+          "source_id": "A3",
+          "pages": "17"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "type_id": "ATT_PDF_SCAN",
+      "document_type_ids": [
+        "DOC_INCONNU",
+        "DOC_QUITTANCE",
+        "DOC_CONSTAT"
+      ],
+      "formats": [
+        "application/pdf"
+      ],
+      "minimum_candidate_level": "REVIEW_OR_CONDITIONAL_OCR",
+      "notes": "PDF sans couche texte : OCR local si autorisé et nécessaire; sinon revue.",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "40–46"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "type_id": "ATT_IMAGE_DOCUMENT",
+      "document_type_ids": [
+        "DOC_FACTURE",
+        "DOC_CARTE_GRISE",
+        "DOC_PERMIS",
+        "DOC_QUITTANCE"
+      ],
+      "formats": [
+        "image/jpeg",
+        "image/png"
+      ],
+      "minimum_candidate_level": "REVIEW_OR_CONDITIONAL_OCR",
+      "notes": "Identifier par nom/contexte, OCR conditionnel; pas de validation automatique signature.",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "40–46"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "type_id": "ATT_PHOTOS",
+      "document_type_ids": [
+        "DOC_PHOTOS"
+      ],
+      "formats": [
+        "image/jpeg",
+        "image/png"
+      ],
+      "minimum_candidate_level": "METADATA_OR_REVIEW",
+      "notes": "Photos non identifiées : revue; pas d’analyse dommage en V1.",
+      "source_refs": [
+        {
+          "source_id": "A1",
+          "pages": "11–13"
+        },
+        {
+          "source_id": "A2",
+          "pages": "45"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "type_id": "ATT_SPREADSHEET",
+      "document_type_ids": [
+        "DOC_EXCEL",
+        "DOC_COMPTABILITE"
+      ],
+      "formats": [
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/vnd.ms-excel"
+      ],
+      "minimum_candidate_level": "LOCAL_TEXT_IF_NEEDED",
+      "notes": "Lire cellules bornées en mode lecture seule, sans macros/liens/formules exécutées; distinguer stock, comptabilité, calcul VV.",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "40–46"
+        },
+        {
+          "source_id": "A1",
+          "pages": "12–13"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "type_id": "ATT_INLINE",
+      "document_type_ids": [
+        "DOC_AUTRE"
+      ],
+      "formats": [
+        "image/*"
+      ],
+      "minimum_candidate_level": "METADATA",
+      "notes": "Logo signature : exclure seulement avec indices fiables Content-ID et disposition; taille seule insuffisante.",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "40"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "type_id": "ATT_OTHER",
+      "document_type_ids": [
+        "DOC_INCONNU"
+      ],
+      "formats": [
+        "*/*"
+      ],
+      "minimum_candidate_level": "REVIEW",
+      "notes": "Formats inconnus, archives ou fichiers chiffrés : pas d’ouverture automatique.",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "17"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    }
+  ]
+}

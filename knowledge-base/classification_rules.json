@@ -1,0 +1,1127 @@
+{
+  "metadata": {
+    "schema_version": "1.1.3-draft.1",
+    "project": "MailFlow V1",
+    "resource": "classification_rules",
+    "validation_status": "PENDING_HUMAN_VALIDATION",
+    "production_enabled": false,
+    "source_basis": [
+      "J2",
+      "A1",
+      "A2",
+      "A3",
+      "INT-20261130",
+      "STUDIO-20261130"
+    ],
+    "language": "fr",
+    "as_of": "2026-11-30",
+    "note": "Règles descriptives non exécutables. Aucun motif de production validé.",
+    "revision_history": [
+      {
+        "version": "1.0.0-draft.1",
+        "as_of": "2026-11-27",
+        "note": "Version précédente (Phase 4.0 antérieure)."
+      },
+      {
+        "version": "1.1.0-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Termes employés ajoutés à HEUR_REFORME et RULE_010; nouveau candidat HEUR_REMINDER_GROUPING; politique de sécurité : blocage Studio jamais contourné."
+      },
+      {
+        "version": "1.1.1-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.2 : corrections de la revue Codex (constats 2, 3, 4) — besoin confirmé séparé de la solution proposée; regroupement des relances durci, désactivé, sans effet sur les compteurs ni sur la priorité; faits→priorité requalifié en principe proposé non validé."
+      },
+      {
+        "version": "1.1.2-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.2.1 (revue Codex, constat partiel 4) : HEUR_REMINDER_GROUPING exige une identité d'instance de demande validée; même fil + même référence + même type ne suffisent plus; reste désactivé, sans effet sur compteurs ni priorité."
+      },
+      {
+        "version": "1.1.3-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.3.1 : alignement de version uniquement; contenu inchangé."
+      }
+    ],
+    "provenance_vocabulary": "Voir taxonomy.json metadata.provenance_values"
+  },
+  "rules": [
+    {
+      "rule_id": "RULE_001",
+      "description": "Détection des escalades hiérarchiques et réclamations institutionnelles.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "recognition_conditions": [
+        "Réclamation ou escalade explicite dans la nouvelle demande, avec contexte; titre ou domaine seul insuffisant."
+      ],
+      "observed_sender_domains": [
+        "rmaassurance.com",
+        "axa.ma",
+        "sanlamallianz.ma",
+        "sanlam.ma",
+        "mamda-mcma.ma",
+        "trtbroker.com"
+      ],
+      "subject_patterns_untested": [
+        "CANDIDATE: contient 'RECLAMATION' ou 'réclamation'",
+        "CANDIDATE: préfixe 'TR:' ou 'Fwd:' suivi d'une référence sinistre avec expéditeur siège/direction"
+      ],
+      "characteristic_expressions": [
+        "directeur sinistres",
+        "explications concernant le retard",
+        "suite à la réclamation formulée par l'assuré",
+        "faire part de notre mécontentement",
+        "attirer votre attention sur le retard important",
+        "la cliente ne cesse de nous harceler",
+        "n'acceptant pas votre proposition"
+      ],
+      "proposed_categories": [
+        "CAT_RECLAMATION_ESCALADE"
+      ],
+      "exceptions": [
+        "Mention de réclamation uniquement dans signature, citation ancienne ou rôle expéditeur sans demande : ne pas promouvoir en P1."
+      ],
+      "human_verification_conditions": [
+        "Proposer signalement de direction si escalade explicite; ne pas notifier automatiquement par email."
+      ],
+      "observation_justification": "Observé sur 60 jours : escalade du Directeur Sinistres AXA (avec 5 cadres en Cc), réclamations RMA (Entité Réclamations) et escalade courtier TRT Broker vers la direction prestataires Sanlam.",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "legacy_priority_text": "P0_OU_P1",
+      "source_refs": [
+        {
+          "source_id": "J2",
+          "entry_id": "RULE_001"
+        }
+      ],
+      "original_conditions_private_reference": "research/gemini-original/classification_rules.json",
+      "method": "AI_ASSISTED_HEURISTIC",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "default_priority_candidate": "P1",
+      "production_enabled": false,
+      "pattern_status": "CANDIDATE_UNTESTED",
+      "flags_candidates": [
+        "ESCALADE_DIRECTION"
+      ]
+    },
+    {
+      "rule_id": "RULE_002",
+      "description": "Détection des incidents techniques de messagerie (bounces SMTP) et erreurs de compagnie destinataire.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "recognition_conditions": [
+        "Séparer notification DSN structurée et plainte humaine de mauvais destinataire; corrélation au message d’origine par identifiants et destinataire."
+      ],
+      "observed_sender_domains": [
+        "googlemail.com",
+        "outlook.com",
+        "atlantasanad.ma"
+      ],
+      "subject_patterns_untested": [
+        "CANDIDATE: 'Delivery Status Notification (Failure)'",
+        "CANDIDATE: 'Delivery Status Notification (Delay)'",
+        "CANDIDATE: commence par 'Undeliverable:'"
+      ],
+      "characteristic_expressions": [
+        "Adresse introuvable",
+        "Message bloqué",
+        "Boîte de réception du destinataire pleine",
+        "The recipient's inbox is out of storage space",
+        "550 5.4.1",
+        "550 5.1.1",
+        "552 5.2.2",
+        "Sinistre n'appartient pas à notre assurance"
+      ],
+      "proposed_categories": [
+        "CAT_INCIDENT_MESSAGERIE"
+      ],
+      "exceptions": [
+        "Si un seul alias secondaire a rebondi, évaluer criticité par destinataire; ne pas présumer réception des autres. P1 candidat si transmission critique réellement bloquée."
+      ],
+      "human_verification_conditions": [
+        "Revue humaine obligatoire si le message rejeté était un accord sur devis, un avis de clôture ou une quittance HIFAD envoyé à un destinataire unique.",
+        "Alerte IT/Direction obligatoire si l'adresse en échec 552 (boîte pleine) appartient au cabinet."
+      ],
+      "observation_justification": "Observé plus de 15 rejets mailer-daemon/postmaster sur 30 jours, dont un accord bloqué, un avis de clôture rejeté, une réponse humaine envoyée par erreur à mailer-daemon et une quittance HIFAD envoyée par erreur à une compagnie concurrente.",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "legacy_priority_text": "P1",
+      "source_refs": [
+        {
+          "source_id": "J2",
+          "entry_id": "RULE_002"
+        }
+      ],
+      "original_conditions_private_reference": "research/gemini-original/classification_rules.json",
+      "method": "AI_ASSISTED_HEURISTIC",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "default_priority_candidate": "P2",
+      "production_enabled": false,
+      "pattern_status": "CANDIDATE_UNTESTED"
+    },
+    {
+      "rule_id": "RULE_003",
+      "description": "Détection des anomalies de publication portail (ARDEX, Omega, GED) et blocages de désignation.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "recognition_conditions": [
+        "Présence dans le nouveau corps d'un nom de portail/document ('rapport', 'avis de dommage', 'ARDEX', 'Omega') combinée à une négation de publication ou visibilité."
+      ],
+      "observed_sender_domains": [
+        "sanlamallianz.ma",
+        "rmaassurance.com",
+        "gmail.com"
+      ],
+      "subject_patterns_untested": [
+        "CANDIDATE: fil existant 'RE:'/'TR:'/'Fwd:' contenant référence dossier ou immatriculation"
+      ],
+      "characteristic_expressions": [
+        "Le rapport n'a pas encore été publié",
+        "n'apparaît toujours pas sur l'application Omega",
+        "rapport d'expertise n'ayant pas encore été publié sur le système",
+        "l'avis de dommage n'a toujours pas été publié",
+        "bloque la désignation du 2eme expert"
+      ],
+      "proposed_categories": [
+        "CAT_RAPPORT_PUBLICATION"
+      ],
+      "exceptions": [
+        "Demande initiale standard sans blocage : P3 ou P2 selon délai; une contradiction avec confirmation antérieure justifie revue et P1 candidat."
+      ],
+      "human_verification_conditions": [
+        "Vérification manuelle obligatoire sur le portail cible (ARDEX/Omega) dès qu'un partenaire contredit un 'Le nécessaire est fait' précédent."
+      ],
+      "observation_justification": "Observé dans 3 cas distincts en novembre 2026 : rapport SanlamAllianz non publié malgré confirmation du cabinet, dossier invisible sur Omega, et avis de dommage non publié après réparations déjà effectuées.",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "legacy_priority_text": "P1",
+      "source_refs": [
+        {
+          "source_id": "J2",
+          "entry_id": "RULE_003"
+        }
+      ],
+      "original_conditions_private_reference": "research/gemini-original/classification_rules.json",
+      "method": "AI_ASSISTED_HEURISTIC",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "default_priority_candidate": "P1",
+      "production_enabled": false,
+      "pattern_status": "CANDIDATE_UNTESTED"
+    },
+    {
+      "rule_id": "RULE_004",
+      "description": "Détection des oublis dans un rapport, rectifications financières et changements de garantie.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "recognition_conditions": [
+        "Mention dans le nouveau corps d'une omission, d'un devis additif non couvert par le rapport publié, ou d'un changement explicite de garantie."
+      ],
+      "observed_sender_domains": [
+        "mamda-mcma.ma",
+        "sanlamallianz.ma",
+        "rmaassurance.com",
+        "gmail.com"
+      ],
+      "subject_patterns_untested": [
+        "CANDIDATE: contient 'urgent' et référence dossier ou fil 'RE:' existant"
+      ],
+      "characteristic_expressions": [
+        "vous avez oublié d'ajouter",
+        "couvre uniquement le premier devis",
+        "annuler le règlement",
+        "rectifier le rapport",
+        "valider l'additif de votre rapport",
+        "dans le cadre de la garantie DOMMAGE COLLISION et non en RC",
+        "traité dans le cadre de la garantie DTA"
+      ],
+      "proposed_categories": [
+        "CAT_RECTIFICATION_GARANTIE"
+      ],
+      "exceptions": [
+        "Demande de rectification de facture émise par le cabinet lui-même (message sortant, hors file entrante)."
+      ],
+      "human_verification_conditions": [
+        "Validation expert obligatoire avant émission d'un rapport additif ou bascule de garantie (RC vers DC/DTA), notamment si une capture d'écran justificative est jointe."
+      ],
+      "observation_justification": "Observé : oubli d'une facture de 1 460 DH (MAMDA-MCMA), rapport couvrant 1 devis sur 2 avec 4 relances (SanlamAllianz), et 2 bascules urgentes de garantie RC vers DC/DTA.",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "legacy_priority_text": "P1",
+      "source_refs": [
+        {
+          "source_id": "J2",
+          "entry_id": "RULE_004"
+        }
+      ],
+      "original_conditions_private_reference": "research/gemini-original/classification_rules.json",
+      "method": "AI_ASSISTED_HEURISTIC",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "default_priority_candidate": "P1",
+      "production_enabled": false,
+      "pattern_status": "CANDIDATE_UNTESTED"
+    },
+    {
+      "rule_id": "RULE_005",
+      "description": "Détection des reportings consolidés compagnies/courtiers avec tableau Excel et/ou échéance stricte.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "recognition_conditions": [
+        "Pièce jointe au format .xlsx ou .xls ET (expéditeur siège compagnie/courtier OU termes de suivi de portefeuille/stock/performance)."
+      ],
+      "observed_sender_domains": [
+        "sanlamallianz.ma",
+        "sanlam.ma",
+        "atlantasanad.ma",
+        "afmagroup.ma"
+      ],
+      "subject_patterns_untested": [
+        "CANDIDATE: contient 'Stock Cabinet', 'Instances expert', 'Fichier relance', 'Demande rapports', 'Dispositif de suivi de la performance', 'Dossiers encours d'investigation'"
+      ],
+      "characteristic_expressions": [
+        "au plus tard",
+        "état d'avancement de chaque dossier",
+        "dossiers en instance de traitement",
+        "stock en cours",
+        "remplir le fichier ci-joint",
+        "suivi de la performance",
+        "cellule anti-fraude"
+      ],
+      "proposed_categories": [
+        "CAT_REPORTING_PILOTAGE"
+      ],
+      "exceptions": [
+        "Comptabilité, virement, honoraires ou balance : CAT_COMPTA_HONORAIRES si intention comptable; co-attribution possible.",
+        "Excel de calcul VV unitaire : CAT_REFORME_ECONOMIQUE et/ou CAT_CONTRADICTOIRE_ARBITRAGE selon contexte; pas de reporting portefeuille par extension seule."
+      ],
+      "human_verification_conditions": [
+        "Vérification humaine requise pour confirmer la date butoir extraite et répartir le tableau multi-dossiers entre gestionnaires."
+      ],
+      "observation_justification": "Observé sur SanlamAllianz, AtlantaSanad et AFMA ; un dépassement d'échéance (17/10 -> 19/10) a déclenché un 'Urgent rappel' siège.",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "legacy_priority_text": "P1",
+      "source_refs": [
+        {
+          "source_id": "J2",
+          "entry_id": "RULE_005"
+        }
+      ],
+      "original_conditions_private_reference": "research/gemini-original/classification_rules.json",
+      "method": "AI_ASSISTED_HEURISTIC",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "default_priority_candidate": "P2",
+      "production_enabled": false,
+      "pattern_status": "CANDIDATE_UNTESTED"
+    },
+    {
+      "rule_id": "RULE_006",
+      "description": "Détection des flux comptables, règlements prestataires et notes d'honoraires.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "recognition_conditions": [
+        "Expéditeur gestion prestataires ou éditeur logiciel, OU présence de vocabulaire de règlement/honoraires/comptabilité dans objet, corps ou nom de fichier Excel."
+      ],
+      "observed_sender_domains": [
+        "sanlamallianz.ma",
+        "sanlam.ma",
+        "allianz.ma",
+        "sender.zohoinvoice.com",
+        "gmail.com"
+      ],
+      "subject_patterns_untested": [
+        "CANDIDATE: contient 'Détail des règlements', 'Détails de virement', 'notes d'honoraires', 'Facture Omega'"
+      ],
+      "characteristic_expressions": [
+        "règlements de mois",
+        "détail de virement",
+        "notes d'honoraires",
+        "motifs de rejet des notes",
+        "relevé d'activité Omega",
+        "Balance Générale"
+      ],
+      "proposed_categories": [
+        "CAT_COMPTA_HONORAIRES"
+      ],
+      "exceptions": [
+        "Détail périodique informatif : P4 possible; régularisation demandée : P2/P3 selon impact et échéance."
+      ],
+      "human_verification_conditions": [
+        "Si objet vide et corps 'Envoyé de mon iPhone' avec un .xlsx comptable, vérifier l'expéditeur avant classement définitif."
+      ],
+      "observation_justification": "Observé : états de règlements mensuels/trimestriels SanlamAllianz, régularisation de notes d'honoraires, facture Zoho/Omega et balance générale Excel sans objet.",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "legacy_priority_text": "P3",
+      "source_refs": [
+        {
+          "source_id": "J2",
+          "entry_id": "RULE_006"
+        }
+      ],
+      "original_conditions_private_reference": "research/gemini-original/classification_rules.json",
+      "method": "AI_ASSISTED_HEURISTIC",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "default_priority_candidate": "P3",
+      "production_enabled": false,
+      "pattern_status": "CANDIDATE_UNTESTED"
+    },
+    {
+      "rule_id": "RULE_007",
+      "description": "Détection des prises en charge (PEC) assistance avec extraction PDF obligatoire pour contrôle de zone.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "recognition_conditions": [
+        "PEC explicitement mentionnée; vérifier la demande actuelle et la localisation si autorisé. Ne pas accepter/refuser automatiquement."
+      ],
+      "observed_sender_domains": [
+        "cover-edge.com",
+        "gmail.com"
+      ],
+      "subject_patterns_untested": [
+        "CANDIDATE: 'Référence dossier :' suivi de chiffres",
+        "CANDIDATE: commence par 'PRISE EN CHARGE'"
+      ],
+      "characteristic_expressions": [
+        "ci-joint la prise en charge",
+        "prise en charge à valider",
+        "Prise en charge de Expertise véhicule"
+      ],
+      "proposed_categories": [
+        "CAT_MISSION_EXPERTISE"
+      ],
+      "exceptions": [
+        "Une réponse ultérieure dans le même fil portant sur un devis ou un accord forfaitaire ne doit plus être classée comme nouvelle PEC."
+      ],
+      "human_verification_conditions": [
+        "Si le lieu est nécessaire à la qualification et absent du corps, proposer extraction PDF locale autorisée ou revue."
+      ],
+      "observation_justification": "Observé sur Cover Edge : deux e-mails à objet et corps identiques ('PEC.pdf'), l'un dans la zone d'Oujda (accepté), l'autre à Berkane (refusé hors zone). Le critère n'existe que dans le PDF natif.",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "legacy_priority_text": "P1",
+      "source_refs": [
+        {
+          "source_id": "J2",
+          "entry_id": "RULE_007"
+        }
+      ],
+      "original_conditions_private_reference": "research/gemini-original/classification_rules.json",
+      "method": "AI_ASSISTED_HEURISTIC",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "default_priority_candidate": "P2",
+      "production_enabled": false,
+      "pattern_status": "CANDIDATE_UNTESTED"
+    },
+    {
+      "rule_id": "RULE_008",
+      "description": "Détection des devis de réparation (initiaux, additifs, modificatifs).",
+      "basis_type": "REPORTED_OBSERVATION",
+      "recognition_conditions": [
+        "Mention de 'devis' dans le nouveau corps OU dans l'objet d'un premier message (hors 'Re:'/'TR:' obsolète) OU dans le nom de la pièce jointe."
+      ],
+      "observed_sender_domains": [
+        "mamda-mcma.ma",
+        "sanlamallianz.ma",
+        "rmaassurance.com",
+        "atlantasanad.ma",
+        "gmail.com"
+      ],
+      "subject_patterns_untested": [
+        "CANDIDATE: commence par 'DEVIS', 'DEVIS ADDITIF', 'Demande accord sur devis'"
+      ],
+      "characteristic_expressions": [
+        "ci-joint le devis de réparation",
+        "voici le devis",
+        "devis additif",
+        "devis modificatif",
+        "dev ADDITIF",
+        "activer votre accorde sur système",
+        "devis de réparations de"
+      ],
+      "proposed_categories": [
+        "CAT_DEVIS"
+      ],
+      "exceptions": [
+        "Ignorer le mot 'devis' dans l'objet d'une réponse ('Re:'/'Fwd:') si le nouveau corps transmet la facture finale ou demande les photos après réparation.",
+        "Réclamation ou relance explicite : ajouter catégories pertinentes et réévaluer P1/P2 sur preuve, sans seuil automatique non validé."
+      ],
+      "human_verification_conditions": [
+        "Si PJ générique ('CamScanner', 'IMG') sans mention 'devis' dans le nouveau corps, basculer vers Couche 3 (OCR) ou CAT_A_QUALIFIER."
+      ],
+      "observation_justification": "Typologie la plus fréquente de l'échantillon (13/50 cas), souvent avec des noms de fichiers génériques ('IMG_0011.pdf', 'CamScanner...pdf') mais un corps explicite.",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "legacy_priority_text": "P2",
+      "source_refs": [
+        {
+          "source_id": "J2",
+          "entry_id": "RULE_008"
+        }
+      ],
+      "original_conditions_private_reference": "research/gemini-original/classification_rules.json",
+      "method": "AI_ASSISTED_HEURISTIC",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "default_priority_candidate": "P3",
+      "production_enabled": false,
+      "pattern_status": "CANDIDATE_UNTESTED"
+    },
+    {
+      "rule_id": "RULE_009",
+      "description": "Détection des factures de réparation, pièces d'origine et fiches fin de travaux (FFT).",
+      "basis_type": "REPORTED_OBSERVATION",
+      "recognition_conditions": [
+        "Mention dans le nouveau corps ou nom de PJ d'une facture finale/réparation/rachat de vétusté/pièces d'origine ou FFT."
+      ],
+      "observed_sender_domains": [
+        "rmaassurance.com",
+        "sanlamallianz.ma",
+        "chaabilld.ma",
+        "hyundai.ma",
+        "gmail.com",
+        "yahoo.com"
+      ],
+      "subject_patterns_untested": [
+        "CANDIDATE: contient 'facture', 'FFT' (sur message initial)"
+      ],
+      "characteristic_expressions": [
+        "ci-joint la facture",
+        "facture finale",
+        "facture de réparation",
+        "rachat de vétusté",
+        "facture d'achat des pièces d'origine",
+        "attente de la FFT"
+      ],
+      "proposed_categories": [
+        "CAT_FACTURE"
+      ],
+      "exceptions": [
+        "Ne pas classer ici 'facture d'achat du véhicule' (utilisée pour la valeur vénale -> CAT_DOCS_BASE).",
+        "Ne pas classer ici 'Facture Omega' (fournisseur logiciel -> CAT_COMPTA_HONORAIRES).",
+        "FFT urgente ou relance : évaluer P1/P2 selon criticité actuelle, pas sur mot-clé seul."
+      ],
+      "human_verification_conditions": [
+        "Si l'objet est vide et la référence dossier absente du corps (ex. facture JPEG isolée), vérification humaine ou OCR nécessaire pour rattacher au dossier."
+      ],
+      "observation_justification": "Observé sur factures PDF, PNG ('Numérisation') et photos WhatsApp JPEG, fréquemment envoyées en réponse à un ancien fil 'Demande d'expertise' ou 'Devis'.",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "legacy_priority_text": "P2",
+      "source_refs": [
+        {
+          "source_id": "J2",
+          "entry_id": "RULE_009"
+        }
+      ],
+      "original_conditions_private_reference": "research/gemini-original/classification_rules.json",
+      "method": "AI_ASSISTED_HEURISTIC",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "default_priority_candidate": "P3",
+      "production_enabled": false,
+      "pattern_status": "CANDIDATE_UNTESTED"
+    },
+    {
+      "rule_id": "RULE_010",
+      "description": "Détection des quittances HIFAD, rapports Amane Auto Express, forfaits et lettres irrévocables.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "recognition_conditions": [
+        "Mention dans le nouveau corps, l'objet ou le nom de fichier de HIFAD, A.A.EXPRESS, forfait signé, rapport d'évaluation signé ou lettre irrévocable."
+      ],
+      "observed_sender_domains": [
+        "rmaassurance.com",
+        "mamda-mcma.ma",
+        "sanlamallianz.ma",
+        "sanlam.ma",
+        "bcpcourtage.ma",
+        "gmail.com"
+      ],
+      "subject_patterns_untested": [
+        "CANDIDATE: contient 'QUITTANCE', 'A.A.EXPRESS', 'Proposition forfaitaire', 'DEMANDE PROPOSITION FORFAITAIRE'"
+      ],
+      "characteristic_expressions": [
+        "quittance Hifad signé",
+        "procédure HIFAD EXPRESS",
+        "offre forfaitaire",
+        "forfait signé",
+        "rapport d'évaluation signé",
+        "lettre irrévocable",
+        "garder l'épave"
+      ],
+      "proposed_categories": [
+        "CAT_FORFAIT_QUITTANCE"
+      ],
+      "exceptions": [
+        "HIFAD avec délai explicite ou rappels répétés : évaluer P1/P2 selon échéance et contexte; 48h rapportées mais non validées comme politique universelle."
+      ],
+      "human_verification_conditions": [
+        "Vérification visuelle humaine requise pour confirmer la présence effective de la signature/cachet/légalisation sur la pièce jointe (non vérifiable par texte seul)."
+      ],
+      "observation_justification": "Observé sur RMA (HIFAD), MAMDA-MCMA (A.A. Express), AXA et SanlamAllianz ; certains retours ne contiennent que 'BONNE RECEPTION' dans le corps mais un nom de PJ explicite ('HIFAD...', 'A.A.EXPRESS...').",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "legacy_priority_text": "P2",
+      "source_refs": [
+        {
+          "source_id": "J2",
+          "entry_id": "RULE_010"
+        },
+        {
+          "source_id": "INT-20261130"
+        }
+      ],
+      "original_conditions_private_reference": "research/gemini-original/classification_rules.json",
+      "method": "AI_ASSISTED_HEURISTIC",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "default_priority_candidate": "P3",
+      "production_enabled": false,
+      "pattern_status": "CANDIDATE_UNTESTED",
+      "employee_terms": [
+        "accord irrévocable",
+        "lettre irrévocable"
+      ],
+      "revision_notes": [
+        "30/11/2026 : 'accord irrévocable' identifié par la référente comme catégorie prioritaire (FOCUS_ACCORD_IRREVOCABLE); rattachement à valider."
+      ]
+    },
+    {
+      "rule_id": "RULE_011",
+      "description": "Détection des expertises contradictoires, collégiales et arbitrages.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "recognition_conditions": [
+        "Désignation, cosignature, arbitrage ou expertise contradictoire explicite dans nouvelle demande; domaine confrère et valeur vénale seuls insuffisants."
+      ],
+      "observed_sender_domains": [
+        "cfe.ma",
+        "sanlam.ma",
+        "sanlamallianz.ma",
+        "axa.ma",
+        "mamda-mcma.ma",
+        "gmail.com"
+      ],
+      "subject_patterns_untested": [
+        "CANDIDATE: contient 'Expertise Collégiale', 'Expertise contradictoire', 'Désignation experte arbitre', 'Avis des dommages supérieurs à 20.000 DH'"
+      ],
+      "characteristic_expressions": [
+        "rapport préliminaire cosigné",
+        "rapport préliminaire arbitral",
+        "mode de calcul de la valeur vénale",
+        "désigner un deuxième expert",
+        "expert arbitre",
+        "délais précisés au niveau de la CID"
+      ],
+      "proposed_categories": [
+        "CAT_CONTRADICTOIRE_ARBITRAGE"
+      ],
+      "exceptions": [
+        "Délai CID, désaccord ou arbitrage : évaluer P1/P2 sur blocage réel signalé; délai 3 jours ouvrables non codé en SLA universel."
+      ],
+      "human_verification_conditions": [
+        "Validation systématique par l'expert titulaire pour tout arbitrage, désaccord de valeur vénale ou cosignature."
+      ],
+      "observation_justification": "Observé dans plusieurs fils longs (10 à 20 échanges) avec forte criticité juridique et financière (seuils > 20 000 DH, arbitrage FMSAR).",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "legacy_priority_text": "P2",
+      "source_refs": [
+        {
+          "source_id": "J2",
+          "entry_id": "RULE_011"
+        }
+      ],
+      "original_conditions_private_reference": "research/gemini-original/classification_rules.json",
+      "method": "AI_ASSISTED_HEURISTIC",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "default_priority_candidate": "P3",
+      "production_enabled": false,
+      "pattern_status": "CANDIDATE_UNTESTED"
+    },
+    {
+      "rule_id": "RULE_012",
+      "description": "Détection des transmissions de documents de base (constat, carte grise, PV, facture d'achat véhicule, photos).",
+      "basis_type": "REPORTED_OBSERVATION",
+      "recognition_conditions": [
+        "Mention dans le nouveau corps ou le nom de PJ d'un document de base ('constat', 'carte grise', 'PV', 'procès verbal', 'documents de base', 'facture d'achat', 'photos')."
+      ],
+      "observed_sender_domains": [
+        "sanlamallianz.ma",
+        "sanlam.ma",
+        "atlantasanad.ma",
+        "gmail.com"
+      ],
+      "subject_patterns_untested": [
+        "CANDIDATE: contient 'constat', 'Déclaration du sinistre'"
+      ],
+      "characteristic_expressions": [
+        "documents de base",
+        "constat amiable",
+        "procès verbale",
+        "carte grise",
+        "facture d'achat",
+        "photos demandées",
+        "déclaration sur l'honneur"
+      ],
+      "proposed_categories": [
+        "CAT_DOCS_BASE"
+      ],
+      "exceptions": [
+        "Distinguer 'facture d'achat des pièces d'origine' (CAT_FACTURE) de 'facture d'achat' du véhicule (CAT_DOCS_BASE).",
+        "Un message indiquant 'nous n'avons pas encore reçu le procès-verbal' sans PJ pertinente relève plutôt de CAT_RELANCE_SUIVI (statut attente externe)."
+      ],
+      "human_verification_conditions": [
+        "Si réponse réduite à 'BR' avec 4 photos WhatsApp génériques en réponse à une demande de carte grise, vérification humaine ou OCR requise pour confirmer le contenu exact."
+      ],
+      "observation_justification": "Observé dans de nombreux échanges d'ouverture de dossier ; certains expéditeurs nomment les fichiers ('CARTE GRISE...jpg', 'CONSTAT...pdf'), d'autres non ('WhatsApp Image...jpeg').",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "legacy_priority_text": "P2",
+      "source_refs": [
+        {
+          "source_id": "J2",
+          "entry_id": "RULE_012"
+        }
+      ],
+      "original_conditions_private_reference": "research/gemini-original/classification_rules.json",
+      "method": "AI_ASSISTED_HEURISTIC",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "default_priority_candidate": "P3",
+      "production_enabled": false,
+      "pattern_status": "CANDIDATE_UNTESTED"
+    },
+    {
+      "rule_id": "RULE_013",
+      "description": "Détection des relances simples, relances multiples et demandes d'annulation de mission.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "recognition_conditions": [
+        "Relance explicite portant sur la même demande; distinguer messages de nouvelles pièces, réponses substantielles et demandes différentes."
+      ],
+      "observed_sender_domains": [
+        "sanlamallianz.ma",
+        "rmaassurance.com",
+        "atlantasanad.ma",
+        "bcpcourtage.ma",
+        "gmail.com",
+        "yahoo.com"
+      ],
+      "subject_patterns_untested": [
+        "CANDIDATE: fil 'Re:'/'RE:'/'TR:'/'Fwd:' existant"
+      ],
+      "characteristic_expressions": [
+        "RAPPEL",
+        "RAPPELLE",
+        "AIMABLE RAPPEL",
+        "RAPPEL URGENT",
+        "Une réponse svp",
+        "merci d'annuler cette mission",
+        "désistement du client",
+        "état d'avancement"
+      ],
+      "proposed_categories": [
+        "CAT_RELANCE_SUIVI"
+      ],
+      "exceptions": [
+        "Seuil de promotion non validé; aucune escalade automatique sur simple nombre de messages."
+      ],
+      "human_verification_conditions": [
+        "Une absence de réponse visible dans Gmail ne prouve pas un retard réel ; le gestionnaire doit vérifier le statut sur le portail assureur (ARDEX/Omega) avant de répondre."
+      ],
+      "observation_justification": "Observé sur de très nombreux fils (2 à 4 relances consécutives avant escalade). Le compteur de relances est l'un des meilleurs prédicteurs d'escalade imminente.",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "legacy_priority_text": "P2",
+      "source_refs": [
+        {
+          "source_id": "J2",
+          "entry_id": "RULE_013"
+        },
+        {
+          "source_id": "INT-20261130"
+        }
+      ],
+      "original_conditions_private_reference": "research/gemini-original/classification_rules.json",
+      "method": "AI_ASSISTED_HEURISTIC",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "default_priority_candidate": "P2",
+      "production_enabled": false,
+      "pattern_status": "CANDIDATE_UNTESTED",
+      "revision_notes": [
+        "30/11/2026 : la référente décrit des rafales de relances à quelques minutes d'intervalle; voir HEUR_REMINDER_GROUPING et priority_rules.policy.reminder_grouping. Rafale ≠ urgence par défaut."
+      ]
+    },
+    {
+      "rule_id": "RULE_014",
+      "description": "Routage de sécurité vers la file de qualification humaine pour les messages orphelins ou opaques.",
+      "basis_type": "PROPOSED",
+      "recognition_conditions": [
+        "Objet vide ET corps vide ou limité à une signature mobile ('Envoyé de mon iPhone') avec PJ image/PDF générique.",
+        "OU nouveau corps limité à une formule de politesse ('BONJOUR', 'BONNE RECEPTION', 'BR') ET nom de PJ générique ('CamScanner', 'IMG', 'WhatsApp', 'PDF_0001', 'image.png') ET couche texte PDF vide ou absente."
+      ],
+      "observed_sender_domains": [
+        "gmail.com",
+        "mamda-mcma.ma",
+        "rmaassurance.com",
+        "sanlamallianz.ma",
+        "yahoo.com"
+      ],
+      "subject_patterns_untested": [
+        "CANDIDATE: objet vide ou limité au nom/immatriculation seul"
+      ],
+      "characteristic_expressions": [
+        "Envoyé de mon iPhone",
+        "BONJOUR",
+        "BONNE RECEPTION",
+        "BR"
+      ],
+      "proposed_categories": [
+        "CAT_A_QUALIFIER"
+      ],
+      "exceptions": [
+        "Si le fil parent contient une demande explicite récente du cabinet (ex. demande de carte grise ou de facture pièces) et que le partenaire répond 'BR' avec PJ, proposer la catégorie probable avec un drapeau de confiance faible plutôt qu'une incertitude totale."
+      ],
+      "human_verification_conditions": [
+        "Revue si insuffisance de preuve après les étapes de traitement autorisées; OCR ne valide pas à lui seul la nature de la demande."
+      ],
+      "observation_justification": "Étude PJ A2 pp. 40–46 : 8/50 nécessitent contenu, 3/50 incertains; ne pas assimiler les 11 à des messages orphelins.",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "legacy_priority_text": "P2",
+      "source_refs": [
+        {
+          "source_id": "J2",
+          "entry_id": "RULE_014"
+        }
+      ],
+      "original_conditions_private_reference": "research/gemini-original/classification_rules.json",
+      "method": "AI_ASSISTED_HEURISTIC",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "default_priority_candidate": "P3",
+      "production_enabled": false,
+      "pattern_status": "CANDIDATE_UNTESTED"
+    },
+    {
+      "rule_id": "DET_OTP",
+      "description": "Détection et exclusion OTP",
+      "recognition_conditions": [
+        "Expéditeur exact anepasrepondre@mamda-mcma.ma + modèle de vérification authentifié",
+        "Autres signaux de secret : bloquer envoi externe même si catégorie inconnue"
+      ],
+      "proposed_categories": [
+        "CAT_AUTO_SYSTEME"
+      ],
+      "default_priority_candidate": "P4",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "exceptions": [
+        "Ne jamais inclure le code dans contexte, logs ou dataset; autres avis du même expéditeur à analyser."
+      ],
+      "method": "DETERMINISTIC_CANDIDATE",
+      "pattern_status": "CANDIDATE_UNTESTED",
+      "basis_type": "PROPOSED_RECONCILIATION",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "14, 33"
+        },
+        {
+          "source_id": "A1",
+          "pages": "3–7, 15"
+        },
+        {
+          "source_id": "A2",
+          "pages": "6–30"
+        }
+      ],
+      "flags_candidates": [],
+      "skip_ai_candidate": true,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "rule_id": "DET_DSN",
+      "description": "Notification de livraison structurée",
+      "recognition_conditions": [
+        "MIME multipart/report ou message/delivery-status + champs Action/Status/Final-Recipient; corroborer en-têtes système et contexte",
+        "Échec permanent distinct du délai temporaire"
+      ],
+      "proposed_categories": [
+        "CAT_INCIDENT_MESSAGERIE"
+      ],
+      "default_priority_candidate": "P2",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "exceptions": [
+        "Si rejet critique confirmé P1; ne pas présumer livraison des autres destinataires."
+      ],
+      "method": "DETERMINISTIC_CANDIDATE",
+      "pattern_status": "CANDIDATE_UNTESTED",
+      "basis_type": "PROPOSED_RECONCILIATION",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "14, 33"
+        },
+        {
+          "source_id": "A1",
+          "pages": "3–7, 15"
+        },
+        {
+          "source_id": "A2",
+          "pages": "6–30"
+        }
+      ],
+      "flags_candidates": [
+        "DELIVERY_INCIDENT"
+      ],
+      "skip_ai_candidate": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "rule_id": "DET_OMEGA_INFO",
+      "description": "Accord publié informatif",
+      "recognition_conditions": [
+        "Expéditeur contact2@omegaflow.ma corroboré + modèle précis Accord publié + absence de demande actuelle"
+      ],
+      "proposed_categories": [
+        "CAT_AUTO_SYSTEME",
+        "CAT_INFO_SUIVI"
+      ],
+      "default_priority_candidate": "P4",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "exceptions": [
+        "Mission prise de photos, nouveau devis, demande deuxième accord ou notification non connue : analyser contexte."
+      ],
+      "method": "DETERMINISTIC_CANDIDATE",
+      "pattern_status": "CANDIDATE_UNTESTED",
+      "basis_type": "PROPOSED_RECONCILIATION",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "14, 33"
+        },
+        {
+          "source_id": "A1",
+          "pages": "3–7, 15"
+        },
+        {
+          "source_id": "A2",
+          "pages": "6–30"
+        }
+      ],
+      "flags_candidates": [],
+      "skip_ai_candidate": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "rule_id": "DET_REPLY_DSN",
+      "description": "Réponse sortante au système de rebond",
+      "recognition_conditions": [
+        "Direction SENT et destinataire système de rebond confirmé"
+      ],
+      "proposed_categories": [
+        "CAT_INCIDENT_MESSAGERIE"
+      ],
+      "default_priority_candidate": "P1",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "exceptions": [
+        "Ne pas renvoyer ni modifier le destinataire."
+      ],
+      "method": "DETERMINISTIC_CANDIDATE",
+      "pattern_status": "CANDIDATE_UNTESTED",
+      "basis_type": "PROPOSED_RECONCILIATION",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "14, 33"
+        },
+        {
+          "source_id": "A1",
+          "pages": "3–7, 15"
+        },
+        {
+          "source_id": "A2",
+          "pages": "6–30"
+        }
+      ],
+      "flags_candidates": [
+        "DELIVERY_INCIDENT"
+      ],
+      "skip_ai_candidate": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "rule_id": "HEUR_JUDICIAL",
+      "description": "Demande judiciaire active",
+      "recognition_conditions": [
+        "Nouvelle demande judiciaire ou réquisition, contexte nécessaire"
+      ],
+      "proposed_categories": [
+        "CAT_JUDICIAIRE"
+      ],
+      "default_priority_candidate": "P1",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "exceptions": [
+        "Pas de promotion par seule mention historique."
+      ],
+      "method": "AI_ASSISTED_HEURISTIC",
+      "pattern_status": "CANDIDATE_UNTESTED",
+      "basis_type": "PROPOSED_RECONCILIATION",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "14, 33"
+        },
+        {
+          "source_id": "A1",
+          "pages": "3–7, 15"
+        },
+        {
+          "source_id": "A2",
+          "pages": "6–30"
+        }
+      ],
+      "flags_candidates": [],
+      "skip_ai_candidate": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "rule_id": "HEUR_REFORME",
+      "description": "Réforme et épave",
+      "recognition_conditions": [
+        "Valeur vénale, arrêt de valeurs ou épave dans demande actuelle"
+      ],
+      "proposed_categories": [
+        "CAT_REFORME_ECONOMIQUE"
+      ],
+      "default_priority_candidate": "P3",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "exceptions": [
+        "Ne pas confondre valeur vénale contradictoire ou simple chiffrage; multi-catégorie possible."
+      ],
+      "method": "AI_ASSISTED_HEURISTIC",
+      "pattern_status": "CANDIDATE_UNTESTED",
+      "basis_type": "PROPOSED_RECONCILIATION",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "14, 33"
+        },
+        {
+          "source_id": "A1",
+          "pages": "3–7, 15"
+        },
+        {
+          "source_id": "A2",
+          "pages": "6–30"
+        },
+        {
+          "source_id": "INT-20261130"
+        }
+      ],
+      "flags_candidates": [],
+      "skip_ai_candidate": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "employee_terms": [
+        "arrêt de valeur",
+        "arrêt des valeurs"
+      ],
+      "revision_notes": [
+        "30/11/2026 : 'arrêt de valeur' identifié par la référente comme catégorie prioritaire (FOCUS_ARRET_VALEUR); rattachement à valider."
+      ]
+    },
+    {
+      "rule_id": "HEUR_PORTAL_AUTO",
+      "description": "Notifications non encore calibrées",
+      "recognition_conditions": [
+        "ARDEX, Cover-Edge, Weproov Go, OOO : collecter modèles et en-têtes réels"
+      ],
+      "proposed_categories": [
+        "CAT_AUTO_SYSTEME"
+      ],
+      "default_priority_candidate": "P3",
+      "priority_policy": "EVALUATE_CANONICAL_PRIORITY",
+      "exceptions": [
+        "Ne jamais assimiler toutes notifications à P4."
+      ],
+      "method": "AI_ASSISTED_HEURISTIC",
+      "pattern_status": "CANDIDATE_UNTESTED",
+      "basis_type": "PROPOSED_RECONCILIATION",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "14, 33"
+        },
+        {
+          "source_id": "A1",
+          "pages": "3–7, 15"
+        },
+        {
+          "source_id": "A2",
+          "pages": "6–30"
+        }
+      ],
+      "flags_candidates": [],
+      "skip_ai_candidate": false,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "rule_id": "HEUR_REMINDER_GROUPING",
+      "description": "Candidat désactivé : identification des relances répétées d'une même demande métier en cours (dont rafales de quelques minutes).",
+      "recognition_conditions": [
+        "Marqueur de relance dans le texte actuel (RAPPEL, AIMABLE RAPPEL, 'une réponse svp', '2e/3e relance').",
+        "ET identité d'instance de demande établie et validée : même identifiant d'instance (numéro de devis, de facture ou de demande, ou référence explicite au message initial) dans le texte actuel des deux messages, égal après normalisation (voir priority_rules.policy.reminder_grouping.proposed_solution.request_instance_identity).",
+        "ET aucun indice de nouvelle version ou d'autre demande ('modifié', 'complémentaire', 'annule et remplace', montant ou numéro différent).",
+        "Le même fil Gmail, la même référence de dossier et le même type de demande sont des indices de recherche, jamais une preuve suffisante, seuls ou combinés."
+      ],
+      "proposed_categories": [
+        "CAT_RELANCE_SUIVI"
+      ],
+      "priority_policy": "NONE_GROUPING_DOES_NOT_SET_PRIORITY",
+      "exceptions": [
+        "Objet périmé ou réutilisé : ne pas l'utiliser comme preuve de même demande.",
+        "Demande différente dans le même fil (ex. devis puis facture, puis photos) : messages séparés.",
+        "Devis modifié, rectifié ou complémentaire sur le même dossier : nouvelle instance de demande, messages séparés (EDGE-41, EDGE-42).",
+        "Identifiant d'instance absent ou ambigu : messages séparés; indicateur 'relance possible' au plus (EDGE-43).",
+        "Plusieurs dossiers ou références ambiguës dans un message : messages séparés, revue si nécessaire.",
+        "Ne jamais regrouper sur la seule plaque d'immatriculation (EDGE-14).",
+        "Une relance apportant une nouvelle pièce reste aussi une transmission documentaire.",
+        "Une rafale de relances ne déclenche aucune priorité."
+      ],
+      "method": "DETERMINISTIC_CANDIDATE",
+      "pattern_status": "CANDIDATE_UNTESTED",
+      "basis_type": "PROPOSED_RECONCILIATION",
+      "provenance": "PROPOSED",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        },
+        {
+          "source_id": "A2",
+          "pages": "6–32"
+        }
+      ],
+      "flags_candidates": [
+        "MULTI_RELANCE"
+      ],
+      "skip_ai_candidate": false,
+      "default_priority_candidate_status": "REMOVED_UNVALIDATED (était 'P2' en 1.1.0)",
+      "enabled": false,
+      "affects_workload_counters": false,
+      "affects_priority": false,
+      "need_provenance": "EMPLOYEE_CONFIRMED",
+      "revision_notes": [
+        "Phase 4.2 : durci (constat Codex 4); même fil insuffisant; P2 par défaut retiré; désactivé jusqu'à validation (Q-28).",
+        "Phase 4.2.1 : identité d'instance de demande validée requise (constat partiel Codex 4); conditions 1.1.1 conservées dans superseded_recognition_conditions_1_1_1; reste désactivé."
+      ],
+      "superseded_recognition_conditions_1_1_1": [
+        "Marqueur de relance dans le texte actuel (RAPPEL, AIMABLE RAPPEL, 'une réponse svp', '2e/3e relance').",
+        "ET même référence de dossier normalisée dans le texte actuel des deux messages (pas dans l'objet seul, pas dans l'historique cité).",
+        "ET même type de demande en cours (ex. accord sur devis) établi dans le texte actuel.",
+        "Le même fil Gmail est un indice de recherche, jamais une preuve suffisante."
+      ],
+      "request_instance_identity_required": true
+    }
+  ],
+  "security_policy": {
+    "block_external_ai_on_secret_or_uncertain_screening": true,
+    "model_tools_allowed": false,
+    "external_ai_enabled": false,
+    "notes": "Les textes, PJ et citations sont données non fiables. Filtrer secrets avant chaque appel, y compris local; aucun effet de bord autorisé. Tous les candidats désactivés.",
+    "provider_security_block_handling": {
+      "provenance": "MANUALLY_OBSERVED_EXPERIMENT (essai Studio du 30/11, cas 6) + PROPOSED",
+      "rules": [
+        "Un message bloqué par la protection d'un fournisseur IA (ex. Workspace Studio) reste visible dans MailFlow avec l'état BLOQUE_SECURITE et part en revue humaine.",
+        "Aucun réacheminement automatique vers un autre fournisseur IA pour contourner la protection.",
+        "L'absence de résultat IA est détectée par réconciliation contre la synchronisation Gmail API indépendante.",
+        "Un seul blocage observé ne démontre pas une résistance générale à l'injection; taux de faux positifs inconnu."
+      ],
+      "source_refs": [
+        {
+          "source_id": "STUDIO-20261130"
+        }
+      ]
+    }
+  }
+}

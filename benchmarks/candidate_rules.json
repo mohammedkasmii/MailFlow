@@ -1,0 +1,7 @@
+{
+  "status": "benchmark_candidate_only_not_production_policy",
+  "enabled_for_variant": "hybrid",
+  "reference_pattern_ids": ["EXT_RMA", "EXT_AXA", "EXT_SANLAM", "EXT_MCMA", "EXT_ATLANTA", "EXT_COVER", "EXT_JUDICIAL", "EXT_BROKER", "EXT_PLATE_MA", "EXT_PLATE_WW", "EXT_PLATE_SPECIAL", "EXT_PLATE_FOREIGN"],
+  "priority_rule_ids": ["GUARD_BLOCKAGE_IMMEDIATE", "GUARD_REPEAT_CONSEQUENCE", "GUARD_JUDICIAL_ACTIVE", "GUARD_MANAGEMENT_ESCALATION", "GUARD_CRITICAL_DELIVERY"],
+  "otp_bypass": true
+}

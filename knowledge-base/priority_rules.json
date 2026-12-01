@@ -1,0 +1,433 @@
+{
+  "metadata": {
+    "schema_version": "1.1.3-draft.1",
+    "project": "MailFlow V1",
+    "resource": "priority_rules",
+    "validation_status": "PENDING_HUMAN_VALIDATION",
+    "production_enabled": false,
+    "source_basis": [
+      "J3",
+      "A3",
+      "A2",
+      "INT-20261130",
+      "STUDIO-20261130",
+      "REV-A-20261130",
+      "REV-B-20261128"
+    ],
+    "language": "fr",
+    "as_of": "2026-11-30",
+    "revision_history": [
+      {
+        "version": "1.0.0-draft.1",
+        "as_of": "2026-11-27",
+        "note": "Version précédente (Phase 4.0 antérieure)."
+      },
+      {
+        "version": "1.1.0-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Importance métier vs urgence; planchers candidats désactivés (Devis, Arrêts de valeur, Accords irrévocables); politique faits→priorité; regroupement des relances; seuils supplémentaires à null."
+      },
+      {
+        "version": "1.1.1-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.2 : corrections de la revue Codex (constats 2, 3, 4) — besoin confirmé séparé de la solution proposée; regroupement des relances durci, désactivé, sans effet sur les compteurs ni sur la priorité; faits→priorité requalifié en principe proposé non validé."
+      },
+      {
+        "version": "1.1.2-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.2.1 : reminder_grouping.proposed_solution exige l'identité d'instance de demande (request_instance_identity); règles 1.1.1 conservées dans superseded_rules_1_1_1."
+      },
+      {
+        "version": "1.1.3-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.3.1 : alignement de version uniquement; contenu inchangé."
+      }
+    ],
+    "provenance_vocabulary": "Voir taxonomy.json metadata.provenance_values"
+  },
+  "levels": [
+    {
+      "level_id": "P1",
+      "name_fr": "Urgent",
+      "definition": "Risque critique explicite, demande judiciaire active, réclamation formelle, escalade, blocage majeur, rejet critique ou échéance imminente confirmée.",
+      "signals": [
+        "Demande judiciaire active",
+        "Réclamation formelle / escalade",
+        "Rapport incomplet avec blocage",
+        "Échec de transmission critique"
+      ],
+      "exceptions": [
+        "Urgent uniquement dans historique cité",
+        "Cadre en copie sans demande",
+        "Rebond d’un alias non essentiel sans preuve de livraison principale"
+      ],
+      "gmail_label": "MailFlow/Priorite/P1-Urgent",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "level_id": "P2",
+      "name_fr": "Important",
+      "definition": "Action significative avec contrainte de délai ou risque opérationnel non critique.",
+      "signals": [
+        "Validation rapide",
+        "Relance active",
+        "Document bloquant",
+        "Anomalie à vérifier",
+        "PEC avec demande de prise en charge à vérifier"
+      ],
+      "exceptions": [
+        "Aucun SLA universel déduit du type de document"
+      ],
+      "gmail_label": "MailFlow/Priorite/P2-Important",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "level_id": "P3",
+      "name_fr": "Normal",
+      "definition": "Flux métier ordinaire ou document non qualifié sans signal critique identifié.",
+      "signals": [
+        "Devis initial",
+        "Transmission de facture",
+        "Mission standard",
+        "Document opaque à vérifier"
+      ],
+      "exceptions": [
+        "Incertitude élevée : revue indépendante, pas de faux P4"
+      ],
+      "gmail_label": "MailFlow/Priorite/P3-Normal",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "revision_notes": [
+        "30/11/2026 : le signal 'Devis initial' (P3) entre en tension avec le besoin confirmé par la référente (devis = attention prioritaire) et le plancher candidat FLOOR_DEVIS_ACTIF (P2). Signal conservé pour traçabilité; arbitrage à valider (Q-26). Un devis cité seulement dans l'historique reste hors plancher."
+      ]
+    },
+    {
+      "level_id": "P4",
+      "name_fr": "Information",
+      "definition": "Aucune nouvelle action métier identifiée; OTP et notification confirmée non actionnable.",
+      "signals": [
+        "Accusé simple",
+        "Copie informative",
+        "OTP",
+        "Accord publié sans nouvelle action"
+      ],
+      "exceptions": [
+        "PJ métier non qualifiée",
+        "Notification de mission",
+        "Nouvelle sollicitation en CC"
+      ],
+      "gmail_label": "MailFlow/Priorite/P4-Information",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    }
+  ],
+  "migration": {
+    "old_P0": "P1 + ESCALADE_DIRECTION si pertinent",
+    "old_P1": "P1 ou P2 selon preuve",
+    "old_P2": "P2 ou P3 selon preuve",
+    "old_P3": "P3 ou P4 selon action; pas de substitution aveugle"
+  },
+  "policy": {
+    "evaluate_at_reception_and_current_separately": true,
+    "use_latest_request_and_relevant_context": true,
+    "manual_override_precedes_automatic": true,
+    "requires_review_independent": true,
+    "unknown_action_value": null,
+    "unknown_deadline_value": null,
+    "never_infer_completion_from_read_or_sent": true,
+    "never_count_all_incoming_as_reminders": true,
+    "thresholds": {
+      "reminders_for_escalation": null,
+      "unread_age_hours": null,
+      "deadline_soon_hours": null,
+      "hifad_hours": null,
+      "cid_business_days": null,
+      "contradictory_amount_mad": null,
+      "reminder_count_for_p1": null,
+      "reminder_burst_window_minutes": null,
+      "reminder_grouping_window_hours": null,
+      "no_reply_signal_working_hours": null
+    },
+    "notes": [
+      "Seuils 2/3 relances et 48h divergent selon sources; validation requise.",
+      "Les délais HIFAD, CID et seuils financiers sont observations contextuelles, pas SLA universels.",
+      "P1 doit rester visible même avec revue humaine.",
+      "Un accusé ou une réponse sortante ne confirme pas le traitement portail."
+    ],
+    "business_importance_vs_urgency": {
+      "provenance": "EMPLOYEE_CONFIRMED (besoin) / PROPOSED (règle)",
+      "statement": "Quatre notions distinctes : importance métier de la catégorie (déclarée), urgence temporelle actuelle (P1–P4), action encore requise (oui/non/inconnue), état de tri humain. Une catégorie importante n'est pas automatiquement P1.",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ]
+    },
+    "category_priority_floors": [
+      {
+        "validation_status": "PENDING_HUMAN_VALIDATION",
+        "production_enabled": false,
+        "floor_id": "FLOOR_DEVIS_ACTIF",
+        "view_id": "FOCUS_DEVIS",
+        "applies_when": [
+          "CAT_DEVIS établi dans la demande actuelle (pas uniquement dans l'historique cité ni dans un ancien objet)",
+          "business_action_required = true (ou inconnu → revue, jamais P4)",
+          "état de tri = À traiter"
+        ],
+        "floor_candidate": "P2",
+        "escalate_to_p1_when_any": [
+          "échéance aujourd'hui ou dépassée + action requise (preuve dans le texte actuel)",
+          "véhicule immobilisé + action requise (preuve dans le texte actuel)",
+          "réclamation formelle ou escalade hiérarchique",
+          "nombre de relances ≥ reminder_count_for_p1 (seuil non validé, null)"
+        ],
+        "not_sufficient_alone_for_p1": [
+          "plusieurs relances reçues en quelques minutes (signal de surcharge, pas preuve d'urgence)",
+          "mot 'urgent' uniquement dans l'historique cité"
+        ],
+        "importance_provenance": "EMPLOYEE_CONFIRMED",
+        "floor_provenance": "PROPOSED",
+        "validation": "PENDING_VALIDATION",
+        "enabled": false,
+        "source_refs": [
+          {
+            "source_id": "INT-20261130"
+          },
+          {
+            "source_id": "REV-A-20261130"
+          }
+        ]
+      },
+      {
+        "validation_status": "PENDING_HUMAN_VALIDATION",
+        "production_enabled": false,
+        "floor_id": "FLOOR_ARRET_VALEUR",
+        "view_id": "FOCUS_ARRET_VALEUR",
+        "applies_when": [
+          "SUB_ARRET_VALEURS établi dans la demande actuelle",
+          "action requise = true ou inconnue",
+          "état de tri = À traiter"
+        ],
+        "floor_candidate": null,
+        "workshop_proposal": "P2",
+        "escalate_to_p1_when_any": [
+          "échéance explicite aujourd'hui/dépassée",
+          "réclamation ou escalade",
+          "judiciaire"
+        ],
+        "importance_provenance": "EMPLOYEE_CONFIRMED",
+        "floor_provenance": "PROPOSED",
+        "validation": "PENDING_VALIDATION",
+        "enabled": false,
+        "note": "Plancher et exceptions non validés par la référente; valeur null tant que non confirmée.",
+        "source_refs": [
+          {
+            "source_id": "INT-20261130"
+          }
+        ]
+      },
+      {
+        "validation_status": "PENDING_HUMAN_VALIDATION",
+        "production_enabled": false,
+        "floor_id": "FLOOR_ACCORD_IRREVOCABLE",
+        "view_id": "FOCUS_ACCORD_IRREVOCABLE",
+        "applies_when": [
+          "SUB_LETTRE_IRREVOCABLE_EPAVE / DOC_LETTRE_IRREVOCABLE établi dans la demande actuelle",
+          "action requise = true ou inconnue",
+          "état de tri = À traiter"
+        ],
+        "floor_candidate": null,
+        "workshop_proposal": "P2",
+        "escalate_to_p1_when_any": [
+          "échéance explicite aujourd'hui/dépassée",
+          "réclamation ou escalade"
+        ],
+        "importance_provenance": "EMPLOYEE_CONFIRMED",
+        "floor_provenance": "PROPOSED",
+        "validation": "PENDING_VALIDATION",
+        "enabled": false,
+        "note": "Un simple accusé 'BR' sans lettre retournée ne déclenche pas le plancher. Valeur null tant que non confirmée.",
+        "source_refs": [
+          {
+            "source_id": "INT-20261130"
+          }
+        ]
+      }
+    ],
+    "facts_then_policy": {
+      "provenance": "EXTERNAL_REVIEW + PROPOSED",
+      "validation": "PENDING_VALIDATION",
+      "principle": "Le modèle extrait des faits et signaux avec preuve; une politique Python déterministe et versionnée calcule la priorité finale. Le modèle ne décide jamais seul d'un P1 ni d'une rétrogradation.",
+      "model_extracted_signals": [
+        {
+          "signal": "action_required",
+          "type": "true/false/null"
+        },
+        {
+          "signal": "deadline_today_or_past",
+          "type": "true/false/null",
+          "evidence_required": true
+        },
+        {
+          "signal": "vehicle_immobilised",
+          "type": "true/false/null",
+          "evidence_required": true
+        },
+        {
+          "signal": "reminder_count_stated",
+          "type": "integer/null",
+          "evidence_required": true
+        },
+        {
+          "signal": "escalation_or_complaint",
+          "type": "true/false/null",
+          "evidence_required": true
+        },
+        {
+          "signal": "legal_or_judicial",
+          "type": "true/false/null",
+          "evidence_required": true
+        },
+        {
+          "signal": "only_in_quoted_history",
+          "type": "boolean"
+        },
+        {
+          "signal": "document_analysis_required",
+          "type": "true/false/null"
+        }
+      ],
+      "tri_state_semantics": "true = preuve présente; false = preuve explicite du contraire ou absence vérifiée; null = inconnu. Observation Studio : null et false utilisés de façon non homogène (ex. complaint null vs false) — à normaliser par schéma.",
+      "invariants": [
+        "Un plancher ou un P1 levé par règle n'est jamais abaissé par le modèle.",
+        "Un signal présent seulement dans l'historique cité ne lève pas la priorité.",
+        "Une valeur inconnue ne tombe jamais en P4.",
+        "Une preuve doit apparaître dans le texte actuel; normalisation typographique contrôlée autorisée (apostrophes, espaces, guillemets), aucune preuve inventée acceptée.",
+        "La correction humaine prévaut et n'est pas écrasée par une ré-analyse.",
+        "Un message plus récent et informatif ne masque pas une demande plus ancienne non triée de priorité supérieure."
+      ],
+      "draft_mapping": {
+        "P1": "échéance aujourd'hui/dépassée + action; véhicule immobilisé + action; escalade/réclamation formelle; judiciaire actif; relances ≥ seuil validé; DSN critique sur envoi récent à assureur (seuils null).",
+        "P2": "action requise sans signal P1; planchers de vues validés; relances sous le seuil.",
+        "P3": "transmission documentaire ou information à classer; action inconnue.",
+        "P4": "notification vérifiée non actionnable, OTP, accusé sans demande."
+      },
+      "source_refs": [
+        {
+          "source_id": "REV-A-20261130"
+        },
+        {
+          "source_id": "REV-B-20261128"
+        },
+        {
+          "source_id": "STUDIO-20261130"
+        }
+      ],
+      "status": "PROPOSED_DESIGN_PRINCIPLE",
+      "evidence_status": "Non validé. Aucun benchmark n'a testé l'architecture complète (modèle → signaux seuls → politique Python → priorité). Phase 2–3 a mesuré un garde-fou de priorité ajouté par-dessus une priorité choisie par le modèle, sur des cas synthétiques de développement, règle écrite après inspection de DEV-009 (évaluation in-sample). Phase 3.1 : 2/4 manipulations de priorité réussies (2 courriels sources). Essai Studio W2 : schéma sans champ priorité, 4 cas classés, aucune politique appliquée. Ces éléments motivent la proposition sans la démontrer.",
+      "revision_notes": [
+        "Phase 4.2 : requalifié de principe 'Accepted' (ADR-006) en principe de conception proposé (constat Codex 2)."
+      ]
+    },
+    "reminder_grouping": {
+      "employee_confirmed_need": {
+        "statement": "La référente reçoit une demande (ex. devis) puis des relances quelques minutes plus tard; elle a du mal à distinguer une nouvelle demande d'une relance. Elle souhaite que les relances répétées soient identifiées.",
+        "provenance": "EMPLOYEE_CONFIRMED",
+        "source_refs": [
+          {
+            "source_id": "INT-20261130"
+          }
+        ]
+      },
+      "proposed_solution": {
+        "provenance": "PROPOSED",
+        "validation": "PENDING_VALIDATION",
+        "enabled": false,
+        "affects_workload_counters": false,
+        "affects_priority": false,
+        "candidate_rule_ref": "classification_rules.rules[HEUR_REMINDER_GROUPING]",
+        "rules": [
+          "Le même fil Gmail ne suffit pas : un fil peut changer de demande (devis → facture), porter plusieurs dossiers ou garder un objet périmé.",
+          "Même fil, même référence de dossier et même type de demande ne suffisent pas non plus : un devis modifié ou complémentaire sur le même dossier est une autre demande.",
+          "Regroupement candidat seulement si l'identité de l'instance de demande est établie et validée (request_instance_identity) ET marqueur de relance dans le texte actuel ET aucun indice de nouvelle version.",
+          "Objet périmé (ex. 'RE: Devis') : ignoré comme preuve; seul le texte actuel compte.",
+          "Plusieurs dossiers ou plusieurs instances dans un message, identifiant d'instance absent, ambigu ou contradictoire, demande différente : aucun regroupement, messages séparés.",
+          "Fils différents : mêmes exigences d'identité d'instance, plus organisation émettrice cohérente; jamais sur la seule plaque.",
+          "En cas de doute : messages séparés, éventuellement indicateur 'relance possible' sans fusion ni effet sur les compteurs.",
+          "Chaque e-mail original reste accessible avec sa propre classification.",
+          "Plusieurs relances en quelques minutes ne rendent pas la demande urgente par défaut.",
+          "Un nouveau message informatif ne masque pas une demande non triée plus ancienne (règle d'affichage, indépendante du regroupement)."
+        ],
+        "source_refs": [
+          {
+            "source_id": "INT-20261130"
+          },
+          {
+            "source_id": "A2",
+            "pages": "6–32"
+          }
+        ],
+        "superseded_rules_1_1_1": [
+          "Le même fil Gmail ne suffit pas : un fil peut changer de demande (devis → facture), porter plusieurs dossiers ou garder un objet périmé.",
+          "Regroupement candidat seulement avec preuve, dans le texte actuel des deux messages, de la même demande métier en cours : même référence de dossier normalisée ET même type de demande (ex. accord sur devis) ET marqueur de relance.",
+          "Objet périmé (ex. 'RE: Devis') : ignoré comme preuve; seul le texte actuel compte.",
+          "Plusieurs dossiers dans un message, référence absente, contradictoire ou demande différente : aucun regroupement, messages séparés.",
+          "Fils différents : mêmes exigences de preuve, plus organisation émettrice cohérente; jamais sur la seule plaque.",
+          "En cas de doute : messages séparés, éventuellement indicateur 'relance possible' sans fusion ni effet sur les compteurs.",
+          "Chaque e-mail original reste accessible avec sa propre classification.",
+          "Plusieurs relances en quelques minutes ne rendent pas la demande urgente par défaut.",
+          "Un nouveau message informatif ne masque pas une demande non triée plus ancienne (règle d'affichage, indépendante du regroupement)."
+        ],
+        "request_instance_identity": {
+          "required": true,
+          "status": "PENDING_VALIDATION",
+          "validated_method": null,
+          "definition": "Deux messages relèvent de la même instance de demande seulement si le texte actuel de chacun porte le même identifiant d'instance, normalisé, et qu'aucun indice ne signale une nouvelle version ou une autre demande.",
+          "acceptable_identifiers_candidate": [
+            "Numéro de devis, de facture ou de demande propre à l'émetteur (ex. 'devis n° DV-2026-0142'), identique après normalisation.",
+            "Référence explicite au message initial dans le texte actuel (ex. 'suite à notre devis du 12/11 n° …'), vérifiable contre ce message."
+          ],
+          "insufficient_evidence": [
+            "Même fil Gmail.",
+            "Même objet, y compris 'RE:'/'TR:'.",
+            "Même référence de dossier ou de sinistre.",
+            "Même type de demande (ex. accord sur devis).",
+            "Même plaque d'immatriculation.",
+            "Combinaison de ces seuls éléments (règle 1.1.1 remplacée)."
+          ],
+          "new_instance_indicators": [
+            "'modifié', 'rectifié', 'nouveau devis', 'devis complémentaire', 'annule et remplace', 'version 2'.",
+            "Montant, numéro de devis ou date de devis différents.",
+            "Nouvelle pièce remplaçant la précédente."
+          ],
+          "on_absent_or_ambiguous_identity": "Messages séparés; au plus un indicateur 'relance possible' sans fusion ni effet sur compteurs ou priorité.",
+          "provenance": "EXTERNAL_REVIEW",
+          "provenance_note": "Revue indépendante Codex de la Phase 4.2 : contre-exemple du devis modifié sur le même dossier."
+        }
+      },
+      "revision_notes": [
+        "Phase 4.2 : version 1.1.0 remplacée. Elle autorisait un 'regroupement déterministe' sur le seul même fil Gmail et le comptage d'un groupe comme une seule demande. Règles d'origine conservées dans superseded_rules_1_1_0."
+      ],
+      "superseded_rules_1_1_0": [
+        "Même fil Gmail : regroupement déterministe des relances; afficher le nombre de relances et la date de la première demande.",
+        "Fils différents : regroupement candidat uniquement sur correspondance fiable de référence métier normalisée (ex. référence sinistre) et organisation émettrice cohérente; jamais sur la plaque seule; ambiguïté → pas de fusion, indication 'relance possible'.",
+        "Chaque e-mail original reste accessible et conserve sa classification au niveau message.",
+        "Plusieurs relances en quelques minutes ne rendent pas la demande urgente par défaut; le compteur est un signal pour la politique, pas une décision.",
+        "Un nouveau message informatif (remerciement, accusé) ne masque pas une demande non triée plus ancienne du même groupe.",
+        "Un 'nécessaire est fait' sortant ne vaut pas traitement : le tri reste une décision humaine."
+      ]
+    },
+    "no_reply_signal_candidate": {
+      "provenance": "EXTERNAL_REVIEW",
+      "validation": "PENDING_VALIDATION",
+      "description": "Signal 'Sans réponse' : entrant actionnable sans message sortant dans le même fil après N heures ouvrées (seuil null). Signal d'attention, jamais preuve de non-traitement.",
+      "source_refs": [
+        {
+          "source_id": "REV-A-20261130"
+        }
+      ]
+    }
+  }
+}

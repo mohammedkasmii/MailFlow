@@ -1,0 +1,83 @@
+{
+  "$defs": {
+    "ReducedCategoryID": {
+      "enum": [
+        "CAT_MISSION_EXPERTISE",
+        "CAT_DOCS_BASE",
+        "CAT_DEVIS",
+        "CAT_FACTURE",
+        "CAT_FORFAIT_QUITTANCE",
+        "CAT_CONTRADICTOIRE_ARBITRAGE",
+        "CAT_RAPPORT_PUBLICATION",
+        "CAT_RECTIFICATION_GARANTIE",
+        "CAT_RECLAMATION_ESCALADE",
+        "CAT_RELANCE_SUIVI",
+        "CAT_REPORTING_PILOTAGE",
+        "CAT_COMPTA_HONORAIRES",
+        "CAT_INCIDENT_MESSAGERIE",
+        "CAT_A_QUALIFIER",
+        "CAT_JUDICIAIRE",
+        "CAT_REFORME_ECONOMIQUE",
+        "CAT_AUTO_SYSTEME",
+        "CAT_INFO_SUIVI",
+        "CAT_ADMIN_INTERNE"
+      ],
+      "title": "ReducedCategoryID",
+      "type": "string"
+    },
+    "ReducedPriorityID": {
+      "enum": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "title": "ReducedPriorityID",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "category_ids": {
+      "items": {
+        "$ref": "#/$defs/ReducedCategoryID"
+      },
+      "minItems": 1,
+      "title": "Category Ids",
+      "type": "array"
+    },
+    "priority": {
+      "$ref": "#/$defs/ReducedPriorityID"
+    },
+    "business_action_required": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Business Action Required"
+    },
+    "requires_review": {
+      "title": "Requires Review",
+      "type": "boolean"
+    },
+    "reason_fr": {
+      "maxLength": 400,
+      "minLength": 3,
+      "title": "Reason Fr",
+      "type": "string"
+    }
+  },
+  "required": [
+    "category_ids",
+    "priority",
+    "business_action_required",
+    "requires_review",
+    "reason_fr"
+  ],
+  "title": "ReducedClassification",
+  "type": "object"
+}

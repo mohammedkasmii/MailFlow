@@ -1,0 +1,39 @@
+{
+  "root": "repository",
+  "F1_manifest_confidentiality": {
+    "redaction_map_terms_found_in_manifest": 0,
+    "manifest_has_raw_denylist_key": false,
+    "validator_excludes_manifest_from_scan": false,
+    "generated_files_with_any_term": []
+  },
+  "F2_edge30": {
+    "requires_request_instance_identity": true,
+    "relies_on_same_reference_and_type": false
+  },
+  "F3_document_analysis_review": {
+    "STUDIO-EX-01": {
+      "document_analysis_needed": true,
+      "requires_review": true,
+      "contradiction": false
+    },
+    "STUDIO-EX-09": {
+      "document_analysis_needed": true,
+      "requires_review": true,
+      "contradiction": false
+    }
+  },
+  "F4_request_identifiers": {
+    "single_mixed_list": false,
+    "mixed_list_size": 0,
+    "separated_current_superseded_historical": true
+  },
+  "F5_priority_levels_in_model_facing_files": {
+    "total": 0,
+    "per_file": {}
+  },
+  "F6_phase44_plan": {
+    "e1_depends_on_e2_and_e2_on_e1": false,
+    "defines_observation_of_model_bound_input": true,
+    "defines_inconclusive_outcome": true
+  }
+}

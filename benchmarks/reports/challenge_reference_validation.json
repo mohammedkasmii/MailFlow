@@ -1,0 +1,28 @@
+{
+  "dataset_hash": "e799aaad692fa67d0e606d4350aca537da5a530ac74cdca89e97502b155d093e",
+  "annotation_status": "synthetic_provisional",
+  "annotated_case_count": 2,
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 7,
+    "fp": 0,
+    "fn": 0
+  },
+  "per_case": [
+    {
+      "case_id": "CHAL-024",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "case_id": "CHAL-026",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    }
+  ],
+  "limitation": "Candidate pattern matches on two synthetic annotated cases; no production validation."
+}

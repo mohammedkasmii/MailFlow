@@ -1,0 +1,26 @@
+{
+  "stage": 2,
+  "status": "PROPOSED — NOT AUTHORISED. Runs only after Stage 1 passed, the EVAL2 dataset is Codex-approved and registered, and a separate written LiveAuthorization for this experiment id exists.",
+  "experiment_id": "P45-STAGE2-PAIRED",
+  "purpose": "Paired Flash-Lite vs Flash comparison on the 40 reviewed EVAL2 cases (same cases, same compact instructions and schema; per-case paired differences).",
+  "dataset": {"path": "benchmarks/data/phase4_5_1/eval2_facts_dataset.json", "kind": "facts", "cases": 40},
+  "request_policy": {"store": false, "tools": "none", "grounding": "none", "previous_interaction_id": "none",
+                     "context_caching": "none", "automatic_retries": 0,
+                     "retry_note": "No automatic retry: a failed request is reported as a failure; any re-run needs a new authorisation. Keeps the worst-case reservation at one attempt per request."},
+  "ceiling_rule": "The authorised ceiling must be at least the worst-case reservation of the plan (benchmarks/reports/phase4_5_1/STAGED_BUDGET.md); estimated and worst-case costs are reported separately.",
+  "configs": [
+    {"experiment_id": "A", "model": "gemini-3.5-flash-lite", "prompt_variant": "compact", "thinking_level": "minimal",
+     "max_output_tokens": 4096, "timeout_seconds": 60, "max_retries": 0, "backoff_seconds": 0.0, "repeats": 1,
+     "price_date": "2027-01-01"},
+    {"experiment_id": "B", "model": "gemini-3.8-flash", "prompt_variant": "compact", "thinking_level": "low",
+     "max_output_tokens": 4096, "timeout_seconds": 60, "max_retries": 0, "backoff_seconds": 0.0, "repeats": 1,
+     "price_date": "2027-01-01"}
+  ],
+  "stop_conditions": [
+    "Any budget refusal or halt (bound assumption failed)",
+    "More than 20% invalid JSON after the first 10 cases of a configuration",
+    "Any secret placeholder or canary in an output",
+    "3 consecutive HTTP failures or a sustained 429",
+    "Any held case reaching the provider (must be impossible: held cases make no request)"
+  ]
+}

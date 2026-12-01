@@ -1,0 +1,52 @@
+{
+  "purpose": "INTERNAL repository source for tools/build_studio_package.py and tools/validate_studio_package.py. Contains raw organisation names, domains, system names and organisation-specific codes taken from knowledge-base/sender_patterns.json and business_glossary.json. It is NEVER copied into workspace-studio/ (only its path and SHA-256 appear in MANIFEST.json). Do not upload, share or paste it into a prompt.",
+  "policy": [
+    "Every generated file is scanned for every term and domain below; one hit fails validation.",
+    "Organisations are replaced by a stable anonymous label so that organisation-specific exceptions keep their meaning (for example [ASSUREUR_A] in two sentences is the same insurer).",
+    "Named systems and organisation-specific codes stay excluded or anonymised until the owner authorises them (owner_authorized = true is a reviewed change).",
+    "Canonical identifiers (CAT_*, SUB_*, RULE_*, DET_*, HEUR_*, GLOS_*) are never altered, even when they embed a system name; this is listed as an owner decision."
+  ],
+  "organisations": [
+    {"label": "ASSUREUR_A", "terms": ["SanlamAllianz", "Sanlam", "Allianz"], "domains": ["sanlamallianz.ma", "sanlam.ma", "allianz.ma"]},
+    {"label": "ASSUREUR_B", "terms": ["Royale Marocaine d'Assurance", "RMA", "Watanya"], "domains": ["rmaassurance.com", "rmawatanya.com", "maassurance.com", "rmassurance.com"]},
+    {"label": "ASSUREUR_C", "terms": ["MAMDA", "MCMA"], "domains": ["mamda-mcma.ma"]},
+    {"label": "ASSUREUR_D", "terms": ["AtlantaSanad", "Atlanta Sanad"], "domains": ["atlantasanad.ma"]},
+    {"label": "ASSUREUR_E", "terms": ["AXA"], "domains": ["axa.ma"]},
+    {"label": "ASSUREUR_F", "terms": ["Wafa Assurance", "Wafa"], "domains": ["wafaassurance.co.ma"]},
+    {"label": "ASSUREUR_G", "terms": ["Alpha Assurances"], "domains": ["alphaassurances.ma"]},
+    {"label": "ASSISTEUR_A", "terms": ["Cover Edge", "Cover-Edge"], "domains": ["cover-edge.com"]},
+    {"label": "COURTIER_A", "terms": ["AFMA"], "domains": ["afmagroup.ma"]},
+    {"label": "COURTIER_B", "terms": ["BCP Courtage", "BCP"], "domains": ["bcpcourtage.ma"]},
+    {"label": "COURTIER_C", "terms": ["TRT Broker", "TRT"], "domains": ["trtbroker.com"]},
+    {"label": "COURTIER_D", "terms": ["CPM"], "domains": ["cpm.co.ma"]},
+    {"label": "LOUEUR_A", "terms": ["Chaabi LLD", "Chaabi"], "domains": ["chaabilld.ma"]},
+    {"label": "LOUEUR_B", "terms": ["SNTL"], "domains": ["sntl.ma"]},
+    {"label": "CONSTRUCTEUR_A", "terms": ["Hyundai"], "domains": ["hyundai.ma"]},
+    {"label": "CONCESSIONNAIRE_A", "terms": ["Auto Nejma", "Nejma"], "domains": ["autonejma.ma"]},
+    {"label": "CONCESSIONNAIRE_B", "terms": ["Renault Nador", "Renault"], "domains": ["renault-nador.ma"]},
+    {"label": "CONCESSIONNAIRE_C", "terms": ["SMEIA"], "domains": ["smeia.com"]},
+    {"label": "PRESTATAIRE_A", "terms": ["Veosmart"], "domains": ["veosmart.ma"]},
+    {"label": "PRESTATAIRE_B", "terms": ["Zoho"], "domains": ["zohoinvoice.com", "sender.zohoinvoice.com"]},
+    {"label": "PRESTATAIRE_C", "terms": ["CFE"], "domains": ["cfe.ma"]},
+    {"label": "CABINET", "terms": ["Expertise Shoul", "Shoul"], "domains": ["expertiseshoul.net"]}
+  ],
+  "named_systems": [
+    {"label": "APPLICATION_METIER_INTERNE_A", "terms": ["Wexia"], "owner_authorized": false},
+    {"label": "APPLICATION_METIER_INTERNE_B", "terms": ["Workday"], "owner_authorized": false},
+    {"label": "PORTAIL_A", "terms": ["OmegaFlow", "Omega"], "domains": ["omegaflow.ma"], "owner_authorized": false},
+    {"label": "PORTAIL_B", "terms": ["ARDEX"], "owner_authorized": false},
+    {"label": "PORTAIL_C", "terms": ["Ecosys"], "owner_authorized": false},
+    {"label": "PORTAIL_D", "terms": ["My-auto"], "owner_authorized": false},
+    {"label": "APPLICATION_PHOTO_A", "terms": ["Weproov Go", "Weproov"], "owner_authorized": false}
+  ],
+  "organisation_codes": [
+    {"label": "CODE_ORGANISATION", "terms": ["MASG", "MASL", "MASA", "CAC", "VAS", "VAD", "7DAK", "SAVA"], "case_sensitive": true, "owner_authorized": false}
+  ],
+  "excluded_glossary_terms": ["GLOS_016", "GLOS_021", "GLOS_027"],
+  "excluded_glossary_reasons": {
+    "GLOS_016": "organisation-specific procedure code; owner approval pending",
+    "GLOS_021": "organisation-specific codes; owner approval pending",
+    "GLOS_027": "internal business application; nonessential for classification; the equivalence of its two names is unresolved, so it is omitted rather than merged (Phase 4.3 closure)"
+  },
+  "case_sensitive_max_length": 4
+}

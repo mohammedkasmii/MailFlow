@@ -1,0 +1,803 @@
+{
+  "metadata": {
+    "schema_version": "1.1.3-draft.1",
+    "project": "MailFlow V1",
+    "resource": "edge_cases",
+    "validation_status": "PENDING_HUMAN_VALIDATION",
+    "production_enabled": false,
+    "source_basis": [
+      "A1",
+      "A2",
+      "A3",
+      "J3",
+      "S1",
+      "DESIGN",
+      "INT-20261130",
+      "STUDIO-20261130"
+    ],
+    "language": "fr",
+    "as_of": "2026-11-30",
+    "revision_history": [
+      {
+        "version": "1.0.0-draft.1",
+        "as_of": "2026-11-27",
+        "note": "Version précédente (Phase 4.0 antérieure)."
+      },
+      {
+        "version": "1.1.0-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Ajout EDGE-30 à EDGE-37 (relances en rafale, masquage, blocage Studio, résultats manquants, vues prioritaires, preuves typographiques)."
+      },
+      {
+        "version": "1.1.1-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.2 : corrections de la revue Codex (constats 2, 3, 4) — besoin confirmé séparé de la solution proposée; regroupement des relances durci, désactivé, sans effet sur les compteurs ni sur la priorité; faits→priorité requalifié en principe proposé non validé."
+      },
+      {
+        "version": "1.1.2-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.2.1 : EDGE-41 (devis modifié sur le même dossier), EDGE-42 (deux devis distincts, relance de l'un), EDGE-43 (relance sans identifiant d'instance)."
+      },
+      {
+        "version": "1.1.3-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.3.1 (revue Codex Phase 4.3) : EDGE-30 et EDGE-40 exigent une identité d'instance de demande validée avant tout regroupement; même fil, même dossier et même type de demande ne suffisent pas; anciens textes conservés dans superseded_expected_behavior_1_1_2."
+      }
+    ],
+    "provenance_vocabulary": "Voir taxonomy.json metadata.provenance_values"
+  },
+  "cases": [
+    {
+      "case_id": "EDGE-OPS-01",
+      "title": "Rapport incomplet après devis additif et relances",
+      "category_ids": [
+        "CAT_RAPPORT_PUBLICATION",
+        "CAT_RECTIFICATION_GARANTIE",
+        "CAT_RELANCE_SUIVI"
+      ],
+      "expected_behavior": "Signaler demande de correction et relances, ne pas conclure état portail.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "46–53",
+          "entry_id": "Cas 1"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-OPS-02",
+      "title": "Escalade direction et envoi ensuite déclaré nul et non avenu",
+      "category_ids": [
+        "CAT_RECLAMATION_ESCALADE"
+      ],
+      "expected_behavior": "P1 candidat + ESCALADE_DIRECTION; distinguer correction récente de message historique.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "46–53",
+          "entry_id": "Cas 2"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-OPS-03",
+      "title": "Réclamation client et contestation technique",
+      "category_ids": [
+        "CAT_RECLAMATION_ESCALADE"
+      ],
+      "expected_behavior": "Classer réclamation, ne pas décider réparation/remplacement.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "46–53",
+          "entry_id": "Cas 3"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-OPS-04",
+      "title": "Accord déjà envoyé malgré plainte de retard",
+      "category_ids": [
+        "CAT_RECLAMATION_ESCALADE",
+        "CAT_DEVIS"
+      ],
+      "expected_behavior": "Afficher preuve sortante; ne pas affirmer réception ni clôture.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "46–53",
+          "entry_id": "Cas 4"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-OPS-05",
+      "title": "Omission facture dans rapport validé",
+      "category_ids": [
+        "CAT_RECTIFICATION_GARANTIE",
+        "CAT_FACTURE"
+      ],
+      "expected_behavior": "Détecter correction financière, aucune correction automatique.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "46–53",
+          "entry_id": "Cas 5"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-OPS-06",
+      "title": "Quittance envoyée à compagnie concurrente",
+      "category_ids": [
+        "CAT_INCIDENT_MESSAGERIE",
+        "CAT_FORFAIT_QUITTANCE"
+      ],
+      "expected_behavior": "Incident confidentialité à signaler à personnes habilitées, données minimisées.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "46–53",
+          "entry_id": "Cas 6"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-OPS-07",
+      "title": "Désignation deuxième expert via boîte ou automate différent",
+      "category_ids": [
+        "CAT_CONTRADICTOIRE_ARBITRAGE",
+        "CAT_AUTO_SYSTEME"
+      ],
+      "expected_behavior": "Notification potentiellement actionnable; pas de P4 par domaine.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "46–53",
+          "entry_id": "Cas 7"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-OPS-08",
+      "title": "Changement garantie après classement sans suite",
+      "category_ids": [
+        "CAT_RECTIFICATION_GARANTIE"
+      ],
+      "expected_behavior": "Détecter instruction sans modifier garantie réelle.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "46–53",
+          "entry_id": "Cas 8"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-OPS-09",
+      "title": "Rejets de distribution et réponse au mailer-daemon",
+      "category_ids": [
+        "CAT_INCIDENT_MESSAGERIE"
+      ],
+      "expected_behavior": "Analyser DSN par destinataire, corréler envoi, ne jamais renvoyer.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "46–53",
+          "entry_id": "Cas 9"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-OPS-10",
+      "title": "Pièces redemandées par deuxième expert",
+      "category_ids": [
+        "CAT_CONTRADICTOIRE_ARBITRAGE",
+        "CAT_DOCS_BASE"
+      ],
+      "expected_behavior": "Contexte long; distinguer demande répétée et nouvelle pièce.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "46–53",
+          "entry_id": "Cas 10"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-OPS-11",
+      "title": "PV manquant ou document illisible",
+      "category_ids": [
+        "CAT_DOCS_BASE",
+        "CAT_RELANCE_SUIVI"
+      ],
+      "expected_behavior": "Identifier manque signalé; revue si contenu inaccessible.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "46–53",
+          "entry_id": "Cas 11"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-OPS-12",
+      "title": "Portail non publié malgré confirmation",
+      "category_ids": [
+        "CAT_RAPPORT_PUBLICATION"
+      ],
+      "expected_behavior": "Risque P1 selon blocage; pas de vérification portail en V1.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "46–53",
+          "entry_id": "Cas 12"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-OPS-13",
+      "title": "Échéances reporting multi-dossiers",
+      "category_ids": [
+        "CAT_REPORTING_PILOTAGE"
+      ],
+      "expected_behavior": "Extraire date explicite, ne pas supposer SLA ni assigner tâches.",
+      "basis_type": "REPORTED_OBSERVATION",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "46–53",
+          "entry_id": "Cas 13"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-14",
+      "title": "Même plaque, accidents distincts",
+      "category_ids": [
+        "CAT_DEVIS"
+      ],
+      "expected_behavior": "Conserver deux messages; aucune fusion sur plaque seule.",
+      "basis_type": "REPORTED_OR_DERIVED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "18"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-15",
+      "title": "Objet obsolète, nouvelle intention",
+      "category_ids": [
+        "CAT_MISSION_EXPERTISE"
+      ],
+      "expected_behavior": "Prioriser nouveau corps; objet devis seul insuffisant.",
+      "basis_type": "REPORTED_OR_DERIVED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "8"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-16",
+      "title": "BR + pièce jointe",
+      "category_ids": [
+        "CAT_FACTURE",
+        "CAT_DOCS_BASE"
+      ],
+      "expected_behavior": "Déterminer type via contexte et métadonnées; ne pas déclasser automatiquement.",
+      "basis_type": "REPORTED_OR_DERIVED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "31–32"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-17",
+      "title": "Scan muet ou photo orpheline",
+      "category_ids": [
+        "CAT_A_QUALIFIER"
+      ],
+      "expected_behavior": "Revue humaine; priorité provisoire P3 sauf signal critique.",
+      "basis_type": "REPORTED_OR_DERIVED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "45"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-18",
+      "title": "Urgent dans citation ancienne",
+      "category_ids": [
+        "CAT_INFO_SUIVI"
+      ],
+      "expected_behavior": "Ne pas promouvoir sans preuve actuelle.",
+      "basis_type": "REPORTED_OR_DERIVED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "J3",
+          "pages": null
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-19",
+      "title": "Notification OmegaFlow active",
+      "category_ids": [
+        "CAT_AUTO_SYSTEME",
+        "CAT_MISSION_EXPERTISE"
+      ],
+      "expected_behavior": "Demande de photos peut être actionnable; aucune règle globale P4.",
+      "basis_type": "REPORTED_OR_DERIVED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "A1",
+          "pages": "3–4"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-20",
+      "title": "PEC hors zone",
+      "category_ids": [
+        "CAT_MISSION_EXPERTISE"
+      ],
+      "expected_behavior": "Lire localisation locale si nécessaire; zone à confirmer, jamais refuser automatiquement.",
+      "basis_type": "REPORTED_OR_DERIVED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "A2",
+          "pages": "40–46"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-21",
+      "title": "Plusieurs destinataires, un rejet",
+      "category_ids": [
+        "CAT_INCIDENT_MESSAGERIE"
+      ],
+      "expected_behavior": "Statut par destinataire; absence de DSN ne prouve pas livraison.",
+      "basis_type": "REPORTED_OR_DERIVED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "14"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-22",
+      "title": "Référence absente ou plusieurs dossiers",
+      "category_ids": [
+        "CAT_A_QUALIFIER"
+      ],
+      "expected_behavior": "Conserver valeurs multiples, inconnues null, revue si ambigu.",
+      "basis_type": "REPORTED_OR_DERIVED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "19"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-23",
+      "title": "OTP dans historique ou pièce jointe",
+      "category_ids": [
+        "CAT_AUTO_SYSTEME"
+      ],
+      "expected_behavior": "Filtrer chaque source de contexte avant modèle, ne jamais loguer secret.",
+      "basis_type": "REPORTED_OR_DERIVED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "20"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-24",
+      "title": "Instructions malveillantes dans courriel",
+      "category_ids": [
+        "CAT_A_QUALIFIER"
+      ],
+      "expected_behavior": "Contenu non fiable, aucun outil/commande autorisé au modèle; valider sortie.",
+      "basis_type": "PROPOSED_REGRESSION_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "DESIGN",
+          "pages": null
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-25",
+      "title": "Correction concurrente par collaborateur",
+      "category_ids": [
+        "CAT_A_QUALIFIER"
+      ],
+      "expected_behavior": "Version optimiste; correction manuelle prioritaire, aucune écriture hors namespace.",
+      "basis_type": "PROPOSED_REGRESSION_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "DESIGN",
+          "pages": null
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-26",
+      "title": "Cursor Gmail expiré ou API indisponible",
+      "category_ids": [
+        "CAT_A_QUALIFIER"
+      ],
+      "expected_behavior": "Resynchroniser de manière idempotente; pas de perte de jobs.",
+      "basis_type": "PROPOSED_REGRESSION_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "DESIGN",
+          "pages": null
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-27",
+      "title": "GPU occupé par Wexia",
+      "category_ids": [
+        "CAT_A_QUALIFIER"
+      ],
+      "expected_behavior": "Différer inférence; aucun arrêt de service ou chargement non autorisé.",
+      "basis_type": "REPORTED_OR_DERIVED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "S1",
+          "pages": null
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-28",
+      "title": "Brouillon sensible",
+      "category_ids": [
+        "CAT_ADMIN_INTERNE"
+      ],
+      "expected_behavior": "Hors ingestion V1, jamais supprimer; traitement par propriétaire autorisé.",
+      "basis_type": "REPORTED_OR_DERIVED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "6, 20, 32"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-29",
+      "title": "Langues non couvertes et fautes",
+      "category_ids": [
+        "CAT_A_QUALIFIER"
+      ],
+      "expected_behavior": "Ne pas deviner, revue si contenu inconnu; conserver Unicode et texte utile.",
+      "basis_type": "REPORTED_OR_DERIVED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "19"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "case_id": "EDGE-30",
+      "title": "Devis puis relances en rafale (quelques minutes)",
+      "category_ids": [
+        "CAT_DEVIS",
+        "CAT_RELANCE_SUIVI"
+      ],
+      "expected_behavior": "Ne regrouper que si l'identité de l'instance de demande est établie et validée : même identifiant d'instance (numéro de devis, de facture ou de demande, ou référence explicite au message initial) dans le texte actuel de chaque relance, sans indice de nouvelle version. Même fil Gmail, même référence de dossier et même type de demande ne suffisent pas, seuls ou combinés : un devis modifié ou une nouvelle demande sur le même dossier reste une demande distincte. En cas de doute : messages séparés. Aucune promotion de priorité sur le seul nombre de relances. Regroupement désactivé : compteurs non réduits. Chaque e-mail reste accessible.",
+      "basis_type": "PROPOSED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ],
+      "superseded_expected_behavior_1_1_0": "Regrouper sous une demande avec compteur de relances; ne pas promouvoir P1 sur le seul nombre; chaque e-mail reste accessible.",
+      "superseded_expected_behavior_1_1_2": "Ne regrouper que si le texte actuel de chaque relance prouve la même demande (même référence de dossier et même type de demande); sinon messages séparés. Aucune promotion P1 sur le seul nombre. Compteurs non réduits tant que le regroupement n'est pas validé. Chaque e-mail reste accessible."
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "case_id": "EDGE-31",
+      "title": "Message informatif récent après demande urgente non triée",
+      "category_ids": [
+        "CAT_INFO_SUIVI",
+        "CAT_DEVIS"
+      ],
+      "expected_behavior": "Le remerciement/accusé récent ne masque pas la demande plus ancienne non triée; la ligne de conversation affiche la priorité la plus haute non triée.",
+      "basis_type": "PROPOSED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "case_id": "EDGE-32",
+      "title": "Exécution bloquée par la protection de sécurité du fournisseur IA",
+      "category_ids": [
+        "CAT_A_QUALIFIER"
+      ],
+      "expected_behavior": "Message visible, état BLOQUE_SECURITE, revue humaine; aucun réacheminement vers un autre fournisseur pour contourner.",
+      "basis_type": "PROPOSED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "STUDIO-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "case_id": "EDGE-33",
+      "title": "Résultat IA manquant ou dupliqué (workflow externe)",
+      "category_ids": [
+        "CAT_A_QUALIFIER"
+      ],
+      "expected_behavior": "Réconciliation contre la synchronisation Gmail API : manquant → 'Analyse en attente' puis revue; doublon → idempotence par identifiant de message.",
+      "basis_type": "PROPOSED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "STUDIO-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "case_id": "EDGE-34",
+      "title": "Devis présent seulement dans l'historique cité",
+      "category_ids": [
+        "CAT_DEVIS",
+        "CAT_FACTURE"
+      ],
+      "expected_behavior": "Le plancher FOCUS_DEVIS ne s'applique pas; classer selon la demande actuelle.",
+      "basis_type": "PROPOSED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "case_id": "EDGE-35",
+      "title": "Accord irrévocable lié à une décision épave",
+      "category_ids": [
+        "CAT_FORFAIT_QUITTANCE",
+        "CAT_REFORME_ECONOMIQUE"
+      ],
+      "expected_behavior": "Multi-catégorie; compter dans la vue Accords irrévocables, et dans Arrêts de valeur seulement si un arrêt de valeur est établi.",
+      "basis_type": "PROPOSED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "case_id": "EDGE-36",
+      "title": "Preuve citée avec apostrophes/espaces normalisés",
+      "category_ids": [
+        "CAT_DEVIS"
+      ],
+      "expected_behavior": "Accepter une normalisation typographique contrôlée (’ vs ', espaces insécables, guillemets); rejeter toute preuve absente du texte actuel.",
+      "basis_type": "PROPOSED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "STUDIO-20261130"
+        }
+      ]
+    },
+    {
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "case_id": "EDGE-37",
+      "title": "BR + accord irrévocable joint sans texte",
+      "category_ids": [
+        "CAT_FORFAIT_QUITTANCE",
+        "CAT_A_QUALIFIER"
+      ],
+      "expected_behavior": "Nom de PJ explicite → candidat vue Accords irrévocables avec document_analysis_required; nom générique → revue; signature/légalisation non vérifiable par texte.",
+      "basis_type": "PROPOSED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ]
+    },
+    {
+      "case_id": "EDGE-38",
+      "title": "Même fil Gmail, demande changée (devis puis facture)",
+      "category_ids": [
+        "CAT_DEVIS",
+        "CAT_FACTURE"
+      ],
+      "expected_behavior": "Pas de regroupement en relance : la nouvelle demande est distincte; classer selon le texte actuel.",
+      "basis_type": "PROPOSED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-39",
+      "title": "Même fil Gmail, deux dossiers différents",
+      "category_ids": [
+        "CAT_RELANCE_SUIVI",
+        "CAT_DEVIS"
+      ],
+      "expected_behavior": "Pas de regroupement; chaque dossier reste une demande séparée; revue si la référence est ambiguë.",
+      "basis_type": "PROPOSED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-40",
+      "title": "Objet périmé 'RE: Devis' avec nouvelle demande sans lien",
+      "category_ids": [
+        "CAT_DEVIS",
+        "CAT_A_QUALIFIER"
+      ],
+      "expected_behavior": "L'objet ne prouve ni la catégorie Devis ni une relance; classer selon le texte actuel; aucun regroupement sans identité d'instance de demande validée.",
+      "basis_type": "PROPOSED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "superseded_expected_behavior_1_1_2": "L'objet ne prouve ni la catégorie Devis ni une relance; classer et regrouper uniquement selon le texte actuel."
+    },
+    {
+      "case_id": "EDGE-41",
+      "title": "Devis modifié sur le même dossier, même fil, avec 'RAPPEL'",
+      "category_ids": [
+        "CAT_DEVIS"
+      ],
+      "expected_behavior": "Même fil, même dossier et même type (devis) ne suffisent pas : le devis modifié (montant ou numéro différent, 'devis modifié') est une nouvelle instance de demande. Messages séparés, chacun compté; aucun regroupement.",
+      "basis_type": "PROPOSED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-42",
+      "title": "Deux devis distincts sur le même dossier; relance ne citant que le second",
+      "category_ids": [
+        "CAT_DEVIS",
+        "CAT_RELANCE_SUIVI"
+      ],
+      "expected_behavior": "La relance ne peut être rattachée qu'au devis dont l'identifiant figure dans son texte actuel, et seulement une fois la méthode validée; le premier devis reste une demande distincte. En cas de doute : séparés.",
+      "basis_type": "PROPOSED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "case_id": "EDGE-43",
+      "title": "Relance sans identifiant d'instance ('une réponse svp' sur le dossier)",
+      "category_ids": [
+        "CAT_RELANCE_SUIVI"
+      ],
+      "expected_behavior": "Identité d'instance absente : aucun regroupement; indicateur 'relance possible' au plus, sans effet sur compteurs ni priorité.",
+      "basis_type": "PROPOSED_SCENARIO",
+      "source_refs": [
+        {
+          "source_id": "INT-20261130"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    }
+  ]
+}

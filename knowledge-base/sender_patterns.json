@@ -1,0 +1,599 @@
+{
+  "metadata": {
+    "schema_version": "1.1.3-draft.1",
+    "project": "MailFlow V1",
+    "resource": "sender_patterns",
+    "validation_status": "PENDING_HUMAN_VALIDATION",
+    "production_enabled": false,
+    "source_basis": [
+      "J5",
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "language": "fr",
+    "as_of": "2026-11-27",
+    "note": "Domaines rapportés non vérifiés; fournisseur grand public, nom affiché, From ou signature ne prouvent ni identité ni rôle. Ne pas corriger automatiquement les adresses.",
+    "revision_history": [
+      {
+        "version": "1.0.0-draft.1",
+        "as_of": "2026-11-27",
+        "note": "Version précédente."
+      },
+      {
+        "version": "1.1.0-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Alignement de version du paquet; aucun changement de contenu."
+      },
+      {
+        "version": "1.1.1-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Alignement de version du paquet (Phase 4.2); aucun changement de contenu."
+      },
+      {
+        "version": "1.1.2-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.2.1 : alignement de version uniquement; contenu inchangé."
+      },
+      {
+        "version": "1.1.3-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.3.1 : alignement de version uniquement; contenu inchangé."
+      }
+    ]
+  },
+  "sender_families": [
+    {
+      "family_id": "SND_INSURER_HQ",
+      "name_fr": "Siège compagnie d'assurance (Direction, Réclamations, Prestataires, Contradictoire)",
+      "typical_domains": [
+        "sanlamallianz.ma",
+        "sanlam.ma",
+        "rmaassurance.com",
+        "mamda-mcma.ma",
+        "atlantasanad.ma",
+        "axa.ma",
+        "alphaassurances.ma",
+        "wafaassurance.co.ma"
+      ],
+      "typical_request_types": [
+        "CAT_REPORTING_PILOTAGE",
+        "CAT_RECLAMATION_ESCALADE",
+        "CAT_COMPTA_HONORAIRES",
+        "CAT_CONTRADICTOIRE_ARBITRAGE",
+        "CAT_RAPPORT_PUBLICATION",
+        "CAT_RECTIFICATION_GARANTIE"
+      ],
+      "recurring_message_templates": [
+        "Demande consolidée avec pièce jointe Excel (.xlsx) et date limite ('au plus tard le...').",
+        "Notification de désignation 2e expert / arbitre avec lien temporaire portail (ex. Ecosys valide 7 jours).",
+        "Interpellation de l'Entité Réclamations ou Direction Sinistres demandant avis technique ou explications sur retard.",
+        "Envoi périodique des détails de règlements/virements (colonne N) et motifs de rejet d'honoraires."
+      ],
+      "exceptions": [
+        "Un même domaine compagnie (ex. sanlamallianz.ma, rmaassurance.com, atlantasanad.ma) héberge à la fois le siège et les agences locales ; il faut distinguer par préfixe d'adresse (ex. ag.*, bgd.*, assurances.*, agence.* vs noms nominatifs siège ou services centraux)."
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "SND_INSURER_HQ"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "family_id": "SND_INSURER_AGENCY",
+      "name_fr": "Agence générale ou Bureau Direct d'assurance",
+      "typical_domains": [
+        "rmaassurance.com",
+        "sanlamallianz.ma",
+        "sanlam.ma",
+        "atlantasanad.ma",
+        "mamda-mcma.ma",
+        "gmail.com",
+        "yahoo.com"
+      ],
+      "typical_request_types": [
+        "CAT_MISSION_EXPERTISE",
+        "CAT_DOCS_BASE",
+        "CAT_DEVIS",
+        "CAT_FACTURE",
+        "CAT_FORFAIT_QUITTANCE",
+        "CAT_RELANCE_SUIVI",
+        "CAT_RECLAMATION_ESCALADE",
+        "CAT_RECTIFICATION_GARANTIE"
+      ],
+      "recurring_message_templates": [
+        "Messages très courts avec pièce jointe scannée ou photo WhatsApp ('BONJOUR VOICI LE DEVIS', 'Ci-joint la facture', 'BONNE RECEPTION').",
+        "Relances brèves ('RAPPEL', 'RAPPEL URGENT', 'Une réponse svp').",
+        "Demandes de passage terrain avec numéro de téléphone de l'assuré dans le corps.",
+        "Réutilisation fréquente d'un même fil sur plusieurs mois (de la demande d'expertise initiale jusqu'à la facture finale et aux photos après réparation)."
+      ],
+      "exceptions": [
+        "De nombreux agents généraux (notamment AXA, SanlamAllianz, AtlantaSanad) utilisent des adresses @gmail.com ou @yahoo.com ; le domaine seul ne suffit donc pas à les distinguer des particuliers ou garages."
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "SND_INSURER_AGENCY"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "family_id": "SND_BROKER",
+      "name_fr": "Courtier d'assurance",
+      "typical_domains": [
+        "afmagroup.ma",
+        "bcpcourtage.ma",
+        "trtbroker.com",
+        "cpm.co.ma"
+      ],
+      "typical_request_types": [
+        "CAT_REPORTING_PILOTAGE",
+        "CAT_FORFAIT_QUITTANCE",
+        "CAT_RELANCE_SUIVI",
+        "CAT_RECLAMATION_ESCALADE"
+      ],
+      "recurring_message_templates": [
+        "Envoi automatisé périodique des dossiers en instance (.xls) avec instruction de répondre uniquement aux adresses en Cc (AFMA).",
+        "Relances rapprochées sur proposition forfaitaire (BCP Courtage) ou escalade vers la direction prestataires compagnie (TRT Broker)."
+      ],
+      "exceptions": [
+        "Les mails AFMA proviennent de 'noreply@afmagroup.ma' mais nécessitent une réponse vers les gestionnaires en copie."
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "SND_BROKER"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "family_id": "SND_ASSISTANCE_TPA",
+      "name_fr": "Société d'assistance / Délégataire de prise en charge",
+      "typical_domains": [
+        "cover-edge.com"
+      ],
+      "typical_request_types": [
+        "CAT_MISSION_EXPERTISE"
+      ],
+      "recurring_message_templates": [
+        "Objet standardisé 'Référence dossier : [NUM]', corps standard 'Merci de trouver ci-joint la prise en charge.' et PDF natif 'PEC.pdf' contenant toutes les données véhicule et localisation."
+      ],
+      "exceptions": [
+        "Certaines PEC concernent des villes hors zone d'affectation du cabinet ; le texte du mail ne permet pas de les distinguer sans lire le PDF."
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "SND_ASSISTANCE_TPA"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "family_id": "SND_GARAGE_DEALER",
+      "name_fr": "Garage réparateur et concessionnaire agréé",
+      "typical_domains": [
+        "hyundai.ma",
+        "autonejma.ma",
+        "renault-nador.ma",
+        "smeia.com",
+        "gmail.com"
+      ],
+      "typical_request_types": [
+        "CAT_DEVIS",
+        "CAT_FACTURE",
+        "CAT_MISSION_EXPERTISE",
+        "CAT_DOCS_BASE",
+        "CAT_A_QUALIFIER"
+      ],
+      "recurring_message_templates": [
+        "Transmission de devis additif avec plusieurs photos de dommages ('IMG_xxxx.jpg').",
+        "Demande urgente de Fiche Fin de Travaux (FFT) signée et cachetée.",
+        "Envoi minimaliste ('BONJOUR', 'BR', 'BONNE RÉCEPTION') accompagné d'un scan CamScanner ou de photos WhatsApp."
+      ],
+      "exceptions": [
+        "Forte proportion de garages indépendants utilisant @gmail.com ; identification facilitée par la signature commerciale (zone industrielle, tôlerie, peinture, auto)."
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "SND_GARAGE_DEALER"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "family_id": "SND_PEER_EXPERT",
+      "name_fr": "Cabinet d'expertise confrère ou expert arbitre",
+      "typical_domains": [
+        "cfe.ma",
+        "veosmart.ma",
+        "gmail.com"
+      ],
+      "typical_request_types": [
+        "CAT_CONTRADICTOIRE_ARBITRAGE",
+        "CAT_DOCS_BASE",
+        "CAT_RAPPORT_PUBLICATION"
+      ],
+      "recurring_message_templates": [
+        "Transmission de rapport préliminaire cosigné, rapport arbitral, proposition de chiffrage ou fichier Excel de calcul de valeur vénale.",
+        "Demandes de pièces complémentaires (facture de réparation, photos en cours, PV, attestation adverse) avant cosignature."
+      ],
+      "exceptions": [
+        "Veosmart intervient à la fois comme cabinet d'expertise (1er expert) et comme support technique de la plateforme OmegaFlow."
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "SND_PEER_EXPERT"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "family_id": "SND_FLEET_LLD",
+      "name_fr": "Loueur longue durée (LLD) / Gestionnaire de flotte",
+      "typical_domains": [
+        "chaabilld.ma",
+        "sntl.ma"
+      ],
+      "typical_request_types": [
+        "CAT_FACTURE",
+        "CAT_RAPPORT_PUBLICATION",
+        "CAT_RELANCE_SUIVI"
+      ],
+      "recurring_message_templates": [
+        "Transmission de facture de réparation avec demande d'activation de rapport.",
+        "Relance pour retard de traitement sur dossier collégial/contradictoire."
+      ],
+      "exceptions": [
+        "Les loueurs de courte durée locaux sont généralement les assurés finaux et n'écrivent pas directement (passage via agence)."
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "SND_FLEET_LLD"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "family_id": "SND_PLATFORM_SYSTEM",
+      "name_fr": "Plateformes automatisées et notifications système",
+      "typical_domains": [
+        "omegaflow.ma",
+        "sender.zohoinvoice.com",
+        "googlemail.com",
+        "outlook.com"
+      ],
+      "typical_request_types": [
+        "CAT_INCIDENT_MESSAGERIE",
+        "CAT_COMPTA_HONORAIRES",
+        "CAT_MISSION_EXPERTISE",
+        "CAT_AUTO_SYSTEME"
+      ],
+      "recurring_message_templates": [
+        "mailer-daemon@googlemail.com / postmaster@outlook.com : notifications d'échec ou retard SMTP.",
+        "sender.zohoinvoice.com : factures d'abonnement/activité Omega.",
+        "omegaflow.ma : notifications automatiques d'enregistrement de mission (souvent visibles en bas de fils transférés par les agences RMA)."
+      ],
+      "exceptions": [
+        "Selon un échange observé (29/10/2026), le cabinet considère les désignations automatiques provenant de 'rma.expertisecontradictoire@omegaflow.ma' comme non recevables à son niveau (à confirmer dans open_questions.json)."
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "SND_PLATFORM_SYSTEM"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "family_id": "SND_INTERNAL_OR_UNIDENTIFIED",
+      "name_fr": "Expéditeur personnel, interne ou non identifié",
+      "typical_domains": [
+        "gmail.com",
+        "hotmail.com",
+        "expertiseshoul.net"
+      ],
+      "typical_request_types": [
+        "CAT_A_QUALIFIER",
+        "CAT_COMPTA_HONORAIRES",
+        "CAT_DOCS_BASE"
+      ],
+      "recurring_message_templates": [
+        "Envois mobiles ('Envoyé de mon iPhone') sans objet contenant des photos brutes (1 à 22 JPEG) ou des documents comptables internes."
+      ],
+      "exceptions": [
+        "Inclut des collaborateurs internes ou comptables utilisant des comptes personnels @gmail.com (ex. envoi de balance générale ou d'acte de vente)."
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "SND_INTERNAL_OR_UNIDENTIFIED"
+        }
+      ],
+      "production_enabled": false
+    },
+    {
+      "family_id": "SND_JUDICIAL",
+      "name_fr": "Autorité ou expert judiciaire",
+      "typical_domains": [],
+      "typical_request_types": [
+        "CAT_JUDICIAIRE"
+      ],
+      "recurring_message_templates": [
+        "Demande de rapport, photos ou archives pour affaire judiciaire"
+      ],
+      "exceptions": [
+        "Vérifier identité et demande; pas de domaine confirmé"
+      ],
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "7, 29"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    }
+  ],
+  "observed_organizations": [
+    {
+      "organization": "SanlamAllianz Maroc",
+      "sender_family_ids": [
+        "SND_INSURER_HQ",
+        "SND_INSURER_AGENCY"
+      ],
+      "observed_domains": [
+        "sanlamallianz.ma",
+        "sanlam.ma",
+        "allianz.ma"
+      ],
+      "obsolete_or_typo_domains_observed": [
+        "allianz.ma (blocages 550 5.4.1 observés)",
+        "sanlam.ma (en cours de migration vers sanlamallianz.ma)",
+        "[ADRESSE_MASQUEE]@gmail.com (faute de frappe observée)"
+      ],
+      "basis_type": "OBSERVED",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "SanlamAllianz Maroc"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "organization": "RMA — Royale Marocaine d'Assurance",
+      "sender_family_ids": [
+        "SND_INSURER_HQ",
+        "SND_INSURER_AGENCY"
+      ],
+      "observed_domains": [
+        "rmaassurance.com",
+        "rmawatanya.com"
+      ],
+      "obsolete_or_typo_domains_observed": [
+        "maassurance.com (faute de frappe)",
+        "rmassurance.com (faute de frappe)",
+        "rmawatanya.com (ancien domaine encore copié)"
+      ],
+      "basis_type": "OBSERVED",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "RMA — Royale Marocaine d'Assurance"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "organization": "MAMDA-MCMA",
+      "sender_family_ids": [
+        "SND_INSURER_HQ",
+        "SND_INSURER_AGENCY"
+      ],
+      "observed_domains": [
+        "mamda-mcma.ma"
+      ],
+      "obsolete_or_typo_domains_observed": [],
+      "basis_type": "OBSERVED",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "MAMDA-MCMA"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "organization": "AtlantaSanad Assurance",
+      "sender_family_ids": [
+        "SND_INSURER_HQ",
+        "SND_INSURER_AGENCY"
+      ],
+      "observed_domains": [
+        "atlantasanad.ma"
+      ],
+      "obsolete_or_typo_domains_observed": [],
+      "basis_type": "OBSERVED",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "AtlantaSanad Assurance"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "organization": "AXA Assurance Maroc",
+      "sender_family_ids": [
+        "SND_INSURER_HQ",
+        "SND_INSURER_AGENCY"
+      ],
+      "observed_domains": [
+        "axa.ma"
+      ],
+      "obsolete_or_typo_domains_observed": [],
+      "basis_type": "OBSERVED",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "AXA Assurance Maroc"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "note": "Des agences utilisent Gmail/Yahoo; ne jamais attribuer ces domaines à AXA automatiquement."
+    },
+    {
+      "organization": "Cover Edge S.A (Assistance AXA)",
+      "sender_family_ids": [
+        "SND_ASSISTANCE_TPA"
+      ],
+      "observed_domains": [
+        "cover-edge.com"
+      ],
+      "obsolete_or_typo_domains_observed": [],
+      "basis_type": "OBSERVED",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "Cover Edge S.A (Assistance AXA)"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "organization": "AFMA / BCP Courtage / TRT Broker",
+      "sender_family_ids": [
+        "SND_BROKER"
+      ],
+      "observed_domains": [
+        "afmagroup.ma",
+        "bcpcourtage.ma",
+        "trtbroker.com",
+        "cpm.co.ma"
+      ],
+      "obsolete_or_typo_domains_observed": [],
+      "basis_type": "OBSERVED",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "AFMA / BCP Courtage / TRT Broker"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "organization": "Alpha Assurances / Wafa Assurance",
+      "sender_family_ids": [
+        "SND_INSURER_HQ"
+      ],
+      "observed_domains": [
+        "alphaassurances.ma",
+        "wafaassurance.co.ma"
+      ],
+      "obsolete_or_typo_domains_observed": [],
+      "basis_type": "OBSERVED",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "Alpha Assurances / Wafa Assurance"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "organization": "Chaabi LLD / SNTL",
+      "sender_family_ids": [
+        "SND_FLEET_LLD"
+      ],
+      "observed_domains": [
+        "chaabilld.ma",
+        "sntl.ma"
+      ],
+      "obsolete_or_typo_domains_observed": [],
+      "basis_type": "OBSERVED",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "Chaabi LLD / SNTL"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "organization": "Concessionnaires et garages (Hyundai, Auto Nejma, Renault Nador, SMEIA, garages indépendants)",
+      "sender_family_ids": [
+        "SND_GARAGE_DEALER"
+      ],
+      "observed_domains": [
+        "hyundai.ma",
+        "autonejma.ma",
+        "renault-nador.ma",
+        "smeia.com",
+        "gmail.com"
+      ],
+      "obsolete_or_typo_domains_observed": [
+        "IMCEAMAILTO-...@hyundai.ma (adresse Exchange corrompue générant des blocages 550)"
+      ],
+      "basis_type": "OBSERVED",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "Concessionnaires et garages (Hyundai, Auto Nejma, Renault Nador, SMEIA, garages indépendants)"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    },
+    {
+      "organization": "Veosmart / OmegaFlow / CFE",
+      "sender_family_ids": [
+        "SND_PEER_EXPERT",
+        "SND_PLATFORM_SYSTEM"
+      ],
+      "observed_domains": [
+        "veosmart.ma",
+        "omegaflow.ma",
+        "cfe.ma",
+        "sender.zohoinvoice.com"
+      ],
+      "obsolete_or_typo_domains_observed": [
+        "veosmart@veosmart.ma (rejet 550 5.1.1 observé)"
+      ],
+      "basis_type": "OBSERVED",
+      "source_refs": [
+        {
+          "source_id": "J5",
+          "entry_id": "Veosmart / OmegaFlow / CFE"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false
+    }
+  ]
+}

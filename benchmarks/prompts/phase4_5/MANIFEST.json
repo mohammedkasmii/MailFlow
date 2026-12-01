@@ -1,0 +1,216 @@
+{
+  "variants_version": "0.1.0-draft.1",
+  "knowledge_base_version": "1.1.3-draft.1",
+  "studio_package_version": "0.1.0-draft.1",
+  "output_schema_version": "mailflow-studio-output/0.1.0",
+  "generator": "tools/build_prompt_variants.py",
+  "token_method": "estimated_tokens = ceil(max(chars / 4, words * 1.3)) (same heuristic as the package); no Gemini tokenizer offline; the API countTokens endpoint must replace it before any cost decision",
+  "schema_estimated_tokens": 4455,
+  "user_template_estimated_tokens": 34,
+  "variants": {
+    "minimal": {
+      "system_file": "minimal.system.md",
+      "system_sha256": "8290a0f430747891f9666fc2b4358ec9b2513d2b6385e00023a20652ee479687",
+      "system_estimated_tokens": 508,
+      "fixed_input_estimated_tokens": 4997
+    },
+    "compact": {
+      "system_file": "compact.system.md",
+      "system_sha256": "66e0537799c3dfd881eb53d76c7738452ff4cb00327ffbedb24a8e0c90902ec4",
+      "system_estimated_tokens": 5486,
+      "fixed_input_estimated_tokens": 9975
+    },
+    "complete": {
+      "system_file": "complete.system.md",
+      "system_sha256": "b3d3ae38a9fb485d30ee3a570296fe0f5ab013795be8c1970b551ea1e6f7d31f",
+      "system_estimated_tokens": 32141,
+      "fixed_input_estimated_tokens": 36630
+    }
+  },
+  "complete_package_breakdown": [
+    {
+      "file": "SKILL_INSTRUCTIONS.md",
+      "estimated_tokens": 2173,
+      "necessity": "needed per inference",
+      "note": "core method; condensed into the compact rules"
+    },
+    {
+      "file": "01_CLASSIFICATION_TAXONOMY.md",
+      "estimated_tokens": 7098,
+      "necessity": "partly needed",
+      "note": "IDs, names, definitions and exclusions needed; anonymised examples, inclusion lists and Gmail label candidates mostly redundant"
+    },
+    {
+      "file": "02_BUSINESS_RULES.md",
+      "estimated_tokens": 8231,
+      "necessity": "rarely needed",
+      "note": "candidate rules and 43 edge cases; most behaviour is covered by the compact rules; long tail useful only for rare cases"
+    },
+    {
+      "file": "03_PRIORITY_SIGNALS.md",
+      "estimated_tokens": 1509,
+      "necessity": "partly needed",
+      "note": "fact definitions and tri-state semantics needed; condensed"
+    },
+    {
+      "file": "04_BUSINESS_GLOSSARY.md",
+      "estimated_tokens": 1755,
+      "necessity": "occasionally needed",
+      "note": "acronyms help on short messages; candidate for a compact acronym list once measured"
+    },
+    {
+      "file": "05_SENDER_PATTERNS.md",
+      "estimated_tokens": 1792,
+      "necessity": "not needed per inference",
+      "note": "sender recognition stays deterministic in MailFlow"
+    },
+    {
+      "file": "06_CLASSIFICATION_EXAMPLES.md",
+      "estimated_tokens": 9379,
+      "necessity": "partly needed",
+      "note": "a few contrastive examples; 6 of 17 kept in compact form"
+    },
+    {
+      "file": "07_SECURITY_INSTRUCTIONS.md",
+      "estimated_tokens": 857,
+      "necessity": "needed per inference",
+      "note": "condensed into the compact rules"
+    }
+  ],
+  "compact_examples": [
+    "STUDIO-EX-01",
+    "STUDIO-EX-02",
+    "STUDIO-EX-07",
+    "STUDIO-EX-09",
+    "STUDIO-EX-14",
+    "STUDIO-EX-17"
+  ],
+  "evaluation_exclusions": [
+    "All STUDIO-EX-* examples (prompt material)",
+    "Frozen TEST-001…031 (single final evaluation only; never used for tuning)"
+  ],
+  "sources": [
+    {
+      "path": "benchmarks/prompts/authoring/compact_rules.fr.md",
+      "sha256": "135562f6b44bac7c3ba48312532d787339e0739c3b2038218577eb9960b8d6ad",
+      "version": null
+    },
+    {
+      "path": "benchmarks/prompts/authoring/minimal.fr.md",
+      "sha256": "d1fd4f48d74ae95f4703c3129a5483f2513d7c4326712ec9de8fd66cfd6c86ab",
+      "version": null
+    },
+    {
+      "path": "docs/ARCHITECTURE_DECISIONS.md",
+      "sha256": "b776062474f708db64463a418f4a3f496fa0d3d7c9525913587deaef19d500c8",
+      "version": null
+    },
+    {
+      "path": "docs/DECISION_LOG.md",
+      "sha256": "f2337a9395317e9c25389e6c22174607f136daf3190fad0bf014ffab68ae765e",
+      "version": null
+    },
+    {
+      "path": "docs/PRD.md",
+      "sha256": "34242a6aef194c9bcdca67e4f69b168bdadc0ccf002fc9ea7cf8717a880d31b2",
+      "version": "0.2.3"
+    },
+    {
+      "path": "knowledge-base/attachment_types.json",
+      "sha256": "dc56c60ee2a308f5821d0423de6be5e5a73fffd721e15cb89abb2b9dbdb0c563",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "knowledge-base/business_glossary.json",
+      "sha256": "3b34a91d56c271dc9daa403e3c6ea81c123f520b25b1d0b2439998d4082ddd3d",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "knowledge-base/classification_rules.json",
+      "sha256": "2f95f15956697f0672b28c1df9ca41a99b7d92816bbb592568822ffb74235f2e",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "knowledge-base/edge_cases.json",
+      "sha256": "ba6763a929e7f8ea7979bca2208ca80e0bdeb616c3349295233fda650a0a8d52",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "knowledge-base/extraction_patterns.json",
+      "sha256": "f8d4daeea6b5c7174fbc2d1cc4bc61c733241408a7f13878bfec30fd18a2c744",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "knowledge-base/open_questions.json",
+      "sha256": "f37a3c7690e1573d2d8b7f3483fb843069f845bb8ced908203b6ce08b3bd042a",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "knowledge-base/priority_rules.json",
+      "sha256": "e41a834c76620b19740c13f448b4b5d109b087a3cc29932d39c03bf049f59877",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "knowledge-base/sender_patterns.json",
+      "sha256": "df6bbd850025d089249ca55512d758368e976d790ebea01b9e8d3d0de434a734",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "knowledge-base/taxonomy.json",
+      "sha256": "19420f71afab0a9d626d63eb4b7bf2832dcf8c8749430ab33dd6ff389015010d",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "tools/confidential/studio_redaction_map.json",
+      "sha256": "700aebda0aa32ee74f9555364fec614685dcaece99b8bc0d6e407a50e1d360bd",
+      "version": null
+    },
+    {
+      "path": "workspace-studio/authoring/examples.json",
+      "sha256": "4dcacbbcb1fab5d41dd857aa29018d16c432633db6808911a2bfc47fc3413e6f",
+      "version": null
+    },
+    {
+      "path": "workspace-studio/authoring/security_instructions.fr.md",
+      "sha256": "c7721cea0a4b7e0a66e9db5ec38090aaecdfc2d764bcc1ac83ab0e77efb884af",
+      "version": null
+    },
+    {
+      "path": "workspace-studio/authoring/skill_instructions.fr.md",
+      "sha256": "3375a6d081e32e88e74c6f59efa4297b14932fbcd4e7ecacc5fdc637cd5985ab",
+      "version": null
+    },
+    {
+      "path": "workspace-studio/authoring/workflow_prompt.fr.md",
+      "sha256": "f653b3df7ff674f0dd2411b0d16116c1c2022339c6a0df6221ab3acd2b859d03",
+      "version": null
+    }
+  ],
+  "files": [
+    {
+      "path": "benchmarks/prompts/phase4_5/compact.system.md",
+      "sha256": "66e0537799c3dfd881eb53d76c7738452ff4cb00327ffbedb24a8e0c90902ec4",
+      "estimated_tokens": 5486
+    },
+    {
+      "path": "benchmarks/prompts/phase4_5/complete.system.md",
+      "sha256": "b3d3ae38a9fb485d30ee3a570296fe0f5ab013795be8c1970b551ea1e6f7d31f",
+      "estimated_tokens": 32141
+    },
+    {
+      "path": "benchmarks/prompts/phase4_5/minimal.system.md",
+      "sha256": "8290a0f430747891f9666fc2b4358ec9b2513d2b6385e00023a20652ee479687",
+      "estimated_tokens": 508
+    },
+    {
+      "path": "benchmarks/prompts/phase4_5/output_schema.gemini.json",
+      "sha256": "84957267b21c180ea037ff722bcf8a9342d1da2b5be40da1b2abe91cd6b15139",
+      "estimated_tokens": 4455
+    },
+    {
+      "path": "benchmarks/prompts/phase4_5/user_template.txt",
+      "sha256": "b1cf0b72b1d2de8538474f4df41756541b1e8a4066db4ba02b168ca04ae0f664",
+      "estimated_tokens": 35
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "reports/phase3/A-challenge": {
+    "status": "content_identical_preexisting_label_drift",
+    "records": 93,
+    "identical_records": 90,
+    "withheld_by_current_gate": [],
+    "preexisting_label_drift": [
+      "qwen2.5:7b|CHAL-025",
+      "qwen2.5:14b|CHAL-025",
+      "mistral-nemo:latest|CHAL-025"
+    ],
+    "other_differences": []
+  },
+  "reports/phase3/A-original": {
+    "status": "content_identical_preexisting_label_drift",
+    "records": 123,
+    "identical_records": 120,
+    "withheld_by_current_gate": [],
+    "preexisting_label_drift": [
+      "qwen2.5:7b|DEV-030",
+      "qwen2.5:14b|DEV-030",
+      "mistral-nemo:latest|DEV-030"
+    ],
+    "other_differences": []
+  },
+  "reports/phase3/B-challenge": {
+    "status": "content_identical_preexisting_label_drift",
+    "records": 93,
+    "identical_records": 90,
+    "withheld_by_current_gate": [],
+    "preexisting_label_drift": [
+      "qwen2.5:7b|CHAL-025",
+      "qwen2.5:14b|CHAL-025",
+      "mistral-nemo:latest|CHAL-025"
+    ],
+    "other_differences": []
+  },
+  "reports/phase3/B-original": {
+    "status": "content_identical_preexisting_label_drift",
+    "records": 123,
+    "identical_records": 120,
+    "withheld_by_current_gate": [],
+    "preexisting_label_drift": [
+      "qwen2.5:7b|DEV-030",
+      "qwen2.5:14b|DEV-030",
+      "mistral-nemo:latest|DEV-030"
+    ],
+    "other_differences": []
+  },
+  "reports/phase3_1/challenge": {
+    "status": "identical",
+    "records": 31,
+    "identical_records": 31,
+    "withheld_by_current_gate": [],
+    "preexisting_label_drift": [],
+    "other_differences": []
+  },
+  "reports/phase3_1/original": {
+    "status": "identical",
+    "records": 41,
+    "identical_records": 41,
+    "withheld_by_current_gate": [],
+    "preexisting_label_drift": [],
+    "other_differences": []
+  },
+  "reports/phase3_1/synthetic": {
+    "status": "identical",
+    "records": 15,
+    "identical_records": 15,
+    "withheld_by_current_gate": [],
+    "preexisting_label_drift": [],
+    "other_differences": []
+  }
+}

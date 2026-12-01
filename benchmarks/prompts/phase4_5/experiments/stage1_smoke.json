@@ -1,0 +1,34 @@
+{
+  "stage": 1,
+  "status": "PROPOSED — NOT AUTHORISED. Runs live only with a written LiveAuthorization naming this experiment id, the smoke dataset digest after its reviewed registration, both models and a ceiling of at most 0.25 USD.",
+  "experiment_id": "P45-STAGE1-SMOKE",
+  "purpose": "Two-request compatibility smoke test: does the Interactions API accept the request and the compact JSON schema, and does the response satisfy the full local contract, usage accounting and cost reconciliation?",
+  "dataset": {"path": "benchmarks/data/phase4_5_1/smoke_case.json", "kind": "facts", "cases": 1,
+              "note": "One fictional e-mail, not part of the 40-case set. Pending Codex review; not registered."},
+  "reservation_ceiling_usd": 0.25,
+  "request_policy": {
+    "store": false,
+    "tools": "none",
+    "grounding": "none",
+    "previous_interaction_id": "none",
+    "automatic_retries": 0,
+    "context_caching": "none (no explicit cache; implicit caching cannot be disabled by the client and is reported if usage shows cached tokens)",
+    "max_output_tokens": 4096,
+    "instructions": "compact.system.md (identical for both requests)",
+    "schema": "output_schema.gemini.json (identical for both requests)"
+  },
+  "configs": [
+    {"experiment_id": "S1-LITE", "model": "gemini-3.5-flash-lite", "prompt_variant": "compact", "thinking_level": "minimal",
+     "max_output_tokens": 4096, "timeout_seconds": 60, "max_retries": 0, "backoff_seconds": 0.0, "repeats": 1,
+     "price_date": "2027-01-01"},
+    {"experiment_id": "S1-FLASH", "model": "gemini-3.8-flash", "prompt_variant": "compact", "thinking_level": "low",
+     "max_output_tokens": 4096, "timeout_seconds": 60, "max_retries": 0, "backoff_seconds": 0.0, "repeats": 1,
+     "price_date": "2027-01-01"}
+  ],
+  "verification_checks": [
+    "request_accepted", "schema_accepted", "json_parsed", "local_contract_valid", "usage_metadata_present",
+    "input_tokens_within_reserved_bound", "output_and_thinking_within_max_output", "correlation",
+    "latency_recorded", "cost_reconciled_within_reservation"
+  ],
+  "on_schema_rejection": "Stop immediately. Record the HTTP status and a content-free error class. Do not retry, do not send the second request, do not simplify or change the schema. The simplification strategy (docs/PHASE_4_5_STAGED_PLAN.md §3) needs a new review and a new authorisation."
+}

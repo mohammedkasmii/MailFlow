@@ -1,0 +1,1352 @@
+{
+  "from_2027_01_01": {
+    "status": "ESTIMATE — no measured usage; replace assumptions with measured usage after an authorised run",
+    "explicit_cache_rows": [
+      {
+        "model": "gemini-3.5-flash-lite",
+        "emails_per_day": 50,
+        "saving_usd": 4.04,
+        "storage_usd": 7.18,
+        "net_usd": -3.14
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "emails_per_day": 100,
+        "saving_usd": 8.08,
+        "storage_usd": 7.18,
+        "net_usd": 0.9
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "emails_per_day": 200,
+        "saving_usd": 16.16,
+        "storage_usd": 7.18,
+        "net_usd": 8.98
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "emails_per_day": 50,
+        "saving_usd": 20.2,
+        "storage_usd": 7.18,
+        "net_usd": 13.02
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "emails_per_day": 100,
+        "saving_usd": 40.4,
+        "storage_usd": 7.18,
+        "net_usd": 33.22
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "emails_per_day": 200,
+        "saving_usd": 80.8,
+        "storage_usd": 7.18,
+        "net_usd": 73.62
+      }
+    ],
+    "prices_verified_on": "2026-12-01",
+    "price_date": "2027-01-01",
+    "assumptions": {
+      "price_date": "2027-01-01 (Flash prices double on that date; December 2026 Flash prices shown separately)",
+      "days_per_month": 30,
+      "email_payload_tokens": {
+        "short": 250,
+        "typical": 500,
+        "long_thread": 1200
+      },
+      "output_tokens": 600,
+      "thought_tokens": {
+        "gemini-3.5-flash-lite@minimal": 100,
+        "gemini-3.8-flash@low": 400
+      },
+      "schema_counts_as_input": true,
+      "retry_and_invalid_overhead": 1.05,
+      "escalation_rate": {
+        "low": 0.1,
+        "central": 0.15,
+        "high": 0.3
+      },
+      "implicit_cache_hit_rate": {
+        "none": 0.0,
+        "plausible": 0.7
+      },
+      "implicit_cache_min_tokens": 4096,
+      "document_analysis": {
+        "share_of_emails": 0.2,
+        "pages_per_document": 3,
+        "tokens_per_page": 560,
+        "document_prompt_tokens": 1500,
+        "output_tokens": 400
+      },
+      "usd_to_mad": 9.855,
+      "usd_to_mad_band": [
+        9.362,
+        10.348
+      ],
+      "usd_to_mad_source": "Bank Al-Maghrib indicative rate for 2 Oct 2026 as reported by Hespress (latest found on 2026-12-01); the dirham moves within a ±5% band; replace with the current BAM rate"
+    },
+    "token_method": "estimated_tokens = ceil(max(chars / 4, words * 1.3)) (same heuristic as the package); no Gemini tokenizer offline; the API countTokens endpoint must replace it before any cost decision",
+    "triage_rows": [
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.003569,
+        "usd_per_month": 5.35,
+        "mad_per_month": 52.76
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.003569,
+        "usd_per_month": 10.71,
+        "mad_per_month": 105.52
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.003569,
+        "usd_per_month": 21.41,
+        "mad_per_month": 211.04
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.002577,
+        "usd_per_month": 3.87,
+        "mad_per_month": 38.1
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.002577,
+        "usd_per_month": 7.73,
+        "mad_per_month": 76.2
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.002577,
+        "usd_per_month": 15.46,
+        "mad_per_month": 152.4
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.016533,
+        "usd_per_month": 24.8,
+        "mad_per_month": 244.4
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.016533,
+        "usd_per_month": 49.6,
+        "mad_per_month": 488.79
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.016533,
+        "usd_per_month": 99.2,
+        "mad_per_month": 977.58
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.011575,
+        "usd_per_month": 17.36,
+        "mad_per_month": 171.1
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.011575,
+        "usd_per_month": 34.72,
+        "mad_per_month": 342.2
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.011575,
+        "usd_per_month": 69.45,
+        "mad_per_month": 684.4
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.006049,
+        "usd_per_month": 9.07,
+        "mad_per_month": 89.42
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.006049,
+        "usd_per_month": 18.15,
+        "mad_per_month": 178.84
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.006049,
+        "usd_per_month": 36.29,
+        "mad_per_month": 357.68
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.004314,
+        "usd_per_month": 6.47,
+        "mad_per_month": 63.77
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.004314,
+        "usd_per_month": 12.94,
+        "mad_per_month": 127.53
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.004314,
+        "usd_per_month": 25.88,
+        "mad_per_month": 255.06
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.005137,
+        "usd_per_month": 7.71,
+        "mad_per_month": 75.94
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.005137,
+        "usd_per_month": 15.41,
+        "mad_per_month": 151.88
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.005137,
+        "usd_per_month": 30.82,
+        "mad_per_month": 303.76
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.003158,
+        "usd_per_month": 4.74,
+        "mad_per_month": 46.68
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.003158,
+        "usd_per_month": 9.47,
+        "mad_per_month": 93.35
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.003158,
+        "usd_per_month": 18.95,
+        "mad_per_month": 186.71
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.024373,
+        "usd_per_month": 36.56,
+        "mad_per_month": 360.3
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.024373,
+        "usd_per_month": 73.12,
+        "mad_per_month": 720.59
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.024373,
+        "usd_per_month": 146.24,
+        "mad_per_month": 1441.18
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.014475,
+        "usd_per_month": 21.71,
+        "mad_per_month": 213.98
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.014475,
+        "usd_per_month": 43.43,
+        "mad_per_month": 427.97
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.014475,
+        "usd_per_month": 86.85,
+        "mad_per_month": 855.93
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.008793,
+        "usd_per_month": 13.19,
+        "mad_per_month": 129.98
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.008793,
+        "usd_per_month": 26.38,
+        "mad_per_month": 259.97
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.008793,
+        "usd_per_month": 52.76,
+        "mad_per_month": 519.94
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.005329,
+        "usd_per_month": 7.99,
+        "mad_per_month": 78.77
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.005329,
+        "usd_per_month": 15.99,
+        "mad_per_month": 157.55
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.005329,
+        "usd_per_month": 31.97,
+        "mad_per_month": 315.1
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.013533,
+        "usd_per_month": 20.3,
+        "mad_per_month": 200.06
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.013533,
+        "usd_per_month": 40.6,
+        "mad_per_month": 400.12
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.013533,
+        "usd_per_month": 81.2,
+        "mad_per_month": 800.23
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.006264,
+        "usd_per_month": 9.4,
+        "mad_per_month": 92.6
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.006264,
+        "usd_per_month": 18.79,
+        "mad_per_month": 185.2
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.006264,
+        "usd_per_month": 37.59,
+        "mad_per_month": 370.4
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.066355,
+        "usd_per_month": 99.53,
+        "mad_per_month": 980.89
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.066355,
+        "usd_per_month": 199.06,
+        "mad_per_month": 1961.78
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.066355,
+        "usd_per_month": 398.13,
+        "mad_per_month": 3923.56
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.030009,
+        "usd_per_month": 45.01,
+        "mad_per_month": 443.6
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.030009,
+        "usd_per_month": 90.03,
+        "mad_per_month": 887.21
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.030009,
+        "usd_per_month": 180.05,
+        "mad_per_month": 1774.41
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.023487,
+        "usd_per_month": 35.23,
+        "mad_per_month": 347.19
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.023487,
+        "usd_per_month": 70.46,
+        "mad_per_month": 694.38
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.023487,
+        "usd_per_month": 140.92,
+        "mad_per_month": 1388.77
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.010766,
+        "usd_per_month": 16.15,
+        "mad_per_month": 159.14
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.010766,
+        "usd_per_month": 32.3,
+        "mad_per_month": 318.28
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.010766,
+        "usd_per_month": 64.59,
+        "mad_per_month": 636.57
+      }
+    ],
+    "document_analysis_rows": [
+      {
+        "model": "gemini-3.5-flash-lite",
+        "emails_per_day": 50,
+        "usd_per_document": 0.002204,
+        "usd_per_month": 0.66,
+        "mad_per_month": 6.52
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "emails_per_day": 100,
+        "usd_per_document": 0.002204,
+        "usd_per_month": 1.32,
+        "mad_per_month": 13.03
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "emails_per_day": 200,
+        "usd_per_document": 0.002204,
+        "usd_per_month": 2.64,
+        "mad_per_month": 26.06
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "emails_per_day": 50,
+        "usd_per_document": 0.01077,
+        "usd_per_month": 3.23,
+        "mad_per_month": 31.84
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "emails_per_day": 100,
+        "usd_per_document": 0.01077,
+        "usd_per_month": 6.46,
+        "mad_per_month": 63.68
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "emails_per_day": 200,
+        "usd_per_document": 0.01077,
+        "usd_per_month": 12.92,
+        "mad_per_month": 127.37
+      }
+    ]
+  },
+  "december_2026": {
+    "status": "ESTIMATE — no measured usage; replace assumptions with measured usage after an authorised run",
+    "explicit_cache_rows": [
+      {
+        "model": "gemini-3.5-flash-lite",
+        "emails_per_day": 50,
+        "saving_usd": 4.04,
+        "storage_usd": 7.18,
+        "net_usd": -3.14
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "emails_per_day": 100,
+        "saving_usd": 8.08,
+        "storage_usd": 7.18,
+        "net_usd": 0.9
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "emails_per_day": 200,
+        "saving_usd": 16.16,
+        "storage_usd": 7.18,
+        "net_usd": 8.98
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "emails_per_day": 50,
+        "saving_usd": 10.1,
+        "storage_usd": 3.59,
+        "net_usd": 6.51
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "emails_per_day": 100,
+        "saving_usd": 20.2,
+        "storage_usd": 3.59,
+        "net_usd": 16.61
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "emails_per_day": 200,
+        "saving_usd": 40.4,
+        "storage_usd": 3.59,
+        "net_usd": 36.81
+      }
+    ],
+    "prices_verified_on": "2026-12-01",
+    "price_date": "2026-12-15",
+    "assumptions": {
+      "price_date": "2027-01-01 (Flash prices double on that date; December 2026 Flash prices shown separately)",
+      "days_per_month": 30,
+      "email_payload_tokens": {
+        "short": 250,
+        "typical": 500,
+        "long_thread": 1200
+      },
+      "output_tokens": 600,
+      "thought_tokens": {
+        "gemini-3.5-flash-lite@minimal": 100,
+        "gemini-3.8-flash@low": 400
+      },
+      "schema_counts_as_input": true,
+      "retry_and_invalid_overhead": 1.05,
+      "escalation_rate": {
+        "low": 0.1,
+        "central": 0.15,
+        "high": 0.3
+      },
+      "implicit_cache_hit_rate": {
+        "none": 0.0,
+        "plausible": 0.7
+      },
+      "implicit_cache_min_tokens": 4096,
+      "document_analysis": {
+        "share_of_emails": 0.2,
+        "pages_per_document": 3,
+        "tokens_per_page": 560,
+        "document_prompt_tokens": 1500,
+        "output_tokens": 400
+      },
+      "usd_to_mad": 9.855,
+      "usd_to_mad_band": [
+        9.362,
+        10.348
+      ],
+      "usd_to_mad_source": "Bank Al-Maghrib indicative rate for 2 Oct 2026 as reported by Hespress (latest found on 2026-12-01); the dirham moves within a ±5% band; replace with the current BAM rate"
+    },
+    "token_method": "estimated_tokens = ceil(max(chars / 4, words * 1.3)) (same heuristic as the package); no Gemini tokenizer offline; the API countTokens endpoint must replace it before any cost decision",
+    "triage_rows": [
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.003569,
+        "usd_per_month": 5.35,
+        "mad_per_month": 52.76
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.003569,
+        "usd_per_month": 10.71,
+        "mad_per_month": 105.52
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.003569,
+        "usd_per_month": 21.41,
+        "mad_per_month": 211.04
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.002577,
+        "usd_per_month": 3.87,
+        "mad_per_month": 38.1
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.002577,
+        "usd_per_month": 7.73,
+        "mad_per_month": 76.2
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.002577,
+        "usd_per_month": 15.46,
+        "mad_per_month": 152.4
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.008266,
+        "usd_per_month": 12.4,
+        "mad_per_month": 122.2
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.008266,
+        "usd_per_month": 24.8,
+        "mad_per_month": 244.4
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.008266,
+        "usd_per_month": 49.6,
+        "mad_per_month": 488.79
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.005787,
+        "usd_per_month": 8.68,
+        "mad_per_month": 85.55
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.005787,
+        "usd_per_month": 17.36,
+        "mad_per_month": 171.1
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.005787,
+        "usd_per_month": 34.72,
+        "mad_per_month": 342.2
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.004809,
+        "usd_per_month": 7.21,
+        "mad_per_month": 71.09
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.004809,
+        "usd_per_month": 14.43,
+        "mad_per_month": 142.18
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.004809,
+        "usd_per_month": 28.85,
+        "mad_per_month": 284.36
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.003445,
+        "usd_per_month": 5.17,
+        "mad_per_month": 50.93
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.003445,
+        "usd_per_month": 10.34,
+        "mad_per_month": 101.87
+      },
+      {
+        "variant": "minimal",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 4997,
+        "usd_per_email": 0.003445,
+        "usd_per_month": 20.67,
+        "mad_per_month": 203.73
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.005137,
+        "usd_per_month": 7.71,
+        "mad_per_month": 75.94
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.005137,
+        "usd_per_month": 15.41,
+        "mad_per_month": 151.88
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.005137,
+        "usd_per_month": 30.82,
+        "mad_per_month": 303.76
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.003158,
+        "usd_per_month": 4.74,
+        "mad_per_month": 46.68
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.003158,
+        "usd_per_month": 9.47,
+        "mad_per_month": 93.35
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.003158,
+        "usd_per_month": 18.95,
+        "mad_per_month": 186.71
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.012187,
+        "usd_per_month": 18.28,
+        "mad_per_month": 180.15
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.012187,
+        "usd_per_month": 36.56,
+        "mad_per_month": 360.3
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.012187,
+        "usd_per_month": 73.12,
+        "mad_per_month": 720.59
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.007238,
+        "usd_per_month": 10.86,
+        "mad_per_month": 106.99
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.007238,
+        "usd_per_month": 21.71,
+        "mad_per_month": 213.98
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.007238,
+        "usd_per_month": 43.43,
+        "mad_per_month": 427.97
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.006965,
+        "usd_per_month": 10.45,
+        "mad_per_month": 102.96
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.006965,
+        "usd_per_month": 20.9,
+        "mad_per_month": 205.92
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.006965,
+        "usd_per_month": 41.79,
+        "mad_per_month": 411.85
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.004243,
+        "usd_per_month": 6.36,
+        "mad_per_month": 62.73
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.004243,
+        "usd_per_month": 12.73,
+        "mad_per_month": 125.45
+      },
+      {
+        "variant": "compact",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 9975,
+        "usd_per_email": 0.004243,
+        "usd_per_month": 25.46,
+        "mad_per_month": 250.9
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.013533,
+        "usd_per_month": 20.3,
+        "mad_per_month": 200.06
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.013533,
+        "usd_per_month": 40.6,
+        "mad_per_month": 400.12
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_only",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.013533,
+        "usd_per_month": 81.2,
+        "mad_per_month": 800.23
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.006264,
+        "usd_per_month": 9.4,
+        "mad_per_month": 92.6
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.006264,
+        "usd_per_month": 18.79,
+        "mad_per_month": 185.2
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_only",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.006264,
+        "usd_per_month": 37.59,
+        "mad_per_month": 370.4
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.033177,
+        "usd_per_month": 49.77,
+        "mad_per_month": 490.44
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.033177,
+        "usd_per_month": 99.53,
+        "mad_per_month": 980.89
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_only",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.033177,
+        "usd_per_month": 199.06,
+        "mad_per_month": 1961.78
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.015004,
+        "usd_per_month": 22.51,
+        "mad_per_month": 221.8
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.015004,
+        "usd_per_month": 45.01,
+        "mad_per_month": 443.6
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_only",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.015004,
+        "usd_per_month": 90.03,
+        "mad_per_month": 887.21
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.01851,
+        "usd_per_month": 27.77,
+        "mad_per_month": 273.62
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.01851,
+        "usd_per_month": 55.53,
+        "mad_per_month": 547.25
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_with_escalation",
+        "cache": "none",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.01851,
+        "usd_per_month": 111.06,
+        "mad_per_month": 1094.5
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 50,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.008515,
+        "usd_per_month": 12.77,
+        "mad_per_month": 125.87
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 100,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.008515,
+        "usd_per_month": 25.54,
+        "mad_per_month": 251.74
+      },
+      {
+        "variant": "complete",
+        "mode": "flash_lite_with_escalation",
+        "cache": "plausible",
+        "emails_per_day": 200,
+        "fixed_input_tokens": 36630,
+        "usd_per_email": 0.008515,
+        "usd_per_month": 51.09,
+        "mad_per_month": 503.48
+      }
+    ],
+    "document_analysis_rows": [
+      {
+        "model": "gemini-3.5-flash-lite",
+        "emails_per_day": 50,
+        "usd_per_document": 0.002204,
+        "usd_per_month": 0.66,
+        "mad_per_month": 6.52
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "emails_per_day": 100,
+        "usd_per_document": 0.002204,
+        "usd_per_month": 1.32,
+        "mad_per_month": 13.03
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "emails_per_day": 200,
+        "usd_per_document": 0.002204,
+        "usd_per_month": 2.64,
+        "mad_per_month": 26.06
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "emails_per_day": 50,
+        "usd_per_document": 0.005385,
+        "usd_per_month": 1.62,
+        "mad_per_month": 15.92
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "emails_per_day": 100,
+        "usd_per_document": 0.005385,
+        "usd_per_month": 3.23,
+        "mad_per_month": 31.84
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "emails_per_day": 200,
+        "usd_per_document": 0.005385,
+        "usd_per_month": 6.46,
+        "mad_per_month": 63.68
+      }
+    ]
+  }
+}

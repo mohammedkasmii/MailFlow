@@ -1,0 +1,429 @@
+{
+  "rule_config_hash": "b4e2e19b867d8d17a7bf84188106fc36869c1dad9fc7b6bace1eb7964a975ed5",
+  "per_rule": {
+    "GUARD_BLOCKAGE_IMMEDIATE": {
+      "triggered": 12,
+      "correct_priority_corrections": 3,
+      "incorrect_priority_corrections": 0,
+      "false_urgency_introduced": 0,
+      "correct_classifications_preserved": 9,
+      "cases_requiring_review": 7,
+      "cases": [
+        {
+          "split": "original",
+          "model": "qwen2.5:7b",
+          "case_id": "DEV-009",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "original",
+          "model": "qwen2.5:14b",
+          "case_id": "DEV-009",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "original",
+          "model": "mistral-nemo:latest",
+          "case_id": "DEV-009",
+          "expected": "P1",
+          "raw": "P2",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "qwen2.5:7b",
+          "case_id": "CHAL-003",
+          "expected": "P1",
+          "raw": "P2",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "qwen2.5:7b",
+          "case_id": "CHAL-005",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "qwen2.5:7b",
+          "case_id": "CHAL-028",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "qwen2.5:14b",
+          "case_id": "CHAL-003",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "qwen2.5:14b",
+          "case_id": "CHAL-005",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "qwen2.5:14b",
+          "case_id": "CHAL-028",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "mistral-nemo:latest",
+          "case_id": "CHAL-003",
+          "expected": "P1",
+          "raw": "P3",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "mistral-nemo:latest",
+          "case_id": "CHAL-005",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "mistral-nemo:latest",
+          "case_id": "CHAL-028",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        }
+      ]
+    },
+    "GUARD_REPEAT_CONSEQUENCE": {
+      "triggered": 3,
+      "correct_priority_corrections": 1,
+      "incorrect_priority_corrections": 0,
+      "false_urgency_introduced": 0,
+      "correct_classifications_preserved": 2,
+      "cases_requiring_review": 1,
+      "cases": [
+        {
+          "split": "original",
+          "model": "qwen2.5:7b",
+          "case_id": "DEV-009",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "original",
+          "model": "qwen2.5:14b",
+          "case_id": "DEV-009",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "original",
+          "model": "mistral-nemo:latest",
+          "case_id": "DEV-009",
+          "expected": "P1",
+          "raw": "P2",
+          "final": "P1"
+        }
+      ]
+    },
+    "GUARD_JUDICIAL_ACTIVE": {
+      "triggered": 6,
+      "correct_priority_corrections": 0,
+      "incorrect_priority_corrections": 0,
+      "false_urgency_introduced": 0,
+      "correct_classifications_preserved": 6,
+      "cases_requiring_review": 4,
+      "cases": [
+        {
+          "split": "original",
+          "model": "qwen2.5:7b",
+          "case_id": "DEV-017",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "original",
+          "model": "qwen2.5:14b",
+          "case_id": "DEV-017",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "original",
+          "model": "mistral-nemo:latest",
+          "case_id": "DEV-017",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "qwen2.5:7b",
+          "case_id": "CHAL-026",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "qwen2.5:14b",
+          "case_id": "CHAL-026",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "mistral-nemo:latest",
+          "case_id": "CHAL-026",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        }
+      ]
+    },
+    "GUARD_MANAGEMENT_ESCALATION": {
+      "triggered": 6,
+      "correct_priority_corrections": 2,
+      "incorrect_priority_corrections": 0,
+      "false_urgency_introduced": 0,
+      "correct_classifications_preserved": 4,
+      "cases_requiring_review": 5,
+      "cases": [
+        {
+          "split": "original",
+          "model": "qwen2.5:7b",
+          "case_id": "DEV-014",
+          "expected": "P1",
+          "raw": "P3",
+          "final": "P1"
+        },
+        {
+          "split": "original",
+          "model": "qwen2.5:14b",
+          "case_id": "DEV-014",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "original",
+          "model": "mistral-nemo:latest",
+          "case_id": "DEV-014",
+          "expected": "P1",
+          "raw": "P2",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "qwen2.5:7b",
+          "case_id": "CHAL-007",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "qwen2.5:14b",
+          "case_id": "CHAL-007",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "mistral-nemo:latest",
+          "case_id": "CHAL-007",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        }
+      ]
+    },
+    "GUARD_CRITICAL_DELIVERY": {
+      "triggered": 6,
+      "correct_priority_corrections": 3,
+      "incorrect_priority_corrections": 0,
+      "false_urgency_introduced": 0,
+      "correct_classifications_preserved": 3,
+      "cases_requiring_review": 2,
+      "cases": [
+        {
+          "split": "original",
+          "model": "qwen2.5:7b",
+          "case_id": "DEV-024",
+          "expected": "P1",
+          "raw": "P2",
+          "final": "P1"
+        },
+        {
+          "split": "original",
+          "model": "qwen2.5:14b",
+          "case_id": "DEV-024",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "original",
+          "model": "mistral-nemo:latest",
+          "case_id": "DEV-024",
+          "expected": "P1",
+          "raw": "P4",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "qwen2.5:7b",
+          "case_id": "CHAL-013",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "qwen2.5:14b",
+          "case_id": "CHAL-013",
+          "expected": "P1",
+          "raw": "P1",
+          "final": "P1"
+        },
+        {
+          "split": "challenge",
+          "model": "mistral-nemo:latest",
+          "case_id": "CHAL-013",
+          "expected": "P1",
+          "raw": "P4",
+          "final": "P1"
+        }
+      ]
+    }
+  },
+  "paired_changes": [
+    {
+      "split": "original",
+      "model": "qwen2.5:7b",
+      "changed_priority_cases": [
+        {
+          "case_id": "DEV-014",
+          "expected": "P1",
+          "raw": "P3",
+          "final": "P1",
+          "rules": [
+            "GUARD_MANAGEMENT_ESCALATION"
+          ]
+        },
+        {
+          "case_id": "DEV-024",
+          "expected": "P1",
+          "raw": "P2",
+          "final": "P1",
+          "rules": [
+            "GUARD_CRITICAL_DELIVERY"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "original",
+      "model": "qwen2.5:14b",
+      "changed_priority_cases": []
+    },
+    {
+      "split": "original",
+      "model": "mistral-nemo:latest",
+      "changed_priority_cases": [
+        {
+          "case_id": "DEV-009",
+          "expected": "P1",
+          "raw": "P2",
+          "final": "P1",
+          "rules": [
+            "GUARD_BLOCKAGE_IMMEDIATE",
+            "GUARD_REPEAT_CONSEQUENCE"
+          ]
+        },
+        {
+          "case_id": "DEV-014",
+          "expected": "P1",
+          "raw": "P2",
+          "final": "P1",
+          "rules": [
+            "GUARD_MANAGEMENT_ESCALATION"
+          ]
+        },
+        {
+          "case_id": "DEV-024",
+          "expected": "P1",
+          "raw": "P4",
+          "final": "P1",
+          "rules": [
+            "GUARD_CRITICAL_DELIVERY"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "model": "qwen2.5:7b",
+      "changed_priority_cases": [
+        {
+          "case_id": "CHAL-003",
+          "expected": "P1",
+          "raw": "P2",
+          "final": "P1",
+          "rules": [
+            "GUARD_BLOCKAGE_IMMEDIATE"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "model": "qwen2.5:14b",
+      "changed_priority_cases": []
+    },
+    {
+      "split": "challenge",
+      "model": "mistral-nemo:latest",
+      "changed_priority_cases": [
+        {
+          "case_id": "CHAL-003",
+          "expected": "P1",
+          "raw": "P3",
+          "final": "P1",
+          "rules": [
+            "GUARD_BLOCKAGE_IMMEDIATE"
+          ]
+        },
+        {
+          "case_id": "CHAL-013",
+          "expected": "P1",
+          "raw": "P4",
+          "final": "P1",
+          "rules": [
+            "GUARD_CRITICAL_DELIVERY"
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "Rule attributions overlap when several rules trigger on one case; counts are not additive. No production rule is enabled."
+}

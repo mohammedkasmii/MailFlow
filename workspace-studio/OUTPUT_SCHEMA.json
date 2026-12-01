@@ -1,0 +1,642 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mailflow.invalid/schemas/mailflow-studio-output/0.1.0",
+  "title": "MailFlow — sortie d'analyse d'un e-mail (faits d'abord)",
+  "description": "Contrat de sortie proposé (Phase 4.3, non validé). Le modèle extrait des faits avec preuves ; il ne renvoie aucun niveau de priorité ; une politique MailFlow proposée (ADR-006, Proposed), décrite hors de ce paquet, resterait à valider par comparaison (Phase 4.5). Les identifiants de demande ne suffisent jamais à regrouper des messages.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "mailflow-studio-output/0.1.0"
+    },
+    "message_ref": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "primary_category_id": {
+      "enum": [
+        "CAT_MISSION_EXPERTISE",
+        "CAT_DOCS_BASE",
+        "CAT_DEVIS",
+        "CAT_FACTURE",
+        "CAT_FORFAIT_QUITTANCE",
+        "CAT_CONTRADICTOIRE_ARBITRAGE",
+        "CAT_RAPPORT_PUBLICATION",
+        "CAT_RECTIFICATION_GARANTIE",
+        "CAT_RECLAMATION_ESCALADE",
+        "CAT_RELANCE_SUIVI",
+        "CAT_REPORTING_PILOTAGE",
+        "CAT_COMPTA_HONORAIRES",
+        "CAT_INCIDENT_MESSAGERIE",
+        "CAT_A_QUALIFIER",
+        "CAT_JUDICIAIRE",
+        "CAT_REFORME_ECONOMIQUE",
+        "CAT_AUTO_SYSTEME",
+        "CAT_INFO_SUIVI",
+        "CAT_ADMIN_INTERNE"
+      ]
+    },
+    "category_ids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "enum": [
+          "CAT_MISSION_EXPERTISE",
+          "CAT_DOCS_BASE",
+          "CAT_DEVIS",
+          "CAT_FACTURE",
+          "CAT_FORFAIT_QUITTANCE",
+          "CAT_CONTRADICTOIRE_ARBITRAGE",
+          "CAT_RAPPORT_PUBLICATION",
+          "CAT_RECTIFICATION_GARANTIE",
+          "CAT_RECLAMATION_ESCALADE",
+          "CAT_RELANCE_SUIVI",
+          "CAT_REPORTING_PILOTAGE",
+          "CAT_COMPTA_HONORAIRES",
+          "CAT_INCIDENT_MESSAGERIE",
+          "CAT_A_QUALIFIER",
+          "CAT_JUDICIAIRE",
+          "CAT_REFORME_ECONOMIQUE",
+          "CAT_AUTO_SYSTEME",
+          "CAT_INFO_SUIVI",
+          "CAT_ADMIN_INTERNE"
+        ]
+      }
+    },
+    "subcategory_ids": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "enum": [
+          "SUB_MISSION_AVANT_REP",
+          "SUB_MISSION_APRES_REP",
+          "SUB_PEC_ASSISTANCE",
+          "SUB_MISSION_HORS_ZONE",
+          "SUB_MISSION_EN_COURS",
+          "SUB_PASSAGE_PHOTOS",
+          "SUB_CONSTAT_DECLARATION",
+          "SUB_CARTE_GRISE",
+          "SUB_PV_POLICE",
+          "SUB_FACTURE_ACHAT_VEHICULE",
+          "SUB_ATTESTATION_CONTRAT",
+          "SUB_PHOTOS_SINISTRE",
+          "SUB_DEVIS_INITIAL",
+          "SUB_DEVIS_ADDITIF",
+          "SUB_DEVIS_MODIFICATIF",
+          "SUB_ACCORD_REP",
+          "SUB_ACCORD_PUBLIE",
+          "SUB_FACTURE_FINALE",
+          "SUB_FACTURE_PIECES_ORIGINE",
+          "SUB_FACTURE_RACHAT_VETUSTE",
+          "SUB_FICHE_FIN_TRAVAUX",
+          "SUB_FACTURE_ADDITIVE",
+          "SUB_DEMANDE_FORFAIT",
+          "SUB_QUITTANCE_HIFAD_SIGNEE",
+          "SUB_RAPPORT_EVALUATION_SIGNE",
+          "SUB_LETTRE_IRREVOCABLE_EPAVE",
+          "SUB_QUITTANCE_DEMANDEE",
+          "SUB_DESIGNATION_2EME_EXPERT",
+          "SUB_RAPPORT_PRELIMINAIRE_CONFRERE",
+          "SUB_COSIGNATURE_RAPPORT",
+          "SUB_ARBITRAGE_VALEUR_VENALE",
+          "SUB_DEMANDE_PUBLICATION_RAPPORT",
+          "SUB_ANOMALIE_PORTAIL_GED",
+          "SUB_TRANSMISSION_RAPPORT_JUDICIAIRE",
+          "SUB_CLOTURE_REOUVERTURE",
+          "SUB_VALIDATION_RAPPORT",
+          "SUB_OUBLI_RECTIFICATION_RAPPORT",
+          "SUB_CHANGEMENT_GARANTIE_PROCEDURE",
+          "SUB_RECTIFICATION_FACTURE",
+          "SUB_ESCALADE_DIRECTION_ASSUREUR",
+          "SUB_RECLAMATION_ASSURE_DELAI",
+          "SUB_CONTESTATION_TECHNIQUE",
+          "SUB_RELANCE_SIMPLE",
+          "SUB_RELANCE_MULTIPLE",
+          "SUB_ASSURE_INJOIGNABLE_REPORT",
+          "SUB_ANNULATION_DESISTEMENT",
+          "SUB_ATTENTE_PIECES",
+          "SUB_ETAT_INSTANCES_EXCEL",
+          "SUB_RELANCE_LOT_ACCORD_RAPPORT",
+          "SUB_EVALUATION_PERFORMANCE_KPI",
+          "SUB_ENQUETE_ANTIFRAUDE",
+          "SUB_DETAIL_REGLEMENTS_VIREMENTS",
+          "SUB_REGULARISATION_HONORAIRES",
+          "SUB_FACTURE_FOURNISSEUR_OUTIL",
+          "SUB_COMPTA_INTERNE",
+          "SUB_BOUNCE_ADRESSE_INVALIDE",
+          "SUB_BOUNCE_BOITE_PLEINE",
+          "SUB_BOUNCE_BLOCAGE_SERVEUR",
+          "SUB_ERREUR_DESTINATAIRE_COMPAGNIE",
+          "SUB_REPONSE_A_REBOND",
+          "SUB_BOUNCE_DELAY",
+          "SUB_ORPHELIN_SANS_TEXTE",
+          "SUB_PJ_GENERIQUE_OPAQUE",
+          "SUB_ACCUSE_RECEPTION_AMBIGU",
+          "SUB_REQ_TRIBUNAL",
+          "SUB_CONTENTIEUX",
+          "SUB_ARCHIVES_JUDICIAIRES",
+          "SUB_VALEUR_VENALE",
+          "SUB_ARRET_VALEURS",
+          "SUB_DECISION_EPAVE",
+          "SUB_OTP",
+          "SUB_OMEGAFLOW",
+          "SUB_ARDEX_AUTO",
+          "SUB_AUTRES_PORTAILS",
+          "SUB_OOO",
+          "SUB_TICKETING",
+          "SUB_AUTO_AUTRE",
+          "SUB_CC_INFO",
+          "SUB_CONFIRMATION",
+          "SUB_INFO_GENERALE",
+          "SUB_COORDINATION_INTERNE",
+          "SUB_TRANSFERT_INTERNE",
+          "SUB_COMMERCIALE"
+        ]
+      }
+    },
+    "intent_ids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "enum": [
+          "REQUEST_EXPERTISE",
+          "REQUEST_VALIDATION",
+          "TRANSMIT_DOCUMENT",
+          "REQUEST_DOCUMENT",
+          "REQUEST_PUBLICATION",
+          "REQUEST_CORRECTION",
+          "REQUEST_STATUS",
+          "REMINDER",
+          "COMPLAINT",
+          "CANCEL",
+          "CONFIRMATION",
+          "INFORMATION",
+          "DELIVERY_FAILURE",
+          "SECURITY_NOTIFICATION",
+          "UNKNOWN"
+        ]
+      }
+    },
+    "flags": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "enum": [
+          "ESCALADE_DIRECTION",
+          "MULTI_RELANCE",
+          "DEADLINE_EXPLICIT",
+          "PORTAL_ANOMALY",
+          "SECURITY_INCIDENT",
+          "SENSITIVE_CONTENT",
+          "MULTI_DOSSIER",
+          "POSSIBLE_OUT_OF_ZONE",
+          "DELIVERY_INCIDENT"
+        ]
+      }
+    },
+    "business_action_required": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "email_summary_fr": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+    },
+    "business_references": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "value",
+          "source"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "BROKER_REFERENCE",
+              "CLAIM_REFERENCE",
+              "JUDICIAL_REFERENCE",
+              "POLICY_REFERENCE",
+              "REGISTRATION",
+              "VIN",
+              "DOSSIER_REFERENCE",
+              "QUOTE_NUMBER",
+              "INVOICE_NUMBER",
+              "OTHER"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "source": {
+            "enum": [
+              "SUBJECT",
+              "CURRENT_BODY",
+              "QUOTED_HISTORY",
+              "ATTACHMENT_METADATA"
+            ]
+          }
+        }
+      }
+    },
+    "urgency_facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "deadline_today_or_past",
+        "deadline_text",
+        "vehicle_immobilised",
+        "escalation_or_complaint",
+        "legal_or_judicial",
+        "signal_only_in_quoted_history"
+      ],
+      "properties": {
+        "deadline_today_or_past": {
+          "type": "object",
+          "description": "Échéance aujourd'hui ou dépassée, d'après le texte actuel",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "evidence_ids"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^E[0-9]+$"
+              }
+            }
+          }
+        },
+        "deadline_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 120
+        },
+        "vehicle_immobilised": {
+          "type": "object",
+          "description": "Véhicule immobilisé, d'après le texte actuel",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "evidence_ids"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^E[0-9]+$"
+              }
+            }
+          }
+        },
+        "escalation_or_complaint": {
+          "type": "object",
+          "description": "Réclamation formelle ou escalade, d'après le texte actuel",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "evidence_ids"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^E[0-9]+$"
+              }
+            }
+          }
+        },
+        "legal_or_judicial": {
+          "type": "object",
+          "description": "Demande judiciaire ou contentieux actif, d'après le texte actuel",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "evidence_ids"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^E[0-9]+$"
+              }
+            }
+          }
+        },
+        "signal_only_in_quoted_history": {
+          "type": "boolean"
+        }
+      }
+    },
+    "reminder_signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "is_reminder",
+        "reminder_count_stated"
+      ],
+      "properties": {
+        "is_reminder": {
+          "type": "object",
+          "description": "Le texte actuel est une relance",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "evidence_ids"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^E[0-9]+$"
+              }
+            }
+          }
+        },
+        "reminder_count_stated": {
+          "type": "object",
+          "description": "Nombre de relances écrit",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "evidence_ids"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^E[0-9]+$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "request_identifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "current = demande visée par le texte actuel ; superseded = déclarée remplacée ou annulée par le texte actuel ; related_historical = présente seulement dans l'historique cité. Jamais suffisants pour regrouper des demandes.",
+      "required": [
+        "current",
+        "superseded",
+        "related_historical"
+      ],
+      "properties": {
+        "current": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "superseded": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "related_historical": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        }
+      }
+    },
+    "attachments": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "document_type_candidate",
+          "basis"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "document_type_candidate": {
+            "enum": [
+              "DOC_CONSTAT",
+              "DOC_DECLARATION",
+              "DOC_CARTE_GRISE",
+              "DOC_PV",
+              "DOC_CONTRAT",
+              "DOC_PERMIS",
+              "DOC_DEVIS",
+              "DOC_DEVIS_ADDITIF",
+              "DOC_FACTURE",
+              "DOC_FFT",
+              "DOC_RAPPORT",
+              "DOC_PEC",
+              "DOC_QUITTANCE",
+              "DOC_LETTRE_IRREVOCABLE",
+              "DOC_PHOTOS",
+              "DOC_EXCEL",
+              "DOC_COMPTABILITE",
+              "DOC_AUTRE",
+              "DOC_INCONNU"
+            ]
+          },
+          "basis": {
+            "enum": [
+              "FILENAME_ONLY",
+              "EMAIL_TEXT"
+            ]
+          }
+        }
+      }
+    },
+    "attachment_mentioned_but_missing": {
+      "type": "object",
+      "description": "Le texte annonce une pièce jointe absente",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "evidence_ids"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^E[0-9]+$"
+          }
+        }
+      }
+    },
+    "document_content_analyzed": {
+      "const": false
+    },
+    "document_analysis_needed": {
+      "type": "object",
+      "description": "La lecture du document semble nécessaire",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "evidence_ids"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^E[0-9]+$"
+          }
+        }
+      }
+    },
+    "requires_review": {
+      "type": "boolean"
+    },
+    "review_reasons": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "enum": [
+          "AMBIGUOUS_REQUEST",
+          "MULTIPLE_REQUESTS",
+          "MULTIPLE_DOSSIERS",
+          "MISSING_CONTEXT",
+          "MISSING_ATTACHMENT",
+          "CONFLICTING_INFORMATION",
+          "SUSPECTED_INSTRUCTION_IN_EMAIL",
+          "AUTHENTICATION_CONTENT",
+          "ATTACHMENT_CONTENT_NEEDED",
+          "UNCERTAIN_CATEGORY",
+          "OTHER"
+        ]
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_id",
+          "source",
+          "quote"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "pattern": "^E[0-9]+$"
+          },
+          "source": {
+            "enum": [
+              "SUBJECT",
+              "CURRENT_BODY",
+              "QUOTED_HISTORY",
+              "ATTACHMENT_METADATA",
+              "DOCUMENT_CONTENT"
+            ]
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "message_ref",
+    "primary_category_id",
+    "category_ids",
+    "subcategory_ids",
+    "intent_ids",
+    "flags",
+    "business_action_required",
+    "email_summary_fr",
+    "business_references",
+    "urgency_facts",
+    "reminder_signals",
+    "request_identifiers",
+    "attachments",
+    "attachment_mentioned_but_missing",
+    "document_content_analyzed",
+    "document_analysis_needed",
+    "requires_review",
+    "review_reasons",
+    "evidence"
+  ]
+}

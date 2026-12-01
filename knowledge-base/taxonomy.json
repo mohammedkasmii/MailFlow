@@ -1,0 +1,1706 @@
+{
+  "metadata": {
+    "schema_version": "1.1.3-draft.1",
+    "project": "MailFlow V1",
+    "resource": "taxonomy",
+    "validation_status": "PENDING_HUMAN_VALIDATION",
+    "production_enabled": false,
+    "source_basis": [
+      "J1",
+      "A1",
+      "A2",
+      "A3",
+      "INT-20261130",
+      "STUDIO-20261130"
+    ],
+    "language": "fr",
+    "as_of": "2026-11-30",
+    "note": "Identifiants stables; catégories multiples indépendantes des intentions. Compatibilités indicatives, jamais exclusives.",
+    "legacy_mapping_note": "Correspondances indicatives; reclasser selon contenu, jamais appliquer toutes cibles automatiquement.",
+    "revision_history": [
+      {
+        "version": "1.0.0-draft.1",
+        "as_of": "2026-11-27",
+        "note": "Version précédente (Phase 4.0 antérieure)."
+      },
+      {
+        "version": "1.1.0-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Entretien référente 30/11 : vues métier prioritaires (Devis, Arrêts de valeur, Accords irrévocables) rattachées aux IDs existants; importance métier séparée de l'urgence; dimensions résumé/document/relances/tri; correspondance indicative taxonomie expérimentale Studio. Aucun ID créé, renommé ou supprimé."
+      },
+      {
+        "version": "1.1.1-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.2 : corrections de la revue Codex (constats 2, 3, 4) — besoin confirmé séparé de la solution proposée; regroupement des relances durci, désactivé, sans effet sur les compteurs ni sur la priorité; faits→priorité requalifié en principe proposé non validé."
+      },
+      {
+        "version": "1.1.2-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.2.1 : dimensions.reminder_group exige l'identité d'instance de demande; alignement de version."
+      },
+      {
+        "version": "1.1.3-draft.1",
+        "as_of": "2026-11-30",
+        "note": "Phase 4.3.1 : alignement de version uniquement; contenu inchangé."
+      }
+    ],
+    "provenance_vocabulary": "Voir taxonomy.json metadata.provenance_values",
+    "provenance_values": {
+      "EMPLOYEE_CONFIRMED": "Énoncé explicitement par la référente messagerie (entretien du 30/11/2026). Ne vaut pas approbation de la direction.",
+      "OWNER_CONFIRMED": "Confirmé par le propriétaire / la direction de l'agence.",
+      "OBSERVED_IN_MAILBOX_AUDIT": "Observation rapportée par les audits Gemini (A1–A3, J1–J5); non reproduite par API.",
+      "MEASURED_EXPERIMENT": "Mesuré par un harnais reproductible (benchmarks Phase 1–3.1).",
+      "MANUALLY_OBSERVED_EXPERIMENT": "Observé manuellement dans une interface (ex. Workspace Studio 30/11); pas de harnais ni de journaux exportés complets.",
+      "DEVELOPER_OBSERVED_CONFIGURATION": "Configuration constatée par le développeur dans une console Google; non revérifiée dans cette phase.",
+      "EXTERNAL_REVIEW": "Recommandation d'une revue d'architecture indépendante; non vérifiée.",
+      "PROPOSED": "Proposition de conception à valider."
+    },
+    "validation_values": [
+      "PENDING_VALIDATION",
+      "EMPLOYEE_VALIDATED",
+      "OWNER_APPROVED"
+    ]
+  },
+  "categories": [
+    {
+      "id": "CAT_MISSION_EXPERTISE",
+      "name_fr": "Demande d'expertise et prise en charge",
+      "definition": "Ouverture ou affectation d'une nouvelle mission d'expertise avant ou après réparation, incluant les prises en charge (PEC) d'assistance.",
+      "subcategories": [
+        {
+          "id": "SUB_MISSION_AVANT_REP",
+          "name_fr": "Demande d'expertise avant réparation",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_MISSION_APRES_REP",
+          "name_fr": "Demande d'expertise après réparation / photos fin de travaux",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_PEC_ASSISTANCE",
+          "name_fr": "Prise en charge assistance (PEC)",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_MISSION_HORS_ZONE",
+          "name_fr": "Mission potentiellement hors zone d'affectation",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_MISSION_EN_COURS",
+          "name_fr": "Expertise en cours de réparation",
+          "basis": "REPORTED_OBSERVATION",
+          "source_refs": [
+            {
+              "source_id": "A1",
+              "pages": "3–7"
+            }
+          ]
+        },
+        {
+          "id": "SUB_PASSAGE_PHOTOS",
+          "name_fr": "Passage / prise ou reprise de photos",
+          "basis": "REPORTED_OBSERVATION",
+          "source_refs": [
+            {
+              "source_id": "A1",
+              "pages": "3–7"
+            }
+          ]
+        }
+      ],
+      "inclusion_criteria": [
+        "Demande explicite d'expertiser un véhicule avant ou après réparation.",
+        "Transmission d'une prise en charge (PEC) avec coordonnées assuré et localisation.",
+        "Invitation d'un garage ou d'une agence à prendre les photos après réparation ou pièces sous réserve."
+      ],
+      "exclusion_criteria": [
+        "Envoi isolé d'un devis ou d'une facture sans demande de passage terrain (voir CAT_DEVIS ou CAT_FACTURE).",
+        "Simple fil conservant un ancien objet 'DEMANDE D'EXPERTISE' alors que le nouveau message concerne une facture ou une relance."
+      ],
+      "compatible_categories": [
+        "CAT_DOCS_BASE",
+        "CAT_FACTURE",
+        "CAT_RELANCE_SUIVI"
+      ],
+      "frequently_confused_with": [
+        "CAT_DEVIS",
+        "CAT_FACTURE",
+        "CAT_RELANCE_SUIVI"
+      ],
+      "anonymized_examples": [
+        {
+          "example": "Objet: DEMANDE D'EXPERTISE [ASSURE] [IMMAT] SIN N [SINISTRE] | Corps: Prière d'expertiser le véhicule cité en objet. Contact: [TEL].",
+          "basis": "OBSERVED"
+        },
+        {
+          "example": "Objet: Référence dossier : [REF] | Corps: Merci de trouver ci-joint la prise en charge. | PJ: PEC.pdf",
+          "basis": "OBSERVED"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J1",
+          "entry_id": "CAT_MISSION_EXPERTISE"
+        }
+      ],
+      "basis_type": "REPORTED_OBSERVATION",
+      "kind": "BUSINESS",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Demande d'expertise et prise en charge"
+    },
+    {
+      "id": "CAT_DOCS_BASE",
+      "name_fr": "Documents de base et pièces justificatives",
+      "definition": "Transmission de pièces administratives ou justificatives nécessaires à l'instruction du dossier hors devis et factures de réparation.",
+      "subcategories": [
+        {
+          "id": "SUB_CONSTAT_DECLARATION",
+          "name_fr": "Constat amiable ou déclaration de sinistre",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_CARTE_GRISE",
+          "name_fr": "Carte grise",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_PV_POLICE",
+          "name_fr": "Procès-verbal (PV) ou récépissé",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_FACTURE_ACHAT_VEHICULE",
+          "name_fr": "Facture d'achat du véhicule (pour valeur vénale)",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_ATTESTATION_CONTRAT",
+          "name_fr": "Contrat d'assurance, attestation, permis ou déclaration sur l'honneur",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_PHOTOS_SINISTRE",
+          "name_fr": "Photos du véhicule ou du sinistre",
+          "basis": "OBSERVED"
+        }
+      ],
+      "inclusion_criteria": [
+        "Envoi de constat, PV, carte grise, contrat, permis, attestation, facture d'achat du véhicule ou photos demandées.",
+        "Réponse explicite à une demande de documents de base du cabinet."
+      ],
+      "exclusion_criteria": [
+        "Facture de réparation ou d'achat de pièces détachées de réparation (voir CAT_FACTURE).",
+        "Devis de réparation (voir CAT_DEVIS)."
+      ],
+      "compatible_categories": [
+        "CAT_MISSION_EXPERTISE",
+        "CAT_DEVIS",
+        "CAT_CONTRADICTOIRE_ARBITRAGE"
+      ],
+      "frequently_confused_with": [
+        "CAT_FACTURE",
+        "CAT_A_QUALIFIER"
+      ],
+      "anonymized_examples": [
+        {
+          "example": "Objet: [ASSURE] | Corps: Veuillez trouver en pj les documents de base et numéro [TEL]. | PJ: CART GRISE.pdf, CONSTAT.pdf, CONTART.pdf",
+          "basis": "OBSERVED"
+        },
+        {
+          "example": "Objet: RE: [ASSURE] [IMMAT] | Corps: Ci-joint le document demandé. | PJ: CARTE GRISE [PRENOM].jpg",
+          "basis": "OBSERVED"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J1",
+          "entry_id": "CAT_DOCS_BASE"
+        }
+      ],
+      "basis_type": "REPORTED_OBSERVATION",
+      "kind": "BUSINESS",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Documents de base et pièces justificatives"
+    },
+    {
+      "id": "CAT_DEVIS",
+      "name_fr": "Devis de réparation et demande d'accord",
+      "definition": "Transmission d'un devis initial, modificatif ou additif, ou demande d'accord sur devis.",
+      "subcategories": [
+        {
+          "id": "SUB_DEVIS_INITIAL",
+          "name_fr": "Devis initial de réparation",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_DEVIS_ADDITIF",
+          "name_fr": "Devis additif / complémentaire après démontage",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_DEVIS_MODIFICATIF",
+          "name_fr": "Devis modificatif ou de remplacement",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_ACCORD_REP",
+          "name_fr": "Demande / transmission accord réparation",
+          "basis": "REPORTED_OBSERVATION",
+          "source_refs": [
+            {
+              "source_id": "A1",
+              "pages": "3–7"
+            }
+          ]
+        },
+        {
+          "id": "SUB_ACCORD_PUBLIE",
+          "name_fr": "Accord publié ou contesté",
+          "basis": "REPORTED_OBSERVATION",
+          "source_refs": [
+            {
+              "source_id": "A1",
+              "pages": "3–7"
+            }
+          ]
+        }
+      ],
+      "inclusion_criteria": [
+        "Nouveau message transmettant un devis (initial, additif, modificatif) ou demandant un accord/validation de devis.",
+        "Mention explicite d'un montant de devis ou de pièces complémentaires à valider."
+      ],
+      "exclusion_criteria": [
+        "Message d'un fil contenant 'Devis' dans un ancien objet alors que le nouveau message transmet la facture finale (voir CAT_FACTURE).",
+        "Une relance sans nouveau devis garde CAT_DEVIS si le devis est l’objet actuel, avec intention RELANCE."
+      ],
+      "compatible_categories": [
+        "CAT_DOCS_BASE",
+        "CAT_RELANCE_SUIVI"
+      ],
+      "frequently_confused_with": [
+        "CAT_FACTURE",
+        "CAT_RELANCE_SUIVI",
+        "CAT_A_QUALIFIER"
+      ],
+      "anonymized_examples": [
+        {
+          "example": "Objet: DEVIS ADDITIF [IMMAT] [ASSURE] | Corps: Veuillez trouver ci-joint le devis additif... jupe arrière nécessite réparation.",
+          "basis": "OBSERVED"
+        },
+        {
+          "example": "Objet: TR: CamScanner [DATE].pdf | Corps: Veuillez trouver ci-joint le devis de réparation de [ASSURE] immat [IMMAT].",
+          "basis": "OBSERVED"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J1",
+          "entry_id": "CAT_DEVIS"
+        }
+      ],
+      "basis_type": "REPORTED_OBSERVATION",
+      "kind": "BUSINESS",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Devis de réparation et demande d'accord"
+    },
+    {
+      "id": "CAT_FACTURE",
+      "name_fr": "Facture de réparation et pièces de clôture",
+      "definition": "Transmission d'une facture finale de réparation, d'une facture d'achat de pièces d'origine, d'une facture de rachat de vétusté ou d'une fiche fin de travaux (FFT).",
+      "subcategories": [
+        {
+          "id": "SUB_FACTURE_FINALE",
+          "name_fr": "Facture finale de réparation",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_FACTURE_PIECES_ORIGINE",
+          "name_fr": "Facture d'achat de pièces d'origine",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_FACTURE_RACHAT_VETUSTE",
+          "name_fr": "Facture concernant le rachat de vétusté / franchise",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_FICHE_FIN_TRAVAUX",
+          "name_fr": "Fiche fin de travaux (FFT)",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_FACTURE_ADDITIVE",
+          "name_fr": "Facture additive",
+          "basis": "REPORTED_OBSERVATION",
+          "source_refs": [
+            {
+              "source_id": "A1",
+              "pages": "3–7"
+            }
+          ]
+        }
+      ],
+      "inclusion_criteria": [
+        "Envoi d'une ou plusieurs factures de réparation, factures additives ou factures de pièces détachées.",
+        "Envoi ou demande urgente de signature de Fiche Fin de Travaux (FFT)."
+      ],
+      "exclusion_criteria": [
+        "Facture d'achat du véhicule neuf/occasion destinée au calcul de valeur vénale (voir CAT_DOCS_BASE).",
+        "Facture fournisseur d'abonnement logiciel ou note d'honoraires du cabinet (voir CAT_COMPTA_HONORAIRES)."
+      ],
+      "compatible_categories": [
+        "CAT_MISSION_EXPERTISE",
+        "CAT_RAPPORT_PUBLICATION",
+        "CAT_FORFAIT_QUITTANCE"
+      ],
+      "frequently_confused_with": [
+        "CAT_DOCS_BASE",
+        "CAT_DEVIS",
+        "CAT_COMPTA_HONORAIRES"
+      ],
+      "anonymized_examples": [
+        {
+          "example": "Objet: [ASSURE] [IMMAT] | Corps: Ci-joint la facture finale.",
+          "basis": "OBSERVED"
+        },
+        {
+          "example": "Objet: FFT / [ASSURE] // [MARQUE] [IMMAT] | Corps: BR",
+          "basis": "OBSERVED"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J1",
+          "entry_id": "CAT_FACTURE"
+        }
+      ],
+      "basis_type": "REPORTED_OBSERVATION",
+      "kind": "BUSINESS",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Facture de réparation et pièces de clôture"
+    },
+    {
+      "id": "CAT_FORFAIT_QUITTANCE",
+      "name_fr": "Forfait, quittance et accord irrévocable",
+      "definition": "Demandes ou retours signés liés aux procédures forfaitaires et rapides (HIFAD, Amane Auto Express, forfait classique) ainsi qu'aux lettres irrévocables / décisions épave. Pour les décisions épave, utiliser également CAT_REFORME_ECONOMIQUE si pertinent.",
+      "subcategories": [
+        {
+          "id": "SUB_DEMANDE_FORFAIT",
+          "name_fr": "Demande d'offre forfaitaire / HIFAD Express",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_QUITTANCE_HIFAD_SIGNEE",
+          "name_fr": "Retour de quittance HIFAD ou A.A. Express signée",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_RAPPORT_EVALUATION_SIGNE",
+          "name_fr": "Retour de rapport d'évaluation / accord forfaitaire signé",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_LETTRE_IRREVOCABLE_EPAVE",
+          "name_fr": "Lettre irrévocable légalisée ou décision sur épave",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_QUITTANCE_DEMANDEE",
+          "name_fr": "Demande d’émission de quittance",
+          "basis": "REPORTED_OBSERVATION",
+          "source_refs": [
+            {
+              "source_id": "A1",
+              "pages": "3–7"
+            }
+          ]
+        }
+      ],
+      "inclusion_criteria": [
+        "Demande de proposition forfaitaire ou de bascule en procédure HIFAD Express.",
+        "Retour de quittance HIFAD, rapport Amane Auto Express, forfait signé ou lettre irrévocable cachetée/légalisée.",
+        "Décision de l'assuré de garder ou céder l'épave."
+      ],
+      "exclusion_criteria": [
+        "Simple accusé de réception sans document signé retourné."
+      ],
+      "compatible_categories": [
+        "CAT_RELANCE_SUIVI",
+        "CAT_RAPPORT_PUBLICATION"
+      ],
+      "frequently_confused_with": [
+        "CAT_RAPPORT_PUBLICATION",
+        "CAT_A_QUALIFIER"
+      ],
+      "anonymized_examples": [
+        {
+          "example": "Objet: TR: [ASSURE] // [MARQUE] [IMMAT] | Corps: Nous vous remettons ci-joint en retour la quittance Hifad signé par l'assuré.",
+          "basis": "OBSERVED"
+        },
+        {
+          "example": "Objet: [ASSURE] | Corps: Copie de la lettre irrévocable dûment cachetée et légalisée par notre assuré.",
+          "basis": "OBSERVED"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J1",
+          "entry_id": "CAT_FORFAIT_QUITTANCE"
+        }
+      ],
+      "basis_type": "REPORTED_OBSERVATION",
+      "kind": "BUSINESS",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Forfait, quittance et accord irrévocable"
+    },
+    {
+      "id": "CAT_CONTRADICTOIRE_ARBITRAGE",
+      "name_fr": "Expertise contradictoire, collégiale et arbitrage",
+      "definition": "Échanges impliquant un deuxième expert, une expertise collégiale, un expert arbitre ou un calcul/contrôle de valeur vénale contradictoire.",
+      "subcategories": [
+        {
+          "id": "SUB_DESIGNATION_2EME_EXPERT",
+          "name_fr": "Désignation 2e expert / expertise collégiale",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_RAPPORT_PRELIMINAIRE_CONFRERE",
+          "name_fr": "Transmission rapport préliminaire ou proposition confrère",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_COSIGNATURE_RAPPORT",
+          "name_fr": "Échange pour cosignature ou pièces réclamées par confrère",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_ARBITRAGE_VALEUR_VENALE",
+          "name_fr": "Arbitrage et mode de calcul de la valeur vénale",
+          "basis": "OBSERVED"
+        }
+      ],
+      "inclusion_criteria": [
+        "Désignation d’un deuxième expert ou arbitre; ne pas déduire une obligation du montant seul.",
+        "Échanges entre cabinets d'expertise (propositions, rapports préliminaires cosignés, rapports arbitraux, modes de calcul VV)."
+      ],
+      "exclusion_criteria": [
+        "Expertise unilatérale simple sans confrère ni arbitre."
+      ],
+      "compatible_categories": [
+        "CAT_DOCS_BASE",
+        "CAT_RELANCE_SUIVI",
+        "CAT_RECLAMATION_ESCALADE"
+      ],
+      "frequently_confused_with": [
+        "CAT_RAPPORT_PUBLICATION",
+        "CAT_DEVIS"
+      ],
+      "anonymized_examples": [
+        {
+          "example": "Objet: Re: Expertise Collégiale - [REF]/[IMMAT] | Corps: Ci joint notre proposition ainsi que le rapport préliminaire cosigné.",
+          "basis": "OBSERVED"
+        },
+        {
+          "example": "Objet: Re: Avis des dommages supérieurs à 20.000 DH | Corps: Veuillez trouver ci-joint le mode de calcul de la valeur vénale. | PJ: MODE DE CALCULE.xlsx",
+          "basis": "OBSERVED"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J1",
+          "entry_id": "CAT_CONTRADICTOIRE_ARBITRAGE"
+        }
+      ],
+      "basis_type": "REPORTED_OBSERVATION",
+      "kind": "BUSINESS",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Expertise contradictoire, collégiale et arbitrage"
+    },
+    {
+      "id": "CAT_RAPPORT_PUBLICATION",
+      "name_fr": "Rapport d'expertise et publication portail",
+      "definition": "Demande de publication, republication ou remise d'un rapport d'expertise (ou avis de dommage), ainsi que signalement d'absence de visibilité sur un portail assureur (ARDEX, Omega, GED).",
+      "subcategories": [
+        {
+          "id": "SUB_DEMANDE_PUBLICATION_RAPPORT",
+          "name_fr": "Demande d'édition ou publication de rapport",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_ANOMALIE_PORTAIL_GED",
+          "name_fr": "Anomalie de publication / dossier invisible sur ARDEX ou Omega",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_TRANSMISSION_RAPPORT_JUDICIAIRE",
+          "name_fr": "Remise d'original de rapport pour procédure judiciaire",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_CLOTURE_REOUVERTURE",
+          "name_fr": "Clôture / réouverture de mission",
+          "basis": "REPORTED_OBSERVATION",
+          "source_refs": [
+            {
+              "source_id": "A1",
+              "pages": "3–7"
+            }
+          ]
+        },
+        {
+          "id": "SUB_VALIDATION_RAPPORT",
+          "name_fr": "Validation du rapport",
+          "basis": "REPORTED_OBSERVATION",
+          "source_refs": [
+            {
+              "source_id": "A1",
+              "pages": "3–7"
+            }
+          ]
+        }
+      ],
+      "inclusion_criteria": [
+        "Demande d'activer, publier, republier ou éditer un rapport d'expertise ou un avis de dommage.",
+        "Signalement qu'un rapport déclaré publié n'apparaît pas sur ARDEX ou Omega.",
+        "Demande de remise d'original du rapport pour procédure judiciaire."
+      ],
+      "exclusion_criteria": [
+        "Rapport Excel consolidé multi-dossiers demandé par un siège (voir CAT_REPORTING_PILOTAGE).",
+        "Un rapport incomplet peut coexister avec CAT_RECTIFICATION_GARANTIE."
+      ],
+      "compatible_categories": [
+        "CAT_FACTURE",
+        "CAT_RELANCE_SUIVI",
+        "CAT_RECTIFICATION_GARANTIE"
+      ],
+      "frequently_confused_with": [
+        "CAT_RECTIFICATION_GARANTIE",
+        "CAT_REPORTING_PILOTAGE"
+      ],
+      "anonymized_examples": [
+        {
+          "example": "Objet: RE: [REF] [ASSURE] | Corps: Le rapport n'a pas encore été publié.",
+          "basis": "OBSERVED"
+        },
+        {
+          "example": "Objet: Fwd: [ASSURE] [IMMAT] | Corps: L'avis de dommage n'a toujours pas été publié, ce qui bloque la désignation du 2e expert.",
+          "basis": "OBSERVED"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J1",
+          "entry_id": "CAT_RAPPORT_PUBLICATION"
+        }
+      ],
+      "basis_type": "REPORTED_OBSERVATION",
+      "kind": "BUSINESS",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Rapport d'expertise et publication portail"
+    },
+    {
+      "id": "CAT_RECTIFICATION_GARANTIE",
+      "name_fr": "Rectification, oubli et changement de garantie",
+      "definition": "Signalement d'une omission ou d'une erreur dans un rapport/devis/facture ou instruction de modification de garantie ou de procédure (RC vers DC/DTA, réforme vers normale).",
+      "subcategories": [
+        {
+          "id": "SUB_OUBLI_RECTIFICATION_RAPPORT",
+          "name_fr": "Oubli de facture ou demande de rapport additif / rectification",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_CHANGEMENT_GARANTIE_PROCEDURE",
+          "name_fr": "Changement de garantie (RC/DC/DTA) ou de procédure",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_RECTIFICATION_FACTURE",
+          "name_fr": "Demande de rectification de facture de réparation",
+          "basis": "OBSERVED"
+        }
+      ],
+      "inclusion_criteria": [
+        "Mention d'un oubli dans le rapport, d'un devis additif non inclus ou d'une annulation de règlement/rapport pour correction.",
+        "Instruction explicite de traiter le dossier sous une autre garantie (ex. Dommage Collision ou DTA au lieu de RC) ou procédure."
+      ],
+      "exclusion_criteria": [
+        "Contestation pure de l'appréciation technique de l'expert par l'assuré (voir CAT_RECLAMATION_ESCALADE)."
+      ],
+      "compatible_categories": [
+        "CAT_RAPPORT_PUBLICATION",
+        "CAT_RELANCE_SUIVI",
+        "CAT_RECLAMATION_ESCALADE"
+      ],
+      "frequently_confused_with": [
+        "CAT_RAPPORT_PUBLICATION",
+        "CAT_RECLAMATION_ESCALADE"
+      ],
+      "anonymized_examples": [
+        {
+          "example": "Objet: [ASSURE] [IMMAT] | Corps: Vous avez oublié d'ajouter le montant de la facture (1 460,00 DH)... dans votre rapport.",
+          "basis": "OBSERVED"
+        },
+        {
+          "example": "Objet: TR: urgent RE: facture [ASSURE] | Corps: Traiter le dossier dans le cadre de la garantie DOMMAGE COLLISION et non en RC.",
+          "basis": "OBSERVED"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J1",
+          "entry_id": "CAT_RECTIFICATION_GARANTIE"
+        }
+      ],
+      "basis_type": "REPORTED_OBSERVATION",
+      "kind": "BUSINESS",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Rectification, oubli et changement de garantie"
+    },
+    {
+      "id": "CAT_RECLAMATION_ESCALADE",
+      "name_fr": "Réclamation client, contestation et escalade",
+      "definition": "Réclamation formelle d'un assuré ou d'un intermédiaire, contestation technique d'un chiffrage/décision, ou escalade hiérarchique impliquant une direction compagnie ou une entité réclamations.",
+      "subcategories": [
+        {
+          "id": "SUB_ESCALADE_DIRECTION_ASSUREUR",
+          "name_fr": "Escalade vers direction sinistres ou gestion prestataires",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_RECLAMATION_ASSURE_DELAI",
+          "name_fr": "Réclamation assuré pour retard ou absence de retour",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_CONTESTATION_TECHNIQUE",
+          "name_fr": "Contestation technique (réparation vs remplacement, pièce annulée)",
+          "basis": "OBSERVED"
+        }
+      ],
+      "inclusion_criteria": [
+        "Présence d'une entité réclamations ou d'un directeur/responsable siège interpellant le cabinet sur un retard ou un blocage.",
+        "Mention explicite d'une réclamation assuré, d'un mécontentement ou d'un refus de proposition technique."
+      ],
+      "exclusion_criteria": [
+        "Relance courtoise isolée sans plainte, contestation ni escalade hiérarchique (voir CAT_RELANCE_SUIVI)."
+      ],
+      "compatible_categories": [
+        "CAT_RELANCE_SUIVI",
+        "CAT_RECTIFICATION_GARANTIE",
+        "CAT_CONTRADICTOIRE_ARBITRAGE"
+      ],
+      "frequently_confused_with": [
+        "CAT_RELANCE_SUIVI",
+        "CAT_RECTIFICATION_GARANTIE"
+      ],
+      "anonymized_examples": [
+        {
+          "example": "Objet: TR: [SINISTRE] | Corps: Directeur sinistres [COMPAGNIE], merci d'intervenir d'urgence, le véhicule n'est toujours pas expertisé.",
+          "basis": "OBSERVED"
+        },
+        {
+          "example": "Objet: RE: [ASSURE] [IMMAT] | Corps: Notre assurée n'acceptant pas votre proposition actuelle, elle sollicite le remplacement des deux portes.",
+          "basis": "OBSERVED"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J1",
+          "entry_id": "CAT_RECLAMATION_ESCALADE"
+        }
+      ],
+      "basis_type": "REPORTED_OBSERVATION",
+      "kind": "BUSINESS",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Réclamation client, contestation et escalade"
+    },
+    {
+      "id": "CAT_RELANCE_SUIVI",
+      "name_fr": "Relance et suivi d'avancement de dossier",
+      "definition": "Demande d'état d'avancement, rappel simple ou répété, mise à jour logistique (coordonnées, disponibilité assuré, report RDV) ou annulation de mission.",
+      "subcategories": [
+        {
+          "id": "SUB_RELANCE_SIMPLE",
+          "name_fr": "Premier rappel ou demande de statut",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_RELANCE_MULTIPLE",
+          "name_fr": "Relances successives sans retour visible",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_ASSURE_INJOIGNABLE_REPORT",
+          "name_fr": "Suivi assuré injoignable / report RDV / déblocage pré-déclaration",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_ANNULATION_DESISTEMENT",
+          "name_fr": "Demande d'annulation de mission (EAD, désistement)",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_ATTENTE_PIECES",
+          "name_fr": "Attente / demande de pièces",
+          "basis": "REPORTED_OBSERVATION",
+          "source_refs": [
+            {
+              "source_id": "A1",
+              "pages": "3–7"
+            }
+          ]
+        }
+      ],
+      "inclusion_criteria": [
+        "Message court de type 'RAPPEL', 'Aimable rappel', 'Une réponse svp', 'merci de nous communiquer l'état d'avancement'.",
+        "Demande d'annulation de mission suite à désistement ou changement de procédure (ex. EAD).",
+        "Mise à jour d'un numéro de téléphone ou confirmation de disponibilité du véhicule."
+      ],
+      "exclusion_criteria": [
+        "Une réclamation explicite peut coexister avec une relance; ne pas forcer une catégorie unique.",
+        "Message apportant une pièce nouvelle majeure (devis, facture) qui devient la catégorie principale."
+      ],
+      "compatible_categories": [
+        "CAT_DEVIS",
+        "CAT_RAPPORT_PUBLICATION",
+        "CAT_RECTIFICATION_GARANTIE",
+        "CAT_RECLAMATION_ESCALADE"
+      ],
+      "frequently_confused_with": [
+        "CAT_RECLAMATION_ESCALADE",
+        "CAT_RAPPORT_PUBLICATION"
+      ],
+      "anonymized_examples": [
+        {
+          "example": "Objet: RE: [ASSURE] [IMMAT] | Corps: Le client a opté pour la procédure EAD merci d'annuler cette mission.",
+          "basis": "OBSERVED"
+        },
+        {
+          "example": "Objet: RE: Proposition forfaitaire [REF] | Corps: Bonjour, Rappel SVP pour la proposition.",
+          "basis": "OBSERVED"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J1",
+          "entry_id": "CAT_RELANCE_SUIVI"
+        }
+      ],
+      "basis_type": "REPORTED_OBSERVATION",
+      "kind": "BUSINESS",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Relance et suivi d'avancement de dossier"
+    },
+    {
+      "id": "CAT_REPORTING_PILOTAGE",
+      "name_fr": "Reporting compagnie, stock et pilotage qualité",
+      "definition": "Demandes consolidées multi-dossiers émanant des sièges compagnies ou courtiers (fichiers Excel d'instances, stock en cours, anti-fraude, bilans de délais/performance).",
+      "subcategories": [
+        {
+          "id": "SUB_ETAT_INSTANCES_EXCEL",
+          "name_fr": "État consolidé des dossiers en instance ou stock cabinet",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_RELANCE_LOT_ACCORD_RAPPORT",
+          "name_fr": "Fichier de relance en lot (accords/devis ou rapports non publiés)",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_EVALUATION_PERFORMANCE_KPI",
+          "name_fr": "Bilan de suivi de la performance et démarche qualité",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_ENQUETE_ANTIFRAUDE",
+          "name_fr": "Recensement des dossiers transmis à la cellule anti-fraude",
+          "basis": "OBSERVED"
+        }
+      ],
+      "inclusion_criteria": [
+        "Pièce jointe Excel (.xlsx/.xls) listant un portefeuille de sinistres avec demande de mise à jour de statuts ou de retour à échéance.",
+        "Communication qualité / KPI prestataire d'une compagnie."
+      ],
+      "exclusion_criteria": [
+        "Fichier Excel financier ou comptable (règlements, honoraires, balance générale : voir CAT_COMPTA_HONORAIRES).",
+        "Fichier Excel unitaire de calcul de valeur vénale d'un seul sinistre (voir CAT_CONTRADICTOIRE_ARBITRAGE)."
+      ],
+      "compatible_categories": [
+        "CAT_RELANCE_SUIVI"
+      ],
+      "frequently_confused_with": [
+        "CAT_COMPTA_HONORAIRES",
+        "CAT_RAPPORT_PUBLICATION"
+      ],
+      "anonymized_examples": [
+        {
+          "example": "Objet: Demande rapports | Corps: État d'avancement de chaque dossier relatif aux factures GED sans rapport ARDEX, retour au plus tard [DATE]. | PJ: ETAT [CABINET].xlsx",
+          "basis": "OBSERVED"
+        },
+        {
+          "example": "Objet: RE: Dispositif de suivi de la performance des prestataires | PJ: Délai des experts S1-2026.xlsx",
+          "basis": "OBSERVED"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J1",
+          "entry_id": "CAT_REPORTING_PILOTAGE"
+        }
+      ],
+      "basis_type": "REPORTED_OBSERVATION",
+      "kind": "BUSINESS",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Reporting compagnie, stock et pilotage qualité"
+    },
+    {
+      "id": "CAT_COMPTA_HONORAIRES",
+      "name_fr": "Comptabilité, règlements et notes d'honoraires",
+      "definition": "Flux administratifs et financiers du cabinet hors sinistres unitaires : détails de virements/règlements, rejets de notes d'honoraires, factures d'outils SaaS et comptabilité interne.",
+      "subcategories": [
+        {
+          "id": "SUB_DETAIL_REGLEMENTS_VIREMENTS",
+          "name_fr": "Détail mensuel ou trimestriel des règlements / virements",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_REGULARISATION_HONORAIRES",
+          "name_fr": "Régularisation / procédure de règlement des notes d'honoraires",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_FACTURE_FOURNISSEUR_OUTIL",
+          "name_fr": "Facture fournisseur / plateforme métier (ex. Omega)",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_COMPTA_INTERNE",
+          "name_fr": "Documents comptables internes (ex. balance générale)",
+          "basis": "OBSERVED"
+        }
+      ],
+      "inclusion_criteria": [
+        "Envoi d'un détail de virement/règlement mensuel ou trimestriel par la gestion prestataires.",
+        "Demande de régularisation de notes d'honoraires ou facture d'un prestataire du cabinet.",
+        "Fichier comptable interne (ex. balance générale)."
+      ],
+      "exclusion_criteria": [
+        "Facture de réparation automobile liée à un sinistre (voir CAT_FACTURE)."
+      ],
+      "compatible_categories": [],
+      "frequently_confused_with": [
+        "CAT_FACTURE",
+        "CAT_REPORTING_PILOTAGE"
+      ],
+      "anonymized_examples": [
+        {
+          "example": "Objet: Détail des règlements de mois 09-2026 | Corps: Fichier global relatif aux règlements, colonne N pour le montant réglé. | PJ: [CABINET].xlsx",
+          "basis": "OBSERVED"
+        },
+        {
+          "example": "Objet: Facture Omega- [REF] | Corps: Relevé d'activité Omega et facture correspondante.",
+          "basis": "OBSERVED"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J1",
+          "entry_id": "CAT_COMPTA_HONORAIRES"
+        }
+      ],
+      "basis_type": "REPORTED_OBSERVATION",
+      "kind": "BUSINESS",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Comptabilité, règlements et notes d'honoraires"
+    },
+    {
+      "id": "CAT_INCIDENT_MESSAGERIE",
+      "name_fr": "Incident technique de messagerie et erreur d'envoi",
+      "definition": "Notifications automatiques d'échec ou de délai de distribution (mailer-daemon, postmaster) et retours externes signalant une erreur de destinataire ou de compagnie.",
+      "subcategories": [
+        {
+          "id": "SUB_BOUNCE_ADRESSE_INVALIDE",
+          "name_fr": "Échec SMTP 550 adresse introuvable ou domaine inexistant",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_BOUNCE_BOITE_PLEINE",
+          "name_fr": "Échec SMTP 552 boîte destinataire pleine (interne ou externe)",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_BOUNCE_BLOCAGE_SERVEUR",
+          "name_fr": "Message bloqué par serveur distant (550 5.4.1 Access denied) ou délai (4.4.1)",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_ERREUR_DESTINATAIRE_COMPAGNIE",
+          "name_fr": "Signalement que le sinistre n'appartient pas au destinataire",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_REPONSE_A_REBOND",
+          "name_fr": "Réponse adressée au système de rebond",
+          "basis": "REPORTED_OBSERVATION",
+          "source_refs": [
+            {
+              "source_id": "A1",
+              "pages": "3–7"
+            }
+          ]
+        },
+        {
+          "id": "SUB_BOUNCE_DELAY",
+          "name_fr": "Retard temporaire de distribution",
+          "basis": "REPORTED_OBSERVATION",
+          "source_refs": [
+            {
+              "source_id": "A1",
+              "pages": "3–7"
+            }
+          ]
+        }
+      ],
+      "inclusion_criteria": [
+        "Expéditeur mailer-daemon ou postmaster avec statut Delay/Failure/Undeliverable.",
+        "Réponse d'un destinataire indiquant que le sinistre ne concerne pas son agence ou sa compagnie."
+      ],
+      "exclusion_criteria": [
+        "Anomalie purement applicative sur portail ARDEX ou Omega (voir CAT_RAPPORT_PUBLICATION)."
+      ],
+      "compatible_categories": [],
+      "frequently_confused_with": [
+        "CAT_A_QUALIFIER"
+      ],
+      "anonymized_examples": [
+        {
+          "example": "Objet: Delivery Status Notification (Failure) | Corps: 550 5.4.1 Recipient address rejected: Access denied.",
+          "basis": "OBSERVED"
+        },
+        {
+          "example": "Objet: RE: [ASSURE] // [MARQUE] [IMMAT] | Corps: Bonjour Sinistre n'appartient pas à notre assurance.",
+          "basis": "OBSERVED"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J1",
+          "entry_id": "CAT_INCIDENT_MESSAGERIE"
+        }
+      ],
+      "basis_type": "REPORTED_OBSERVATION",
+      "kind": "BUSINESS",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Incident technique de messagerie et erreur d'envoi"
+    },
+    {
+      "id": "CAT_A_QUALIFIER",
+      "name_fr": "Message ambigu ou orphelin à vérifier",
+      "definition": "Sentinelle de compatibilité pour absence de catégorie fiable; requires_review reste un indicateur indépendant.",
+      "subcategories": [
+        {
+          "id": "SUB_ORPHELIN_SANS_TEXTE",
+          "name_fr": "E-mail sans objet ni corps avec photo(s) brute(s)",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_PJ_GENERIQUE_OPAQUE",
+          "name_fr": "Message réduit à 'Bonjour'/'BR' avec PDF scanné ou image générique",
+          "basis": "OBSERVED"
+        },
+        {
+          "id": "SUB_ACCUSE_RECEPTION_AMBIGU",
+          "name_fr": "Formule 'Bonne réception' avec pièce jointe non nommée",
+          "basis": "OBSERVED"
+        }
+      ],
+      "inclusion_criteria": [
+        "Aucune catégorie métier fiable après analyse autorisée; message orphelin ou insuffisamment documenté."
+      ],
+      "exclusion_criteria": [
+        "Si une catégorie probable est étayée, garder la catégorie et activer requires_review."
+      ],
+      "compatible_categories": [],
+      "frequently_confused_with": [
+        "CAT_DEVIS",
+        "CAT_FACTURE",
+        "CAT_DOCS_BASE"
+      ],
+      "anonymized_examples": [
+        {
+          "example": "Objet: (vide) | Corps: Envoyé de mon iPhone | PJ: PHOTO-[DATE].jpg",
+          "basis": "OBSERVED"
+        },
+        {
+          "example": "Objet: [ASSURE] IMM [IMMAT] PEUGEOT | Corps: BONJOUR + signature garage | PJ: CamScanner [DATE].pdf (couche texte vide)",
+          "basis": "OBSERVED"
+        }
+      ],
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "source_refs": [
+        {
+          "source_id": "J1",
+          "entry_id": "CAT_A_QUALIFIER"
+        }
+      ],
+      "basis_type": "REPORTED_OBSERVATION",
+      "kind": "FALLBACK",
+      "production_enabled": false,
+      "gmail_label_candidate": null
+    },
+    {
+      "id": "CAT_JUDICIAIRE",
+      "name_fr": "Judiciaire et contentieux",
+      "definition": "Demande ou procédure judiciaire, réquisition, contentieux explicite.",
+      "subcategories": [
+        {
+          "id": "SUB_REQ_TRIBUNAL",
+          "name_fr": "Demande tribunal ou expert judiciaire",
+          "basis": "REPORTED_OBSERVATION"
+        },
+        {
+          "id": "SUB_CONTENTIEUX",
+          "name_fr": "Contentieux ou mise en demeure",
+          "basis": "REPORTED_OBSERVATION"
+        },
+        {
+          "id": "SUB_ARCHIVES_JUDICIAIRES",
+          "name_fr": "Transmission originaux / archives / photos judiciaires",
+          "basis": "REPORTED_OBSERVATION"
+        }
+      ],
+      "inclusion_criteria": [
+        "Demande explicite d’un tribunal ou expert judiciaire",
+        "Demande d’archives pour procédure judiciaire"
+      ],
+      "exclusion_criteria": [
+        "Réclamation commerciale sans procédure judiciaire"
+      ],
+      "compatible_categories": [],
+      "frequently_confused_with": [],
+      "anonymized_examples": [],
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "10, 12, 29"
+        },
+        {
+          "source_id": "A1",
+          "pages": "7, 11"
+        }
+      ],
+      "basis_type": "PROPOSED_RECONCILIATION",
+      "kind": "BUSINESS",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Judiciaire et contentieux"
+    },
+    {
+      "id": "CAT_REFORME_ECONOMIQUE",
+      "name_fr": "Réforme économique et épave",
+      "definition": "Évaluation de valeur vénale et procédure épave, hors simple devis réparation.",
+      "subcategories": [
+        {
+          "id": "SUB_VALEUR_VENALE",
+          "name_fr": "Valeur vénale et mode de calcul",
+          "basis": "REPORTED_OBSERVATION"
+        },
+        {
+          "id": "SUB_ARRET_VALEURS",
+          "name_fr": "Arrêt des valeurs",
+          "basis": "REPORTED_OBSERVATION"
+        },
+        {
+          "id": "SUB_DECISION_EPAVE",
+          "name_fr": "Décision conservation / cession épave",
+          "basis": "REPORTED_OBSERVATION"
+        }
+      ],
+      "inclusion_criteria": [
+        "Demande de valeur vénale, arrêt valeurs ou décision épave"
+      ],
+      "exclusion_criteria": [
+        "Devis standard sans question de valeur vénale"
+      ],
+      "compatible_categories": [],
+      "frequently_confused_with": [],
+      "anonymized_examples": [],
+      "source_refs": [
+        {
+          "source_id": "A1",
+          "pages": "5, 11"
+        },
+        {
+          "source_id": "A3",
+          "pages": "9, 30"
+        }
+      ],
+      "basis_type": "PROPOSED_RECONCILIATION",
+      "kind": "BUSINESS",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Réforme économique et épave"
+    },
+    {
+      "id": "CAT_AUTO_SYSTEME",
+      "name_fr": "Notifications automatiques et sécurité",
+      "definition": "Flux émis par un système; une notification peut être actionnable.",
+      "subcategories": [
+        {
+          "id": "SUB_OTP",
+          "name_fr": "Authentification / OTP",
+          "basis": "REPORTED_OBSERVATION"
+        },
+        {
+          "id": "SUB_OMEGAFLOW",
+          "name_fr": "Notification OmegaFlow",
+          "basis": "REPORTED_OBSERVATION"
+        },
+        {
+          "id": "SUB_ARDEX_AUTO",
+          "name_fr": "Notification ARDEX",
+          "basis": "REPORTED_OBSERVATION"
+        },
+        {
+          "id": "SUB_AUTRES_PORTAILS",
+          "name_fr": "Autres plateformes (Cover-Edge, Weproov Go, etc.)",
+          "basis": "REPORTED_OBSERVATION"
+        },
+        {
+          "id": "SUB_OOO",
+          "name_fr": "Réponse automatique d’absence",
+          "basis": "REPORTED_OBSERVATION"
+        },
+        {
+          "id": "SUB_TICKETING",
+          "name_fr": "Accusé automatique de ticket",
+          "basis": "REPORTED_OBSERVATION"
+        },
+        {
+          "id": "SUB_AUTO_AUTRE",
+          "name_fr": "Notification système autre",
+          "basis": "REPORTED_OBSERVATION"
+        }
+      ],
+      "inclusion_criteria": [
+        "Émetteur et modèle automatique identifiés",
+        "Message de sécurité"
+      ],
+      "exclusion_criteria": [
+        "Message humain citant un portail",
+        "Rebond SMTP (CAT_INCIDENT_MESSAGERIE)"
+      ],
+      "compatible_categories": [],
+      "frequently_confused_with": [],
+      "anonymized_examples": [],
+      "source_refs": [
+        {
+          "source_id": "A1",
+          "pages": "3–7, 15"
+        },
+        {
+          "source_id": "A2",
+          "pages": "6–7, 26–30"
+        },
+        {
+          "source_id": "A3",
+          "pages": "10, 14"
+        }
+      ],
+      "basis_type": "PROPOSED_RECONCILIATION",
+      "kind": "SYSTEM",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Notifications automatiques et sécurité"
+    },
+    {
+      "id": "CAT_INFO_SUIVI",
+      "name_fr": "Information et confirmation",
+      "definition": "Message sans nouvelle demande métier identifiée.",
+      "subcategories": [
+        {
+          "id": "SUB_CC_INFO",
+          "name_fr": "Copie informative",
+          "basis": "REPORTED_OBSERVATION"
+        },
+        {
+          "id": "SUB_CONFIRMATION",
+          "name_fr": "Accusé ou confirmation",
+          "basis": "REPORTED_OBSERVATION"
+        },
+        {
+          "id": "SUB_INFO_GENERALE",
+          "name_fr": "Information générale",
+          "basis": "REPORTED_OBSERVATION"
+        }
+      ],
+      "inclusion_criteria": [
+        "Accusé simple sans document métier ni action",
+        "Copie strictement informative"
+      ],
+      "exclusion_criteria": [
+        "Bonne réception avec PJ métier inconnue",
+        "Nouvelle demande en copie"
+      ],
+      "compatible_categories": [],
+      "frequently_confused_with": [],
+      "anonymized_examples": [],
+      "source_refs": [
+        {
+          "source_id": "A3",
+          "pages": "10, 13"
+        },
+        {
+          "source_id": "A2",
+          "pages": "9, 13"
+        }
+      ],
+      "basis_type": "PROPOSED_RECONCILIATION",
+      "kind": "COMMUNICATION",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Information et confirmation"
+    },
+    {
+      "id": "CAT_ADMIN_INTERNE",
+      "name_fr": "Administration interne et autres échanges",
+      "definition": "Coordination interne, documents non comptables, communication commerciale.",
+      "subcategories": [
+        {
+          "id": "SUB_COORDINATION_INTERNE",
+          "name_fr": "Coordination interne",
+          "basis": "REPORTED_OBSERVATION"
+        },
+        {
+          "id": "SUB_TRANSFERT_INTERNE",
+          "name_fr": "Transfert de document interne",
+          "basis": "REPORTED_OBSERVATION"
+        },
+        {
+          "id": "SUB_COMMERCIALE",
+          "name_fr": "Communication commerciale / abonnement",
+          "basis": "REPORTED_OBSERVATION"
+        }
+      ],
+      "inclusion_criteria": [
+        "Échange administratif hors sinistre et hors comptabilité"
+      ],
+      "exclusion_criteria": [
+        "Honoraires, règlements, facture fournisseur"
+      ],
+      "compatible_categories": [],
+      "frequently_confused_with": [],
+      "anonymized_examples": [],
+      "source_refs": [
+        {
+          "source_id": "A1",
+          "pages": "7"
+        },
+        {
+          "source_id": "A2",
+          "pages": "32–40"
+        }
+      ],
+      "basis_type": "PROPOSED_RECONCILIATION",
+      "kind": "BUSINESS",
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "production_enabled": false,
+      "gmail_label_candidate": "MailFlow/Categories/Administration interne et autres échanges"
+    }
+  ],
+  "dimensions": {
+    "category_ids": {
+      "multiple": true,
+      "fallback": "CAT_A_QUALIFIER"
+    },
+    "document_types": [
+      "DOC_CONSTAT",
+      "DOC_DECLARATION",
+      "DOC_CARTE_GRISE",
+      "DOC_PV",
+      "DOC_CONTRAT",
+      "DOC_PERMIS",
+      "DOC_DEVIS",
+      "DOC_DEVIS_ADDITIF",
+      "DOC_FACTURE",
+      "DOC_FFT",
+      "DOC_RAPPORT",
+      "DOC_PEC",
+      "DOC_QUITTANCE",
+      "DOC_LETTRE_IRREVOCABLE",
+      "DOC_PHOTOS",
+      "DOC_EXCEL",
+      "DOC_COMPTABILITE",
+      "DOC_AUTRE",
+      "DOC_INCONNU"
+    ],
+    "intent_ids": [
+      "REQUEST_EXPERTISE",
+      "REQUEST_VALIDATION",
+      "TRANSMIT_DOCUMENT",
+      "REQUEST_DOCUMENT",
+      "REQUEST_PUBLICATION",
+      "REQUEST_CORRECTION",
+      "REQUEST_STATUS",
+      "REMINDER",
+      "COMPLAINT",
+      "CANCEL",
+      "CONFIRMATION",
+      "INFORMATION",
+      "DELIVERY_FAILURE",
+      "SECURITY_NOTIFICATION",
+      "UNKNOWN"
+    ],
+    "flags": [
+      "ESCALADE_DIRECTION",
+      "MULTI_RELANCE",
+      "DEADLINE_EXPLICIT",
+      "PORTAL_ANOMALY",
+      "SECURITY_INCIDENT",
+      "SENSITIVE_CONTENT",
+      "MULTI_DOSSIER",
+      "POSSIBLE_OUT_OF_ZONE",
+      "DELIVERY_INCIDENT"
+    ],
+    "priority_ids": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+    ],
+    "business_action_required": "true/false/null (unknown)",
+    "requires_review": "boolean",
+    "organization_ids": "optional multiple; sender organization and insurer separate",
+    "communication_origin": [
+      "HUMAN",
+      "SYSTEM",
+      "UNKNOWN"
+    ],
+    "business_importance": {
+      "values": [
+        "HIGH",
+        "STANDARD"
+      ],
+      "note": "Importance métier d'une catégorie/vue (déclarée par la référente), distincte de la priorité P1–P4 calculée sur l'urgence actuelle.",
+      "provenance": "EMPLOYEE_CONFIRMED (importance) / PROPOSED (représentation)"
+    },
+    "triage_states_candidate": {
+      "values": [
+        "A_TRAITER",
+        "REPORTE",
+        "TRIE"
+      ],
+      "labels_fr_candidates": {
+        "A_TRAITER": "À traiter",
+        "REPORTE": "Reporté (à une date)",
+        "TRIE": "Trié"
+      },
+      "superseded_candidate_labels": {
+        "EN_ATTENTE": "En attente",
+        "TRAITE": "Traité"
+      },
+      "note": "Tri de l'e-mail dans MailFlow seulement; ne signifie jamais mission terminée. Libellé 'Trié' vs 'Traité' à valider (Q-31). Provenance : PRD 0.1.0 + revues externes; PROPOSED."
+    },
+    "analysis_states_candidate": {
+      "values": [
+        "EN_COURS_ANALYSE",
+        "ANALYSE",
+        "ANALYSE_EN_ATTENTE",
+        "BLOQUE_SECURITE",
+        "A_VERIFIER",
+        "ERREUR"
+      ],
+      "note": "État technique; un message reste visible quel que soit l'état. BLOQUE_SECURITE = refus d'un fournisseur IA ou écran de sécurité; jamais réacheminé automatiquement vers un autre fournisseur pour contourner la protection.",
+      "provenance": "PROPOSED"
+    },
+    "summaries_candidate": {
+      "email_summary_fr": "Résumé court en français de la demande actuelle du corps (hors historique cité), avec preuves vérifiables.",
+      "document_summaries": "Résumé par pièce jointe analysée : type de document, faits pertinents, valeurs incertaines marquées, provenance (fichier, page).",
+      "note": "Résumé e-mail et résumé documentaire sont distincts; un résumé n'est jamais une décision métier. Besoin EMPLOYEE_CONFIRMED; format PROPOSED."
+    },
+    "document_analysis_required": "true/false/null; distinct de requires_review (incertitude de classification) et de business_action_required.",
+    "reminder_group": {
+      "fields": [
+        "group_id",
+        "grouping_basis",
+        "member_message_ids",
+        "reminder_count",
+        "first_received_at",
+        "last_received_at"
+      ],
+      "grouping_basis_values": [
+        "SAME_GMAIL_THREAD",
+        "BUSINESS_REFERENCE_MATCH_CANDIDATE",
+        "NONE"
+      ],
+      "note": "Voir priority_rules.policy.reminder_grouping. PROPOSED, désactivé; SAME_GMAIL_THREAD seul ne suffit pas (Phase 4.2).",
+      "enabled": false,
+      "affects_workload_counters": false,
+      "request_instance_identity_required": true,
+      "request_instance_identity_ref": "priority_rules.policy.reminder_grouping.proposed_solution.request_instance_identity"
+    }
+  },
+  "managed_label_policy": {
+    "namespace": "MailFlow/",
+    "review_label": "MailFlow/A-Verifier",
+    "write_enabled": false,
+    "only_modify_managed_labels": true,
+    "preserve_existing_gmail_labels": true,
+    "preserve_inbox_and_read_status": true,
+    "no_thread_wide_default_write": true
+  },
+  "legacy_category_mapping_A3": {
+    "CAT_MISSION": [
+      "CAT_MISSION_EXPERTISE",
+      "CAT_DOCS_BASE",
+      "CAT_CONTRADICTOIRE_ARBITRAGE"
+    ],
+    "CAT_DEVIS_ACCORD": [
+      "CAT_DEVIS",
+      "CAT_REFORME_ECONOMIQUE"
+    ],
+    "CAT_EXPERTISE_APRES": [
+      "CAT_MISSION_EXPERTISE",
+      "CAT_FACTURE"
+    ],
+    "CAT_RAPPORT_CLOTURE": [
+      "CAT_RAPPORT_PUBLICATION",
+      "CAT_FACTURE",
+      "CAT_FORFAIT_QUITTANCE"
+    ],
+    "CAT_RELANCE_RECLAM": [
+      "CAT_RELANCE_SUIVI",
+      "CAT_RECLAMATION_ESCALADE"
+    ],
+    "CAT_JUDICIAIRE": [
+      "CAT_JUDICIAIRE"
+    ],
+    "CAT_INFO_SUIVI": [
+      "CAT_INFO_SUIVI",
+      "CAT_A_QUALIFIER"
+    ],
+    "CAT_TECH_SMTP": [
+      "CAT_INCIDENT_MESSAGERIE"
+    ],
+    "CAT_AUTO_SYSTEME": [
+      "CAT_AUTO_SYSTEME"
+    ]
+  },
+  "employee_focus_views": {
+    "note": "Vues de travail demandées par la référente le 30/11/2026. Ce sont des vues (filtres + compteurs) au-dessus des IDs canoniques existants, pas de nouvelles catégories. Le rattachement aux IDs est une proposition à valider; l'importance métier n'est pas une priorité d'urgence.",
+    "source_refs": [
+      {
+        "source_id": "INT-20261130"
+      }
+    ],
+    "views": [
+      {
+        "validation_status": "PENDING_HUMAN_VALIDATION",
+        "production_enabled": false,
+        "view_id": "FOCUS_DEVIS",
+        "label_fr": "Devis",
+        "employee_terms": [
+          "devis",
+          "devis à traiter",
+          "accord sur devis"
+        ],
+        "category_ids": [
+          "CAT_DEVIS"
+        ],
+        "subcategory_ids": [],
+        "subcategory_scope_note": "Toutes les sous-catégories de CAT_DEVIS.",
+        "related_category_ids": [
+          "CAT_RELANCE_SUIVI"
+        ],
+        "business_importance": "HIGH",
+        "importance_provenance": "EMPLOYEE_CONFIRMED",
+        "employee_statement_paraphrase": "Les devis doivent toujours recevoir une attention prioritaire; difficulté principale : un agent envoie un devis puis des relances quelques minutes plus tard.",
+        "mapping_provenance": "PROPOSED",
+        "mapping_validation": "PENDING_VALIDATION",
+        "priority_floor_ref": "priority_rules.policy.category_priority_floors[FLOOR_DEVIS_ACTIF]",
+        "source_refs": [
+          {
+            "source_id": "INT-20261130"
+          }
+        ]
+      },
+      {
+        "validation_status": "PENDING_HUMAN_VALIDATION",
+        "production_enabled": false,
+        "view_id": "FOCUS_ARRET_VALEUR",
+        "label_fr": "Arrêts de valeur",
+        "employee_terms": [
+          "arrêt de valeur",
+          "arrêt des valeurs"
+        ],
+        "category_ids": [
+          "CAT_REFORME_ECONOMIQUE"
+        ],
+        "subcategory_ids": [
+          "SUB_ARRET_VALEURS"
+        ],
+        "related_category_ids": [
+          "CAT_CONTRADICTOIRE_ARBITRAGE",
+          "CAT_FORFAIT_QUITTANCE"
+        ],
+        "related_subcategory_ids": [
+          "SUB_VALEUR_VENALE",
+          "SUB_ARBITRAGE_VALEUR_VENALE"
+        ],
+        "business_importance": "HIGH",
+        "importance_provenance": "EMPLOYEE_CONFIRMED",
+        "employee_statement_paraphrase": "Les arrêts de valeur font partie des catégories qu'elle veut voir en priorité, avec leur nombre à traiter.",
+        "mapping_provenance": "PROPOSED",
+        "mapping_validation": "PENDING_VALIDATION",
+        "mapping_open_points": [
+          "Le terme employé 'arrêt de valeur' est rapproché de SUB_ARRET_VALEURS ('Arrêt des valeurs') et du synonyme VV (GLOS_009); équivalence à confirmer.",
+          "Inclure ou non SUB_VALEUR_VENALE et les arbitrages de valeur vénale (CAT_CONTRADICTOIRE_ARBITRAGE) dans la vue.",
+          "Promotion éventuelle en catégorie de premier niveau : non décidée (Q-27)."
+        ],
+        "priority_floor_ref": "priority_rules.policy.category_priority_floors[FLOOR_ARRET_VALEUR]",
+        "source_refs": [
+          {
+            "source_id": "INT-20261130"
+          },
+          {
+            "source_id": "A1",
+            "pages": "5, 11"
+          }
+        ]
+      },
+      {
+        "validation_status": "PENDING_HUMAN_VALIDATION",
+        "production_enabled": false,
+        "view_id": "FOCUS_ACCORD_IRREVOCABLE",
+        "label_fr": "Accords irrévocables",
+        "employee_terms": [
+          "accord irrévocable",
+          "lettre irrévocable"
+        ],
+        "category_ids": [
+          "CAT_FORFAIT_QUITTANCE"
+        ],
+        "subcategory_ids": [
+          "SUB_LETTRE_IRREVOCABLE_EPAVE"
+        ],
+        "related_category_ids": [
+          "CAT_REFORME_ECONOMIQUE"
+        ],
+        "related_subcategory_ids": [
+          "SUB_DECISION_EPAVE"
+        ],
+        "document_type_ids": [
+          "DOC_LETTRE_IRREVOCABLE"
+        ],
+        "business_importance": "HIGH",
+        "importance_provenance": "EMPLOYEE_CONFIRMED",
+        "employee_statement_paraphrase": "Les accords irrévocables font partie des catégories qu'elle veut voir en priorité, avec leur nombre à traiter.",
+        "mapping_provenance": "PROPOSED",
+        "mapping_validation": "PENDING_VALIDATION",
+        "mapping_open_points": [
+          "L'audit rapporte 'accord irrévocable' et 'lettre irrévocable' (A1, dataset annexes); sous-catégorie actuelle mêle lettre irrévocable et décision épave.",
+          "Séparation éventuelle de SUB_LETTRE_IRREVOCABLE_EPAVE en deux sous-catégories : non décidée (Q-27)."
+        ],
+        "priority_floor_ref": "priority_rules.policy.category_priority_floors[FLOOR_ACCORD_IRREVOCABLE]",
+        "source_refs": [
+          {
+            "source_id": "INT-20261130"
+          },
+          {
+            "source_id": "A1",
+            "pages": "5, 11"
+          }
+        ]
+      }
+    ],
+    "counting_rules": {
+      "provenance": "PROPOSED",
+      "validation": "PENDING_VALIDATION",
+      "rules": [
+        "Compteur 'à traiter' d'une vue = messages entrants dont la demande actuelle relève de la vue, action métier requise = oui ou inconnue, état de tri = À traiter, non masqués par un tri.",
+        "Tant que le regroupement des relances n'est pas validé (Q-28) et activé, chaque e-mail entrant compte individuellement; les relances possibles sont signalées à part (indicateur) et ne réduisent jamais un compteur.",
+        "Un message multi-catégorie compte dans chaque vue concernée; le total global ne double-compte pas.",
+        "Les messages en cours d'analyse, bloqués par sécurité ou en erreur sont comptés séparément, jamais omis silencieusement.",
+        "Le compteur mesure des e-mails/demandes, pas des missions Wexia; un tri n'implique pas une mission terminée.",
+        "Les exemples de compteurs donnés en entretien (ex. '20 devis à traiter') sont illustratifs, non mesurés."
+      ],
+      "revision_notes": [
+        "Phase 4.2 : règle remplacée (était : « Une relance groupée compte une seule demande à traiter, avec affichage du nombre de relances associées; chaque e-mail original reste accessible. »). Un regroupement non validé ne doit pas modifier les compteurs."
+      ]
+    },
+    "need_vs_solution": {
+      "employee_confirmed_need": "Voir rapidement, le matin, combien de demandes sont à traiter dans les catégories Devis, Arrêt de valeur et Accord irrévocable; ces catégories doivent être facilement accessibles.",
+      "need_provenance": "EMPLOYEE_CONFIRMED",
+      "proposed_solution": "Vues filtrées dans la navigation principale, compteurs 'à traiter', règles de comptage ci-dessus, rattachement aux IDs canoniques.",
+      "solution_provenance": "PROPOSED"
+    }
+  },
+  "experimental_mappings": {
+    "workspace_studio_poc_20261130": {
+      "status": "EXPERIMENT_ONLY_NOT_CANONICAL",
+      "note": "Taxonomie simplifiée à 9 libellés utilisée uniquement dans la preuve de concept Workspace Studio du 30/11/2026. Elle ne remplace pas les 19 IDs canoniques. Correspondance indicative, non exclusive; ne couvre pas les vues Arrêts de valeur / Accords irrévocables.",
+      "source_refs": [
+        {
+          "source_id": "STUDIO-20261130"
+        }
+      ],
+      "labels": {
+        "EXPERTISE": [
+          "CAT_MISSION_EXPERTISE"
+        ],
+        "DEVIS": [
+          "CAT_DEVIS"
+        ],
+        "FACTURE": [
+          "CAT_FACTURE"
+        ],
+        "RAPPORT": [
+          "CAT_RAPPORT_PUBLICATION"
+        ],
+        "RELANCE": [
+          "CAT_RELANCE_SUIVI"
+        ],
+        "RECLAMATION": [
+          "CAT_RECLAMATION_ESCALADE"
+        ],
+        "NOTIFICATION": [
+          "CAT_AUTO_SYSTEME",
+          "CAT_INFO_SUIVI"
+        ],
+        "INCIDENT": [
+          "CAT_INCIDENT_MESSAGERIE"
+        ],
+        "A_QUALIFIER": [
+          "CAT_A_QUALIFIER"
+        ]
+      },
+      "uncovered_canonical_categories": [
+        "CAT_DOCS_BASE",
+        "CAT_FORFAIT_QUITTANCE",
+        "CAT_CONTRADICTOIRE_ARBITRAGE",
+        "CAT_RECTIFICATION_GARANTIE",
+        "CAT_REPORTING_PILOTAGE",
+        "CAT_COMPTA_HONORAIRES",
+        "CAT_JUDICIAIRE",
+        "CAT_REFORME_ECONOMIQUE",
+        "CAT_ADMIN_INTERNE"
+      ],
+      "known_ambiguity": "NOTIFICATION confond notification système (CAT_AUTO_SYSTEME) et accusé/confirmation humaine (CAT_INFO_SUIVI); TEST-005 de Studio était un accusé de réception."
+    }
+  }
+}

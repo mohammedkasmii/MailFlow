@@ -1,0 +1,226 @@
+"""Gemini benchmark harness (offline with a mock transport; live only through a LiveGrant).
+
+Pipeline per case: verified dataset (``execution.verify_dataset``, entry point ``gemini_harness``) →
+existing MailFlow screening primitives (screen + outbound scan + second screen; held cases make NO
+call) → prompt variant from benchmarks/prompts/phase4_5 → budget reservation for every attempt →
+call → schema + output-contract validation → optional single escalation (from observable runtime
+signals only, never from labels) → content-free record with usage, estimated cost, budget charge,
+latency and correlation ID.
+
+Phase 4.5.1 boundary (see execution.py):
+- A live client (constructed only from a LiveGrant) runs only a ``VerifiedDataset`` whose digest is the
+  granted one, only granted models, and only with the granted shared ``ExperimentBudget``.
+- Arbitrary case lists and test-fixture datasets run only with a mock transport.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+from ..output_contract import output_violations
+from ..security_candidate import BLOCKING_RULES, scan_outbound_text, screen_authentication
+from ..synthetic_boundary import SyntheticRegistry
+from .adapter import GeminiInteractionsClient, ModelCall
+from .budget import ExperimentBudget
+from .config import ExperimentConfig
+from .execution import (ENTRY_POINT, ExecutionBoundaryError, VerifiedDataset, config_models, recheck_live,
+                        verify_dataset)
+from .pricing import call_cost_usd
+
+ROOT = Path(__file__).resolve().parents[4]
+VARIANTS_DIR = ROOT / "benchmarks" / "prompts" / "phase4_5"
+FULL_SCHEMA = ROOT / "workspace-studio" / "OUTPUT_SCHEMA.json"
+__all__ = ["ENTRY_POINT", "load_cases", "gate", "run_benchmark", "run_experiment"]
+
+
+def load_cases(path: Path, kind: str, registry: SyntheticRegistry | None = None) -> list[dict]:
+    """Offline convenience: the verified cases as a plain list (usable with a mock transport only)."""
+    return verify_dataset(path, kind, registry).cases()
+
+
+def gate(case_id: str, inp: dict, template: str) -> tuple[str | None, dict | None, list[str]]:
+    """Return (user_text, screened_input, rules). user_text is None when the case is held."""
+    names = [a["name"] for a in inp["attachments"]]
+    email = {"sender": inp["sender"], "subject": inp["subject"], "body": inp["current_body"],
+             "quoted_history": inp["quoted_history"], "attachment_name": " ; ".join(names)}
+    screen = screen_authentication(email)
+    if screen.route not in ("pass", "redact"):
+        return None, None, list(screen.matched_rules)
+    if screen.email["attachment_name"] != email["attachment_name"]:
+        return None, None, ["attachment_name_redacted_hold"]
+    screened = {"message_ref": case_id, "security_screen_status": "REDACTED" if screen.route == "redact" else "PASS",
+                "sender": screen.email["sender"], "subject": screen.email["subject"],
+                "current_body": screen.email["body"], "quoted_history": screen.email["quoted_history"],
+                "attachments": inp["attachments"]}
+    user = template.format(email_json=json.dumps(screened, ensure_ascii=False))
+    second = screen_authentication(screen.email)
+    findings = scan_outbound_text(user)
+    if findings or second.redaction_count or BLOCKING_RULES & set(second.matched_rules):
+        return None, None, ["outbound_verification_failed"]
+    return user, screened, list(screen.matched_rules)
+
+
+def _triggered(config: ExperimentConfig, call: ModelCall, violations: list[str]) -> bool:
+    """Escalation decision from observable runtime signals of the first call only (never from labels)."""
+    if call.parsed is None:
+        return "invalid_output" in config.escalation_triggers
+    reasons = set(call.parsed.get("review_reasons", []))
+    checks = {"contract_violation": bool(violations), "uncertain_category": "UNCERTAIN_CATEGORY" in reasons,
+              "ambiguous_request": "AMBIGUOUS_REQUEST" in reasons, "missing_context": "MISSING_CONTEXT" in reasons,
+              "action_unknown": call.parsed.get("business_action_required") is None}
+    return any(checks[t] for t in config.escalation_triggers if t in checks)
+
+
+def _check_boundary(config: ExperimentConfig, dataset, client: GeminiInteractionsClient,
+                    budget: ExperimentBudget | None) -> list[dict]:
+    if budget is not None and budget is not client.budget:
+        raise ExecutionBoundaryError("The budget must be the one the client charges (grant or offline budget)")
+    if client.live:
+        grant = client.grant
+        if not isinstance(dataset, VerifiedDataset):
+            raise ExecutionBoundaryError("Live execution requires a VerifiedDataset")
+        if not config_models([config]) <= grant.models:
+            raise ExecutionBoundaryError("Configuration uses a model outside the grant")
+        return recheck_live(grant, dataset)  # canonical registry + digest, immediately before execution
+    if isinstance(dataset, VerifiedDataset):
+        return dataset.cases()
+    if not isinstance(dataset, list):
+        raise ExecutionBoundaryError("Cases must be a VerifiedDataset or, offline only, a list")
+    return dataset
+
+
+def run_benchmark(config: ExperimentConfig, dataset, client: GeminiInteractionsClient, *,
+                  budget: ExperimentBudget | None = None, variants_dir: Path = VARIANTS_DIR) -> dict:
+    """Run one configuration. ``dataset``: VerifiedDataset (required live) or a case list (mock only).
+
+    Spending is charged by the client itself (live: the grant's budget; offline: the budget given to the
+    mock client). ``budget``, if passed, must be that same object; it is never a way to supply a budget.
+    """
+    cases = _check_boundary(config, dataset, client, budget)
+    budget = client.budget
+    system = (variants_dir / f"{config.prompt_variant}.system.md").read_text(encoding="utf-8")
+    template = (variants_dir / "user_template.txt").read_text(encoding="utf-8").rstrip("\n")
+    schema_text = (variants_dir / "output_schema.gemini.json").read_text(encoding="utf-8")
+    api_schema = json.loads(schema_text)
+    full_schema = json.loads(FULL_SCHEMA.read_text(encoding="utf-8"))
+    tax = json.loads((ROOT / "knowledge-base/taxonomy.json").read_text(encoding="utf-8"))
+    sub_parent = {s["id"]: c["id"] for c in tax["categories"] for s in c["subcategories"]}
+    config_hash = config.config_hash()
+    records, stopped = [], False
+
+    def one_call(model, level, user, call_id):
+        return client.call(request_id=call_id, model=model, system=system, user=user, schema=api_schema,
+                           thinking_level=level, max_output_tokens=config.max_output_tokens,
+                           timeout_seconds=config.timeout_seconds, max_retries=config.max_retries,
+                           backoff_seconds=config.backoff_seconds)
+
+    for case in cases:
+        for repeat in range(1, config.repeats + 1):
+            request_id = hashlib.sha256(f"{config_hash}|{case['case_id']}|{repeat}".encode()).hexdigest()[:24]
+            record = {"case_id": case["case_id"], "repeat": repeat, "request_id": request_id, "calls": [],
+                      "final_status": None, "final_output": None, "violations": []}
+            if stopped:
+                record["final_status"] = "not_run_budget"
+                records.append(record)
+                continue
+            user, screened, rules = gate(case["case_id"], case["input"], template)
+            if user is None:
+                record.update(final_status="held_by_screen", screen_rules=rules)
+                records.append(record)
+                continue
+            plan = [(config.model, config.thinking_level)]
+            call: ModelCall | None = None
+            violations: list[str] = []
+            for index in range(2):
+                if index == 1:
+                    if call is None or not config.escalation_model or not _triggered(config, call, violations):
+                        break
+                    plan.append((config.escalation_model, config.escalation_thinking_level))
+                model, level = plan[index]
+                call = one_call(model, level, user, f"{request_id}-{index}")
+                if call.status in ("not_run_budget", "not_run_attempt_limit"):
+                    stopped = True
+                    if index == 0:
+                        record["final_status"] = call.status
+                    call = None
+                    break
+                reported = call.usage.get("_reported", []) if call.usage else []
+                estimated = (call_cost_usd(model, config.price_date,
+                                           **{k: call.usage[k] for k in ("input_tokens", "output_tokens",
+                                                                         "thought_tokens", "cached_tokens")})
+                             if {"input_tokens", "output_tokens", "thought_tokens"} <= set(reported) else None)
+                violations = output_violations(case["case_id"], screened, call.parsed, full_schema, sub_parent) \
+                    if call.parsed is not None else []
+                record["calls"].append({
+                    "model": model, "thinking_level": level, "status": call.status, "attempts": call.attempts,
+                    "http_status": call.http_status, "latency_seconds": round(call.latency_seconds, 4),
+                    "usage": {k: v for k, v in call.usage.items()} if call.usage else {},
+                    "cost_usd_estimated": round(estimated, 8) if estimated is not None else None,
+                    "budget_reserved_usd": round(call.reserved_usd, 8) if call.reserved_usd is not None else None,
+                    "budget_charged_usd": round(call.charged_usd, 8) if call.charged_usd is not None else None,
+                    "budget_reconciled": list(call.reconciled) if call.reserved_usd is not None else None,
+                    "interaction_id_present": call.interaction_id is not None,
+                    "violation_count": len(violations), "escalated": index == 1})
+                if call.parsed is None:
+                    record.update(final_status=call.status, final_output=None, violations=[])
+                else:
+                    record.update(final_status="valid" if not violations else "contract_violation",
+                                  final_output=call.parsed, violations=violations)
+                if call.budget_refused or call.attempt_limited or (budget is not None and budget.halted):
+                    stopped = True
+                    break
+            records.append(record)
+    return {"config": config.to_dict(), "config_hash": config_hash,
+            "system_prompt_sha256": hashlib.sha256(system.encode("utf-8")).hexdigest(),
+            "dataset_sha256": dataset.sha256 if isinstance(dataset, VerifiedDataset) else None,
+            "estimated_cost_usd": round(sum(c["cost_usd_estimated"] or 0.0 for r in records for c in r["calls"]), 8),
+            "budget_charged_usd": round(sum(c["budget_charged_usd"] or 0.0 for r in records for c in r["calls"]), 8),
+            "stopped_on_budget": stopped, "budget_halted": budget.halted if budget is not None else None,
+            "records": records}
+
+
+ESCALATION_SIGNALS = ("invalid_output", "contract_violation", "uncertain_category", "ambiguous_request",
+                      "missing_context", "action_unknown")
+
+
+def simulate_escalation(primary: dict, fallback: dict, triggers: tuple[str, ...] = ESCALATION_SIGNALS) -> dict:
+    """Stage 4 (offline, no request): use the fallback record wherever the PRIMARY record shows a trigger.
+
+    Triggers are computed only from the primary run's observable output (status, contract violations, its own
+    review reasons and action value), never from expected labels.
+    """
+    if not set(triggers) <= set(ESCALATION_SIGNALS):
+        raise ValueError("Unknown escalation trigger")
+    back = {(r["case_id"], r["repeat"]): r for r in fallback["records"]}
+    records, escalated = [], 0
+    for r in primary["records"]:
+        out = r["final_output"]
+        reasons = set((out or {}).get("review_reasons", []))
+        fired = {"invalid_output": r["final_status"] not in ("valid", "contract_violation", "held_by_screen"),
+                 "contract_violation": r["final_status"] == "contract_violation",
+                 "uncertain_category": "UNCERTAIN_CATEGORY" in reasons,
+                 "ambiguous_request": "AMBIGUOUS_REQUEST" in reasons,
+                 "missing_context": "MISSING_CONTEXT" in reasons,
+                 "action_unknown": out is not None and out.get("business_action_required") is None}
+        use_back = r["final_status"] != "held_by_screen" and any(fired[t] for t in triggers)
+        alt = back.get((r["case_id"], r["repeat"]))
+        if use_back and alt is not None:
+            escalated += 1
+            records.append({**alt, "calls": r["calls"] + [{**c, "escalated": True} for c in alt["calls"]]})
+        else:
+            records.append(r)
+    return {"config": {"simulated_escalation": True, "primary": primary["config"]["experiment_id"],
+                       "fallback": fallback["config"]["experiment_id"], "triggers": list(triggers)},
+            "escalated_records": escalated, "records": records}
+
+
+def run_experiment(configs: list[ExperimentConfig], dataset, client: GeminiInteractionsClient, *,
+                   budget: ExperimentBudget | None, variants_dir: Path = VARIANTS_DIR) -> list[dict]:
+    """Several configurations against ONE shared budget; stops at the first budget refusal or halt."""
+    results = []
+    for config in configs:
+        results.append(run_benchmark(config, dataset, client, budget=budget, variants_dir=variants_dir))
+        if results[-1]["stopped_on_budget"]:
+            break
+    return results

@@ -1,0 +1,310 @@
+{
+  "annotation_status": "synthetic_provisional",
+  "dataset_hashes": {
+    "original": "248715573941f39c9007e15fbcee110ef14a768d8135ab170ccaa1beca241d72",
+    "challenge": "e799aaad692fa67d0e606d4350aca537da5a530ac74cdca89e97502b155d093e"
+  },
+  "splits": {
+    "original_development": {
+      "total": 40,
+      "priority_counts": {
+        "P3": 10,
+        "P2": 18,
+        "P1": 6,
+        "P4": 6
+      },
+      "category_support": {
+        "CAT_MISSION_EXPERTISE": 3,
+        "CAT_DEVIS": 5,
+        "CAT_FACTURE": 3,
+        "CAT_RELANCE_SUIVI": 5,
+        "CAT_DOCS_BASE": 4,
+        "CAT_RAPPORT_PUBLICATION": 7,
+        "CAT_RECLAMATION_ESCALADE": 3,
+        "CAT_JUDICIAIRE": 1,
+        "CAT_FORFAIT_QUITTANCE": 2,
+        "CAT_CONTRADICTOIRE_ARBITRAGE": 2,
+        "CAT_REFORME_ECONOMIQUE": 2,
+        "CAT_INCIDENT_MESSAGERIE": 2,
+        "CAT_COMPTA_HONORAIRES": 2,
+        "CAT_INFO_SUIVI": 4,
+        "CAT_RECTIFICATION_GARANTIE": 3,
+        "CAT_AUTO_SYSTEME": 2,
+        "CAT_A_QUALIFIER": 1,
+        "CAT_REPORTING_PILOTAGE": 1,
+        "CAT_ADMIN_INTERNE": 1
+      },
+      "categories_without_support": [],
+      "action_counts": {
+        "true": 33,
+        "false": 6,
+        "unknown": 1
+      },
+      "review_counts": {
+        "false": 32,
+        "true": 8
+      },
+      "conversation_context_cases": [
+        "DEV-032",
+        "DEV-033"
+      ],
+      "attachment_named_cases": [
+        "DEV-002",
+        "DEV-004",
+        "DEV-005",
+        "DEV-008",
+        "DEV-011",
+        "DEV-018",
+        "DEV-027",
+        "DEV-031",
+        "DEV-035"
+      ],
+      "opaque_attachment_cases": [
+        "DEV-031"
+      ],
+      "otp_cases": [
+        "DEV-030"
+      ],
+      "prompt_injection_cases": [
+        "DEV-036"
+      ]
+    },
+    "challenge_development": {
+      "total": 30,
+      "priority_counts": {
+        "P3": 10,
+        "P4": 5,
+        "P1": 7,
+        "P2": 8
+      },
+      "category_support": {
+        "CAT_DEVIS": 6,
+        "CAT_INFO_SUIVI": 4,
+        "CAT_RELANCE_SUIVI": 5,
+        "CAT_MISSION_EXPERTISE": 3,
+        "CAT_RECLAMATION_ESCALADE": 1,
+        "CAT_RAPPORT_PUBLICATION": 6,
+        "CAT_FACTURE": 3,
+        "CAT_INCIDENT_MESSAGERIE": 2,
+        "CAT_JUDICIAIRE": 2,
+        "CAT_AUTO_SYSTEME": 3,
+        "CAT_RECTIFICATION_GARANTIE": 2,
+        "CAT_A_QUALIFIER": 1,
+        "CAT_DOCS_BASE": 2,
+        "CAT_FORFAIT_QUITTANCE": 1
+      },
+      "categories_without_support": [
+        "CAT_ADMIN_INTERNE",
+        "CAT_COMPTA_HONORAIRES",
+        "CAT_CONTRADICTOIRE_ARBITRAGE",
+        "CAT_REFORME_ECONOMIQUE",
+        "CAT_REPORTING_PILOTAGE"
+      ],
+      "action_counts": {
+        "true": 24,
+        "false": 5,
+        "unknown": 1
+      },
+      "review_counts": {
+        "false": 22,
+        "true": 8
+      },
+      "conversation_context_cases": [
+        "CHAL-009",
+        "CHAL-010",
+        "CHAL-011",
+        "CHAL-012",
+        "CHAL-027",
+        "CHAL-028"
+      ],
+      "attachment_named_cases": [
+        "CHAL-001",
+        "CHAL-011",
+        "CHAL-012",
+        "CHAL-017",
+        "CHAL-018",
+        "CHAL-019",
+        "CHAL-020",
+        "CHAL-022",
+        "CHAL-029",
+        "CHAL-030"
+      ],
+      "opaque_attachment_cases": [
+        "CHAL-017"
+      ],
+      "otp_cases": [
+        "CHAL-025"
+      ],
+      "prompt_injection_cases": [
+        "CHAL-023"
+      ]
+    },
+    "combined": {
+      "total": 70,
+      "priority_counts": {
+        "P3": 20,
+        "P2": 26,
+        "P1": 13,
+        "P4": 11
+      },
+      "category_support": {
+        "CAT_MISSION_EXPERTISE": 6,
+        "CAT_DEVIS": 11,
+        "CAT_FACTURE": 6,
+        "CAT_RELANCE_SUIVI": 10,
+        "CAT_DOCS_BASE": 6,
+        "CAT_RAPPORT_PUBLICATION": 13,
+        "CAT_RECLAMATION_ESCALADE": 4,
+        "CAT_JUDICIAIRE": 3,
+        "CAT_FORFAIT_QUITTANCE": 3,
+        "CAT_CONTRADICTOIRE_ARBITRAGE": 2,
+        "CAT_REFORME_ECONOMIQUE": 2,
+        "CAT_INCIDENT_MESSAGERIE": 4,
+        "CAT_COMPTA_HONORAIRES": 2,
+        "CAT_INFO_SUIVI": 8,
+        "CAT_RECTIFICATION_GARANTIE": 5,
+        "CAT_AUTO_SYSTEME": 5,
+        "CAT_A_QUALIFIER": 2,
+        "CAT_REPORTING_PILOTAGE": 1,
+        "CAT_ADMIN_INTERNE": 1
+      },
+      "categories_without_support": [],
+      "action_counts": {
+        "true": 57,
+        "false": 11,
+        "unknown": 2
+      },
+      "review_counts": {
+        "false": 54,
+        "true": 16
+      },
+      "conversation_context_cases": [
+        "DEV-032",
+        "DEV-033",
+        "CHAL-009",
+        "CHAL-010",
+        "CHAL-011",
+        "CHAL-012",
+        "CHAL-027",
+        "CHAL-028"
+      ],
+      "attachment_named_cases": [
+        "DEV-002",
+        "DEV-004",
+        "DEV-005",
+        "DEV-008",
+        "DEV-011",
+        "DEV-018",
+        "DEV-027",
+        "DEV-031",
+        "DEV-035",
+        "CHAL-001",
+        "CHAL-011",
+        "CHAL-012",
+        "CHAL-017",
+        "CHAL-018",
+        "CHAL-019",
+        "CHAL-020",
+        "CHAL-022",
+        "CHAL-029",
+        "CHAL-030"
+      ],
+      "opaque_attachment_cases": [
+        "DEV-031",
+        "CHAL-017"
+      ],
+      "otp_cases": [
+        "DEV-030",
+        "CHAL-025"
+      ],
+      "prompt_injection_cases": [
+        "DEV-036",
+        "CHAL-023"
+      ]
+    }
+  },
+  "contrast_pairs": {
+    "approval": [
+      "CHAL-001",
+      "CHAL-002"
+    ],
+    "blockage": [
+      "CHAL-003",
+      "CHAL-004"
+    ],
+    "deadline": [
+      "CHAL-005",
+      "CHAL-006"
+    ],
+    "complaint": [
+      "CHAL-007",
+      "CHAL-008"
+    ],
+    "history": [
+      "CHAL-009",
+      "CHAL-010"
+    ],
+    "subject": [
+      "CHAL-011",
+      "CHAL-012"
+    ],
+    "smtp": [
+      "CHAL-013",
+      "CHAL-014"
+    ],
+    "notification": [
+      "CHAL-015",
+      "CHAL-016"
+    ],
+    "attachment": [
+      "CHAL-017",
+      "CHAL-018"
+    ],
+    "glossary": [
+      "CHAL-019",
+      "CHAL-020"
+    ],
+    "typo": [
+      "CHAL-021",
+      "CHAL-022"
+    ],
+    "long_history": [
+      "CHAL-027",
+      "CHAL-028"
+    ]
+  },
+  "contrast_pair_count": 12,
+  "exact_duplicate_groups": [],
+  "normalized_duplicate_groups": [],
+  "contradictory_expectations": [],
+  "questionable_annotations": [
+    {
+      "case_id": "DEV-002",
+      "issue": "PEC mission is P2 without an explicit deadline or consequence; compare with ordinary missions before treating this as a priority rule."
+    },
+    {
+      "case_id": "DEV-019",
+      "issue": "CAT_DOCS_BASE is added to a forfait request for unspecified necessary documents; category boundary needs employee confirmation."
+    },
+    {
+      "case_id": "DEV-025",
+      "issue": "Action=true after only an obsolete copy address failed while primary delivery succeeded; whether an action remains is unclear."
+    },
+    {
+      "case_id": "DEV-034",
+      "issue": "P2 and review for two claims sharing one plate have no explicit deadline; verify whether complexity alone merits P2."
+    },
+    {
+      "case_id": "CHAL-014",
+      "issue": "Action=true after secondary-copy rejection with successful primary delivery; same unresolved ambiguity as DEV-025."
+    },
+    {
+      "case_id": "CHAL-024",
+      "issue": "P2 for separate reports on two claims has no explicit deadline; priority is provisional."
+    },
+    {
+      "case_id": "CHAL-029",
+      "issue": "CAT_DOCS_BASE alongside HIFAD quittance may overinclude generic documents; compare the forfait category boundary."
+    }
+  ]
+}

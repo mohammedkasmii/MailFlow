@@ -1,0 +1,8 @@
+Resources: 10 | categories: 19 | subcategories: 83 | rules: 22
+Evidence: 50 simulation records + 33 annex records; 0 human-validated.
+Checks: 1386 {'identifiers': 12, 'structure': 373, 'references': 953, 'regex_fixtures': 43, 'source_hashes': 5}
+PASS — structural integrity, cross-references, synthetic regex fixtures and original JSON hashes.
+NOT validated: business accuracy, real email patterns, model performance, privacy/compliance, production readiness.
+
+Run date: 2026-12-01, knowledge base 1.1.3-draft.1 (Phase 4.3.1).
+Previous runs: 2026-11-30 1.1.2-draft.1 — 1380 checks PASS; 2026-11-30 1.1.1-draft.1 — 1364 checks PASS; 2026-11-30 1.1.0-draft.1 — 1336 checks PASS; 2026-11-27 1.0.0-draft.1 — 1140 checks PASS, 21 rules.

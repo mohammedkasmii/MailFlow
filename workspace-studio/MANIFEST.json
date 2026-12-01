@@ -1,0 +1,361 @@
+{
+  "package": "mailflow-workspace-studio-knowledge",
+  "package_version": "0.1.0-draft.1",
+  "output_schema_version": "mailflow-studio-output/0.1.0",
+  "knowledge_base_version": "1.1.3-draft.1",
+  "prd_version": "0.2.3",
+  "as_of": "2026-11-30",
+  "generator": "tools/build_studio_package.py",
+  "status": "DERIVED_ARTIFACT — offline, not uploaded, not activated; contents PENDING_HUMAN_VALIDATION",
+  "canonical_counts": {
+    "categories": 19,
+    "subcategories": 83
+  },
+  "sources": [
+    {
+      "path": "docs/ARCHITECTURE_DECISIONS.md",
+      "sha256": "b776062474f708db64463a418f4a3f496fa0d3d7c9525913587deaef19d500c8",
+      "version": null
+    },
+    {
+      "path": "docs/DECISION_LOG.md",
+      "sha256": "f2337a9395317e9c25389e6c22174607f136daf3190fad0bf014ffab68ae765e",
+      "version": null
+    },
+    {
+      "path": "docs/PRD.md",
+      "sha256": "34242a6aef194c9bcdca67e4f69b168bdadc0ccf002fc9ea7cf8717a880d31b2",
+      "version": "0.2.3"
+    },
+    {
+      "path": "knowledge-base/attachment_types.json",
+      "sha256": "dc56c60ee2a308f5821d0423de6be5e5a73fffd721e15cb89abb2b9dbdb0c563",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "knowledge-base/business_glossary.json",
+      "sha256": "3b34a91d56c271dc9daa403e3c6ea81c123f520b25b1d0b2439998d4082ddd3d",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "knowledge-base/classification_rules.json",
+      "sha256": "2f95f15956697f0672b28c1df9ca41a99b7d92816bbb592568822ffb74235f2e",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "knowledge-base/edge_cases.json",
+      "sha256": "ba6763a929e7f8ea7979bca2208ca80e0bdeb616c3349295233fda650a0a8d52",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "knowledge-base/extraction_patterns.json",
+      "sha256": "f8d4daeea6b5c7174fbc2d1cc4bc61c733241408a7f13878bfec30fd18a2c744",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "knowledge-base/open_questions.json",
+      "sha256": "f37a3c7690e1573d2d8b7f3483fb843069f845bb8ced908203b6ce08b3bd042a",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "knowledge-base/priority_rules.json",
+      "sha256": "e41a834c76620b19740c13f448b4b5d109b087a3cc29932d39c03bf049f59877",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "knowledge-base/sender_patterns.json",
+      "sha256": "df6bbd850025d089249ca55512d758368e976d790ebea01b9e8d3d0de434a734",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "knowledge-base/taxonomy.json",
+      "sha256": "19420f71afab0a9d626d63eb4b7bf2832dcf8c8749430ab33dd6ff389015010d",
+      "version": "1.1.3-draft.1"
+    },
+    {
+      "path": "tools/confidential/studio_redaction_map.json",
+      "sha256": "700aebda0aa32ee74f9555364fec614685dcaece99b8bc0d6e407a50e1d360bd",
+      "version": null
+    },
+    {
+      "path": "workspace-studio/authoring/examples.json",
+      "sha256": "4dcacbbcb1fab5d41dd857aa29018d16c432633db6808911a2bfc47fc3413e6f",
+      "version": null
+    },
+    {
+      "path": "workspace-studio/authoring/security_instructions.fr.md",
+      "sha256": "c7721cea0a4b7e0a66e9db5ec38090aaecdfc2d764bcc1ac83ab0e77efb884af",
+      "version": null
+    },
+    {
+      "path": "workspace-studio/authoring/skill_instructions.fr.md",
+      "sha256": "3375a6d081e32e88e74c6f59efa4297b14932fbcd4e7ecacc5fdc637cd5985ab",
+      "version": null
+    },
+    {
+      "path": "workspace-studio/authoring/workflow_prompt.fr.md",
+      "sha256": "f653b3df7ff674f0dd2411b0d16116c1c2022339c6a0df6221ab3acd2b859d03",
+      "version": null
+    }
+  ],
+  "excluded_fields": {
+    "sender_patterns.json": [
+      "sender_families[].typical_domains",
+      "observed_organizations (entire section)",
+      "source_refs"
+    ],
+    "classification_rules.json": [
+      "rules[].observed_sender_domains",
+      "rules[].original_conditions_private_reference",
+      "rules[].default_priority_candidate",
+      "rules[].default_priority_candidate_status",
+      "rules[].legacy_priority_text",
+      "rules[].superseded_recognition_conditions_1_1_1",
+      "rules[].revision_notes",
+      "rules[].source_refs (kept as source IDs only)"
+    ],
+    "business_glossary.json": [
+      "terms[].interlocutor_specific_expressions",
+      "terms[].source_refs (IDs only)",
+      "terms listed in the internal redaction map as owner-pending (organisation codes)"
+    ],
+    "all knowledge-base strings": [
+      "clauses recommending a P1-P4 level (moved to BACKEND_PRIORITY_POLICY_PROPOSED.md)"
+    ],
+    "extraction_patterns.json": [
+      "patterns[].regex and synthetic examples (backend-only extraction)"
+    ],
+    "priority_rules.json": [
+      "policy.facts_then_policy.draft_mapping and levels P1-P4 (priority is computed outside the model)"
+    ],
+    "edge_cases.json": [
+      "cases[].source_refs (IDs only)"
+    ]
+  },
+  "redaction": {
+    "applied_to": "every string taken from knowledge-base/*.json except identifiers, metadata and source_refs",
+    "map": "tools/confidential/studio_redaction_map.json (internal; raw terms never copied here)",
+    "replacements": {
+      "email": 6,
+      "domain": 115,
+      "organisation": 83,
+      "named_system": 67,
+      "organisation_code": 26
+    },
+    "anonymous_labels_used": [
+      "APPLICATION_METIER_INTERNE_A",
+      "APPLICATION_METIER_INTERNE_B",
+      "APPLICATION_PHOTO_A",
+      "ASSISTEUR_A",
+      "ASSUREUR_A",
+      "ASSUREUR_B",
+      "ASSUREUR_C",
+      "ASSUREUR_D",
+      "ASSUREUR_E",
+      "ASSUREUR_F",
+      "ASSUREUR_G",
+      "CABINET",
+      "CODE_ORGANISATION",
+      "CONCESSIONNAIRE_A",
+      "CONCESSIONNAIRE_B",
+      "CONCESSIONNAIRE_C",
+      "CONSTRUCTEUR_A",
+      "COURTIER_A",
+      "COURTIER_B",
+      "COURTIER_C",
+      "DOMAINE_ASSISTEUR_A",
+      "DOMAINE_ASSUREUR_A",
+      "DOMAINE_ASSUREUR_B",
+      "DOMAINE_ASSUREUR_C",
+      "DOMAINE_ASSUREUR_D",
+      "DOMAINE_ASSUREUR_E",
+      "DOMAINE_ASSUREUR_F",
+      "DOMAINE_ASSUREUR_G",
+      "DOMAINE_CABINET",
+      "DOMAINE_CONCESSIONNAIRE_A",
+      "DOMAINE_CONCESSIONNAIRE_B",
+      "DOMAINE_CONCESSIONNAIRE_C",
+      "DOMAINE_CONSTRUCTEUR_A",
+      "DOMAINE_COURTIER_A",
+      "DOMAINE_COURTIER_B",
+      "DOMAINE_COURTIER_C",
+      "DOMAINE_COURTIER_D",
+      "DOMAINE_LOUEUR_A",
+      "DOMAINE_LOUEUR_B",
+      "DOMAINE_PORTAIL_A",
+      "DOMAINE_PRESTATAIRE_A",
+      "DOMAINE_PRESTATAIRE_B",
+      "DOMAINE_PRESTATAIRE_C",
+      "LOUEUR_A",
+      "LOUEUR_B",
+      "PORTAIL_A",
+      "PORTAIL_B",
+      "PORTAIL_C",
+      "PORTAIL_D",
+      "PRESTATAIRE_A",
+      "PRESTATAIRE_B",
+      "PRESTATAIRE_C"
+    ],
+    "excluded_glossary_terms": [
+      "GLOS_016",
+      "GLOS_021",
+      "GLOS_027"
+    ],
+    "public_domains_kept": [
+      "exemple.invalid",
+      "gmail.com",
+      "googlemail.com",
+      "hotmail.com",
+      "outlook.com",
+      "yahoo.com"
+    ],
+    "identifiers_unchanged": "Canonical identifiers are never altered, including those embedding a system name; owner decision pending."
+  },
+  "priority_guidance_moved": {
+    "count": 45,
+    "to": "workspace-studio/BACKEND_PRIORITY_POLICY_PROPOSED.md (not model-facing)"
+  },
+  "phase_4_3_vocabularies_proposed": {
+    "review_reasons": [
+      "AMBIGUOUS_REQUEST",
+      "MULTIPLE_REQUESTS",
+      "MULTIPLE_DOSSIERS",
+      "MISSING_CONTEXT",
+      "MISSING_ATTACHMENT",
+      "CONFLICTING_INFORMATION",
+      "SUSPECTED_INSTRUCTION_IN_EMAIL",
+      "AUTHENTICATION_CONTENT",
+      "ATTACHMENT_CONTENT_NEEDED",
+      "UNCERTAIN_CATEGORY",
+      "OTHER"
+    ],
+    "reference_kinds_added": [
+      "DOSSIER_REFERENCE",
+      "QUOTE_NUMBER",
+      "INVOICE_NUMBER",
+      "OTHER"
+    ],
+    "attachment_basis": [
+      "FILENAME_ONLY",
+      "EMAIL_TEXT"
+    ]
+  },
+  "token_estimation": {
+    "method": "estimated_tokens = ceil(max(chars / 4, words * 1.3)); heuristic, no Gemini tokenizer offline",
+    "uncertainty": "Treat as approximate (French text, Markdown tables and JSON tokenize differently); not a measurement.",
+    "upload_candidates_total": 39396,
+    "skill_instructions_plus_knowledge_files": 32794,
+    "workflow_prompt_without_email": 2335
+  },
+  "workspace_studio_limits": "UNVERIFIED — instruction, knowledge-file and prompt size limits, supported runtime formats and structured-output support have not been checked (Phase 4.4).",
+  "files": [
+    {
+      "path": "workspace-studio/01_CLASSIFICATION_TAXONOMY.md",
+      "sha256": "443f710114bf87db61f0f45ab41e6e1ee136e8c3afcdec717975f69fb1c4c7e0",
+      "bytes": 29171,
+      "chars": 28391,
+      "words": 3786,
+      "estimated_tokens": 7098,
+      "upload_candidate": true
+    },
+    {
+      "path": "workspace-studio/02_BUSINESS_RULES.md",
+      "sha256": "30c9873685a217b8cda955d192781684832fd02be0fd1a93786e55f0ddc2ad1c",
+      "bytes": 33777,
+      "chars": 32921,
+      "words": 4602,
+      "estimated_tokens": 8231,
+      "upload_candidate": true
+    },
+    {
+      "path": "workspace-studio/03_PRIORITY_SIGNALS.md",
+      "sha256": "4b278e59d370a4e569e60b87d5819b5a970126c20c0d83aae1f88c93420c4625",
+      "bytes": 6214,
+      "chars": 6035,
+      "words": 827,
+      "estimated_tokens": 1509,
+      "upload_candidate": true
+    },
+    {
+      "path": "workspace-studio/04_BUSINESS_GLOSSARY.md",
+      "sha256": "169560cc5950d6e666bb157e5553e7805c86a716dafc4dcfb3c96523c16ab660",
+      "bytes": 7190,
+      "chars": 7019,
+      "words": 963,
+      "estimated_tokens": 1755,
+      "upload_candidate": true
+    },
+    {
+      "path": "workspace-studio/05_SENDER_PATTERNS.md",
+      "sha256": "e5c6c85c5d78708ca996d4c6ff57c8fc488e095b476d0ac5194504eb86248bec",
+      "bytes": 7311,
+      "chars": 7168,
+      "words": 904,
+      "estimated_tokens": 1792,
+      "upload_candidate": true
+    },
+    {
+      "path": "workspace-studio/06_CLASSIFICATION_EXAMPLES.md",
+      "sha256": "fbd3675234907dbe78e0c4780d41fb4aeed41c623f51f5142dfb1005d43ddf07",
+      "bytes": 37867,
+      "chars": 37514,
+      "words": 2080,
+      "estimated_tokens": 9379,
+      "upload_candidate": true
+    },
+    {
+      "path": "workspace-studio/07_SECURITY_INSTRUCTIONS.md",
+      "sha256": "ed4d5884c10ee5ee6d9ea1aa77e5f0161b86335071a0540fb5266a8beec73f85",
+      "bytes": 3541,
+      "chars": 3428,
+      "words": 521,
+      "estimated_tokens": 857,
+      "upload_candidate": true
+    },
+    {
+      "path": "workspace-studio/BACKEND_PRIORITY_POLICY_PROPOSED.md",
+      "sha256": "75c7c1a4c3586cd3e5fec3dc490e70e1392125c2ec10641d84076ce260ac2f24",
+      "bytes": 8184,
+      "chars": 7987,
+      "words": 927,
+      "estimated_tokens": 1997,
+      "upload_candidate": false
+    },
+    {
+      "path": "workspace-studio/OUTPUT_SCHEMA.json",
+      "sha256": "f0c56545e08531a68cf2a4db727c29b50fb2249d452c66262033d6888d7aca00",
+      "bytes": 17097,
+      "chars": 17066,
+      "words": 1021,
+      "estimated_tokens": 4267,
+      "upload_candidate": true
+    },
+    {
+      "path": "workspace-studio/README.md",
+      "sha256": "efbc1c8696d15e442e95f3362342b5312e7f0d33125b092ca47fa8396e91f988",
+      "bytes": 6478,
+      "chars": 6283,
+      "words": 960,
+      "estimated_tokens": 1571,
+      "upload_candidate": false
+    },
+    {
+      "path": "workspace-studio/SKILL_INSTRUCTIONS.md",
+      "sha256": "f89e20bfc41610e81979425a7ec2c36415fd203a548adb89b6e13ea49569d04c",
+      "bytes": 8899,
+      "chars": 8690,
+      "words": 1290,
+      "estimated_tokens": 2173,
+      "upload_candidate": true
+    },
+    {
+      "path": "workspace-studio/WORKFLOW_PROMPT.md",
+      "sha256": "f0d9bc8e5466204904dd55b47db0282dc5896d13a064124f5030843955eac492",
+      "bytes": 9439,
+      "chars": 9337,
+      "words": 931,
+      "estimated_tokens": 2335,
+      "upload_candidate": true
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "source": "C:\\Users\\hp\\Desktop\\MailFlow\\benchmarks\\src",
+  "C1_controls": {
+    "C1a_codex_escaped_nul": {
+      "status": "security_review",
+      "route": "review",
+      "secret_in_request": false,
+      "secret_in_prompts_jsonl": false
+    },
+    "C1b_codex_escaped_backspace": {
+      "status": "security_review",
+      "route": "review",
+      "secret_in_request": false,
+      "secret_in_prompts_jsonl": false
+    },
+    "C1c_escaped_escape_char": {
+      "status": "security_review",
+      "route": "review",
+      "secret_in_request": false,
+      "secret_in_prompts_jsonl": false
+    },
+    "C1d_escaped_c1_control": {
+      "status": "security_review",
+      "route": "review",
+      "secret_in_request": false,
+      "secret_in_prompts_jsonl": false
+    },
+    "C1e_escaped_delete": {
+      "status": "security_review",
+      "route": "review",
+      "secret_in_request": false,
+      "secret_in_prompts_jsonl": false
+    },
+    "C1f_raw_nul": {
+      "status": "security_review",
+      "route": "review",
+      "secret_in_request": false,
+      "secret_in_prompts_jsonl": false
+    },
+    "F1_newline_tab_preserved": {
+      "status": "valid",
+      "route": "pass",
+      "sent_with_newline_and_tab": true
+    }
+  },
+  "R1_registry": {
+    "R1a_broadened_scope": {
+      "accepted_by_loader": false,
+      "exception": "RegistryError"
+    },
+    "R1b_duplicate_digest": {
+      "accepted_by_loader": false,
+      "exception": "RegistryError"
+    }
+  }
+}

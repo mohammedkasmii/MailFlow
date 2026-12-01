@@ -1,0 +1,104 @@
+{
+  "generated_by": "benchmarks/tools/plan_stage_budgets.py",
+  "note": "Estimated = heuristic tokens x dated prices. Worst-case reserved = what gemini/budget.py reserves for every possible attempt (minimum ceiling to run the whole stage). Neither is Google's invoice.",
+  "stage1_smoke": {
+    "configs": [
+      {
+        "config": "S1-LITE",
+        "model": "gemini-3.5-flash-lite",
+        "variant": "compact",
+        "thinking": "minimal",
+        "requests": 1,
+        "max_attempts_per_request": 1,
+        "estimated_usd": 0.0043,
+        "worst_case_reserved_usd": 0.0338
+      },
+      {
+        "config": "S1-FLASH",
+        "model": "gemini-3.8-flash",
+        "variant": "compact",
+        "thinking": "low",
+        "requests": 1,
+        "max_attempts_per_request": 1,
+        "estimated_usd": 0.0213,
+        "worst_case_reserved_usd": 0.1485
+      }
+    ],
+    "requests": 2,
+    "max_billable_attempts": 2,
+    "estimated_usd": 0.0257,
+    "worst_case_reserved_usd": 0.1823
+  },
+  "stage2_paired": {
+    "configs": [
+      {
+        "config": "A",
+        "model": "gemini-3.5-flash-lite",
+        "variant": "compact",
+        "thinking": "minimal",
+        "requests": 40,
+        "max_attempts_per_request": 1,
+        "estimated_usd": 0.1728,
+        "worst_case_reserved_usd": 1.3518
+      },
+      {
+        "config": "B",
+        "model": "gemini-3.8-flash",
+        "variant": "compact",
+        "thinking": "low",
+        "requests": 40,
+        "max_attempts_per_request": 1,
+        "estimated_usd": 0.8501,
+        "worst_case_reserved_usd": 5.9399
+      }
+    ],
+    "requests": 80,
+    "max_billable_attempts": 80,
+    "estimated_usd": 1.0229,
+    "worst_case_reserved_usd": 7.2917
+  },
+  "stage3_conditional_examples": {
+    "minimal": {
+      "configs": [
+        {
+          "config": "S3-minimal",
+          "model": "gemini-3.5-flash-lite",
+          "variant": "minimal",
+          "thinking": "minimal",
+          "requests": 40,
+          "max_attempts_per_request": 1,
+          "estimated_usd": 0.1131,
+          "worst_case_reserved_usd": 1.1079
+        }
+      ],
+      "requests": 40,
+      "max_billable_attempts": 40,
+      "estimated_usd": 0.1131,
+      "worst_case_reserved_usd": 1.1079
+    },
+    "complete": {
+      "configs": [
+        {
+          "config": "S3-complete",
+          "model": "gemini-3.5-flash-lite",
+          "variant": "complete",
+          "thinking": "minimal",
+          "requests": 40,
+          "max_attempts_per_request": 1,
+          "estimated_usd": 0.4927,
+          "worst_case_reserved_usd": 2.6587
+        }
+      ],
+      "requests": 40,
+      "max_billable_attempts": 40,
+      "estimated_usd": 0.4927,
+      "worst_case_reserved_usd": 2.6587
+    }
+  },
+  "stage4_escalation_simulation": {
+    "requests": 0,
+    "estimated_usd": 0.0,
+    "worst_case_reserved_usd": 0.0,
+    "note": "Computed offline from Stage 2 outputs; no new request."
+  }
+}

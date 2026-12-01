@@ -1,0 +1,8 @@
+Candidate business distinctions for a later controlled prompt test.
+This file is not part of the Phase 3.1 transport-isolation inference prompt.
+
+CAT_RAPPORT_PUBLICATION concerns publishing, republishing, delivering, or locating a report on a portal. CAT_RECTIFICATION_GARANTIE concerns correcting an omission, content error, guarantee, or procedure. Use both only when each has separate support in the current request.
+CAT_INFO_SUIVI is a confirmation or informational reply with no new business request. A stale subject or quoted request does not turn a current acknowledgement into a new task.
+CAT_DOCS_BASE covers administrative or evidentiary documents such as a registration card, police report, or claim statement. A generic attachment does not establish this category; a quotation, repair invoice, or HIFAD quittance keeps its own business category.
+CAT_A_QUALIFIER is a fallback only when no business category is reliable. If a plausible category has current evidence, keep it and route uncertainty to review instead.
+For multiple categories, require independent evidence for every secondary category. A mention of a report, invoice, or attachment alone does not prove an additional business request.
