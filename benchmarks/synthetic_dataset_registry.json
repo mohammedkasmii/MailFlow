@@ -69,6 +69,21 @@
       "registered_in": "Free-tier smoke-test corrections (2026-12-01), on the owner's written instruction after the Codex reviews of Phase 4.5.1 and commit 22960bd. Stage 1 compatibility smoke test only.",
       "review_status": "CODEX_REVIEWED (Phase 4.5.1 review: accepted for an API compatibility test only; registration itself pending Codex review of this change)",
       "provenance_review": "Content reviewed by Codex in Phase 4.5.1 (fictional; one case). Fictional authorship remains a reported provenance claim. Not an evaluation dataset; never scored."
+    },
+    {
+      "sha256": "31e3fe08990be3de8be47643ad2be9e5cbb17f97f023a411e3e99cd5929dba9d",
+      "file": "benchmarks/data/phase4_5_1/eval2_facts_dataset.json",
+      "dataset_kinds": [
+        "facts"
+      ],
+      "entry_points": [
+        "gemini_harness"
+      ],
+      "synthetic_basis": "40 fictional e-mails with canonical facts-first labels (EVAL2 0.2.0, 2026-12-01): exemple.invalid senders, bracketed placeholders, no agency data; EVAL2-01/04/10/17 rewritten to remove overlap with prompt examples; 13 cases carry provisional labels.",
+      "registered_on": "2026-12-01",
+      "registered_in": "Stage 2 proposal; effective only once applied after Codex approval and the owner's decision. Stage 2 EVAL2 accuracy benchmark only.",
+      "review_status": "PENDING_CODEX_REVIEW (registration takes effect only after explicit approval)",
+      "provenance_review": "Developer-authored fictional cases; content reviewed by Codex in Phase 4.5.1 (version 0.1.0); fictional authorship remains a reported provenance claim."
     }
   ]
 }

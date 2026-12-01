@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import time
 from pathlib import Path
 
 from ..output_contract import output_violations, provider_to_canonical
@@ -97,11 +98,18 @@ def load_contract(contract_dir: Path) -> dict:
 
 
 LIGHT_SCHEMA_FILE = "output_schema.light.gemini.json"
+# Stage 2 stop policy ("eval"): halt the whole run on these provider answers; anything else that is a model or
+# classification result is recorded and scored, never a reason to stop.
+STOP_HTTP_STATUSES = {400: "provider_request_or_schema_rejected", 401: "authentication_failure",
+                      403: "permission_failure", 429: "rate_limited"}
+EXECUTION_FAILURES = frozenset({"http_error", "timeout", "unexpected", "model_failed"})
 
 
 def run_benchmark(config: ExperimentConfig, dataset, client: GeminiInteractionsClient, *,
                   budget: ExperimentBudget | None = None, variants_dir: Path = VARIANTS_DIR,
-                  contract: dict | None = None, provider_schema_file: str = "output_schema.gemini.json") -> dict:
+                  contract: dict | None = None, provider_schema_file: str = "output_schema.gemini.json",
+                  response_transform=None, min_interval_seconds: float = 0.0, stop_policy: str | None = None,
+                  pace_clock=time.monotonic, pace_sleep=time.sleep) -> dict:
     """Run one configuration. ``dataset``: VerifiedDataset (required live) or a case list (mock only).
 
     Spending is charged by the client itself (live: the grant's budget; offline: the budget given to the
@@ -122,6 +130,9 @@ def run_benchmark(config: ExperimentConfig, dataset, client: GeminiInteractionsC
         full_schema, sub_parent = contract["full_schema"], contract["sub_parent"]
     config_hash = config.config_hash()
     records, stopped = [], False
+    stop_reason: str | None = None
+    last_start: float | None = None
+    consecutive_failures = 0
 
     def one_call(model, level, user, call_id):
         return client.call(request_id=call_id, model=model, system=system, user=user, schema=api_schema,
@@ -135,7 +146,7 @@ def run_benchmark(config: ExperimentConfig, dataset, client: GeminiInteractionsC
             record = {"case_id": case["case_id"], "repeat": repeat, "request_id": request_id, "calls": [],
                       "final_status": None, "final_output": None, "violations": []}
             if stopped:
-                record["final_status"] = "not_run_budget"
+                record["final_status"] = "not_run_stopped" if stop_reason and stop_reason != "budget" else "not_run_budget"
                 records.append(record)
                 continue
             user, screened, rules = gate(case["case_id"], case["input"], template)
@@ -152,11 +163,19 @@ def run_benchmark(config: ExperimentConfig, dataset, client: GeminiInteractionsC
                         break
                     plan.append((config.escalation_model, config.escalation_thinking_level))
                 model, level = plan[index]
+                if min_interval_seconds > 0:  # sequential pacing between request starts (rate limits)
+                    if last_start is not None:
+                        wait = last_start + min_interval_seconds - pace_clock()
+                        if wait > 0:
+                            pace_sleep(wait)
+                    last_start = pace_clock()
                 call = one_call(model, level, user, f"{request_id}-{index}")
+                if response_transform is not None and call.parsed is not None:
+                    call.parsed = response_transform(call.parsed)  # e.g. fictional -> canonical ids (local only)
                 if light and call.parsed is not None:
                     call.parsed = provider_to_canonical(call.parsed, _contract_version(full_schema))
                 if call.status in ("not_run_budget", "not_run_attempt_limit"):
-                    stopped = True
+                    stopped, stop_reason = True, "budget"
                     if index == 0:
                         record["final_status"] = call.status
                     call = None
@@ -186,15 +205,27 @@ def run_benchmark(config: ExperimentConfig, dataset, client: GeminiInteractionsC
                     record.update(final_status="valid" if not violations else "contract_violation",
                                   final_output=call.parsed, violations=violations)
                 if call.budget_refused or call.attempt_limited or (budget is not None and budget.halted):
-                    stopped = True
+                    stopped, stop_reason = True, "budget"
                     break
+                if stop_policy == "eval":
+                    if call.http_status in STOP_HTTP_STATUSES:
+                        stopped, stop_reason = True, STOP_HTTP_STATUSES[call.http_status]
+                    elif call.status in EXECUTION_FAILURES:
+                        consecutive_failures += 1
+                        if consecutive_failures >= 3:
+                            stopped, stop_reason = True, "three_consecutive_execution_failures"
+                    else:
+                        consecutive_failures = 0
+                    if stopped:
+                        break
             records.append(record)
     return {"config": config.to_dict(), "config_hash": config_hash,
             "system_prompt_sha256": hashlib.sha256(system.encode("utf-8")).hexdigest(),
             "dataset_sha256": dataset.sha256 if isinstance(dataset, VerifiedDataset) else None,
             "estimated_cost_usd": round(sum(c["cost_usd_estimated"] or 0.0 for r in records for c in r["calls"]), 8),
             "budget_charged_usd": round(sum(c["budget_charged_usd"] or 0.0 for r in records for c in r["calls"]), 8),
-            "stopped_on_budget": stopped, "budget_halted": budget.halted if budget is not None else None,
+            "stopped_on_budget": stopped, "stop_reason": stop_reason,
+            "budget_halted": budget.halted if budget is not None else None,
             "records": records}
 
 

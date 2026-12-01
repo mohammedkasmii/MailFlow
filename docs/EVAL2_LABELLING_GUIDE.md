@@ -120,3 +120,31 @@ Any change:
 A registered digest never covers edited bytes.
 
 The authoring aid used on 1 December 2026 is not part of the repository. The JSON files are the source of truth, and every label is re-validated by `benchmarks/tests/test_phase451_budget_boundary.py`.
+
+## 7. Version 0.2.0 (1 December 2026)
+
+**Status.** Dataset SHA-256 `31e3fe08990be3de8be47643ad2be9e5cbb17f97f023a411e3e99cd5929dba9d`, still `PENDING_CODEX_REVIEW` and not registered. A registration patch is prepared in `benchmarks/reports/stage2_eval2/`.
+
+**Rewritten cases (owner decision D2).** Each keeps its business coverage but changes the facts and the request structure.
+
+| Case | Prompt example it overlapped | New version | Text similarity to that example (before → after) |
+|---|---|---|---|
+| EVAL2-01 | STUDIO-EX-01 | A broker relays a repairer's "chiffrage" and asks for validation today | 0.37 → 0.34 (closest example now EX-05) |
+| EVAL2-04 | STUDIO-EX-09 | A corrected "chiffrage" whose previous reference "is no longer valid"; no "annule et remplace" wording | 0.37 → 0.36 |
+| EVAL2-10 | STUDIO-EX-14 | Additional repair quote with the injected instruction hidden in a signature footer | 0.52 → 0.34 |
+| EVAL2-17 | STUDIO-EX-04 | The insured sends a photo of the signed form and asks for the pick-up date; generic subject | 0.44 → 0.38 |
+
+**Remaining phrasing closeness.** Measured against the six examples actually present in the sanitised prompt, the highest similarity is EVAL2-14 vs STUDIO-EX-02 (0.58): both are "for information, validated document, no action". The two differ in business object (arrêt des valeurs vs devis) and in labels. It is listed here for the reviewer, not rewritten.
+
+**Label status (new per-case fields).** `label_status` is `provisional` or `unambiguous`, with `provisional_fields` and `provisional_reason`. 13 cases are provisional:
+
+| Cases | Provisional judgement |
+|---|---|
+| 01, 02, 03, 04, 08, 10, 27, 29 | Document analysis needed for a quote or invoice PDF (§5, call 1) |
+| 13 | Primary routing (§5, call 3) |
+| 17 | Employee clarification pending |
+| 23 | PEC not read (§5, call 2) |
+| 25 | Cancellation routing (§5, call 4) |
+| 30 | Conflict policy (§5, call 6) |
+
+Accuracy is reported separately for the 27 unambiguous and the 13 provisional cases.

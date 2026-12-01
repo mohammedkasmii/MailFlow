@@ -522,7 +522,11 @@ def test_authorise_live_refuses_fixture_mismatched_or_unallowed(tmp_path, monkey
 
 def test_unregistered_datasets_are_refused_by_the_canonical_registry(tmp_path):
     budget = ExperimentBudget("LIVE-T", 0.25, tmp_path / "l.jsonl")
-    for path in (EVAL2,):
+    data = json.loads(EVAL2.read_text(encoding="utf-8"))
+    data["dataset_id"] = "temporary-unregistered-copy"
+    probe = tmp_path / "eval2_copy.json"
+    probe.write_bytes(json.dumps(data, ensure_ascii=False).encode("utf-8"))
+    for path in (probe,):
         registry, digest = _injected_registry(path)
         dataset = verify_dataset(path, "facts", registry)
         with pytest.raises(ExecutionBoundaryError, match="canonical"):
@@ -544,13 +548,15 @@ def test_verified_dataset_cannot_be_forged_or_mutated():
 
 def test_new_datasets_are_not_registered_and_historical_scopes_are_unchanged():
     harness_scopes = {s for s in REVIEWED_SCOPES if s[2] == "gemini_harness"}
-    assert len(REVIEWED_SCOPES) == 7 and harness_scopes == {(smoke.SMOKE_SHA256, "facts", "gemini_harness")}
+    eval2_digest = hashlib.sha256(EVAL2.read_bytes()).hexdigest()
+    assert len(REVIEWED_SCOPES) == 8 and harness_scopes == {(smoke.SMOKE_SHA256, "facts", "gemini_harness"),
+                                                            (eval2_digest, "facts", "gemini_harness")}
     registry = SyntheticRegistry.load()
-    for path in (EVAL2, HELD):
+    for path in (HELD,):
         with pytest.raises(UnregisteredDatasetError):
             verify_dataset(path, "facts", registry)
     registered = json.loads((ROOT / "benchmarks/synthetic_dataset_registry.json").read_text(encoding="utf-8"))
-    digests = {hashlib.sha256(p.read_bytes()).hexdigest() for p in (EVAL2, HELD)}
+    digests = {hashlib.sha256(p.read_bytes()).hexdigest() for p in (HELD,)}
     assert not digests & {d["sha256"] for d in registered["datasets"]}
 
 

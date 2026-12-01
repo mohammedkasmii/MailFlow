@@ -10,7 +10,9 @@ from .pricing import MODELS
 
 # "synthetic_compat": synthetic-only payload for the one-request free-tier compatibility test
 # (benchmarks/prompts/compat_synthetic; no knowledge-base content, neutral ids).
-VARIANTS = ("minimal", "compact", "complete", "synthetic_compat")
+# "compact_sanitized": compact prompt with pending-confidentiality terms replaced (Stage 2 EVAL2 benchmark,
+# benchmarks/prompts/eval2_sanitized).
+VARIANTS = ("minimal", "compact", "complete", "synthetic_compat", "compact_sanitized")
 ESCALATION_TRIGGERS = frozenset({"invalid_output", "contract_violation", "uncertain_category", "ambiguous_request",
                                  "missing_context", "action_unknown"})
 

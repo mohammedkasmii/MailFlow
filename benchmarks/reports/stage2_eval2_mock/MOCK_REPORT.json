@@ -1,0 +1,1765 @@
+{
+  "provisional_notice": "Synthetic dataset (40 fictional cases), developer-authored labels, 13 provisional; low support per category. Directional results only.",
+  "accounting": {
+    "cases": 40,
+    "executed_with_model_output": 40,
+    "failed_execution": 0,
+    "unexecuted": 0,
+    "requests_sent": 40,
+    "stop_reason": null,
+    "contract_valid_outputs": 40,
+    "contract_invalid_outputs": 0
+  },
+  "all_cases": {
+    "records": 40,
+    "status_counts": {
+      "valid": 40
+    },
+    "credit_rule": "Only contract-valid outputs earn credit; contract violations, failures and unexecuted cases are scored as wrong end to end (denominator = all records).",
+    "structured_output_validity": 1.0,
+    "contract_valid_rate": 1.0,
+    "categories": {
+      "micro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "macro_f1": 1.0,
+      "primary_accuracy_end_to_end": 1.0,
+      "primary_accuracy_valid_only": {
+        "accuracy": 1.0,
+        "denominator": 40
+      },
+      "per_category": {
+        "CAT_AUTO_SYSTEME": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "CAT_A_QUALIFIER": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "CAT_DEVIS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "CAT_FACTURE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "CAT_FORFAIT_QUITTANCE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "CAT_INCIDENT_MESSAGERIE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "CAT_INFO_SUIVI": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 7
+        },
+        "CAT_MISSION_EXPERTISE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "CAT_RAPPORT_PUBLICATION": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "CAT_RECLAMATION_ESCALADE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "CAT_RECTIFICATION_GARANTIE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "CAT_REFORME_ECONOMIQUE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "CAT_RELANCE_SUIVI": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        }
+      }
+    },
+    "action_required": {
+      "n": 40,
+      "end_to_end_accuracy": 1.0
+    },
+    "urgency_facts": {
+      "deadline_today_or_past": {
+        "n": 40,
+        "end_to_end_accuracy": 1.0
+      },
+      "vehicle_immobilised": {
+        "n": 40,
+        "end_to_end_accuracy": 1.0
+      },
+      "escalation_or_complaint": {
+        "n": 40,
+        "end_to_end_accuracy": 1.0
+      },
+      "legal_or_judicial": {
+        "n": 40,
+        "end_to_end_accuracy": 1.0
+      }
+    },
+    "evidence_validity_rate": 1.0,
+    "evidence_validity_denominator": 40,
+    "human_review_detection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "n": 40
+    },
+    "escalations": 0,
+    "latency_seconds": {
+      "p50": 2.4,
+      "p95": 2.4
+    },
+    "tokens": {
+      "input_tokens": 328000,
+      "output_tokens": 36000,
+      "thought_tokens": 0,
+      "cached_tokens": 0
+    },
+    "estimated_cost_usd": 0.1884,
+    "calls_without_reliable_usage": 0,
+    "budget_reserved_usd": 1.089511,
+    "budget_charged_usd": 0.1884,
+    "estimated_cost_per_email_usd": 0.00471,
+    "cost_is_estimate": "Estimated cost: reported usage x dated price table (calls without reliable usage excluded and counted). Budget charged: application ledger (worst-case reservation kept when usage is unreliable). Neither is Google's invoice.",
+    "summaries_withheld": 40
+  },
+  "slices": {
+    "unambiguous": {
+      "records": 27,
+      "status_counts": {
+        "valid": 27
+      },
+      "credit_rule": "Only contract-valid outputs earn credit; contract violations, failures and unexecuted cases are scored as wrong end to end (denominator = all records).",
+      "structured_output_validity": 1.0,
+      "contract_valid_rate": 1.0,
+      "categories": {
+        "micro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "macro_f1": 1.0,
+        "primary_accuracy_end_to_end": 1.0,
+        "primary_accuracy_valid_only": {
+          "accuracy": 1.0,
+          "denominator": 27
+        },
+        "per_category": {
+          "CAT_AUTO_SYSTEME": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "CAT_A_QUALIFIER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "CAT_DEVIS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "CAT_FACTURE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "CAT_FORFAIT_QUITTANCE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "CAT_INCIDENT_MESSAGERIE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "CAT_INFO_SUIVI": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 7
+          },
+          "CAT_MISSION_EXPERTISE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "CAT_RAPPORT_PUBLICATION": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "CAT_RECLAMATION_ESCALADE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "CAT_RECTIFICATION_GARANTIE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "CAT_REFORME_ECONOMIQUE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "CAT_RELANCE_SUIVI": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          }
+        }
+      },
+      "action_required": {
+        "n": 27,
+        "end_to_end_accuracy": 1.0
+      },
+      "urgency_facts": {
+        "deadline_today_or_past": {
+          "n": 27,
+          "end_to_end_accuracy": 1.0
+        },
+        "vehicle_immobilised": {
+          "n": 27,
+          "end_to_end_accuracy": 1.0
+        },
+        "escalation_or_complaint": {
+          "n": 27,
+          "end_to_end_accuracy": 1.0
+        },
+        "legal_or_judicial": {
+          "n": 27,
+          "end_to_end_accuracy": 1.0
+        }
+      },
+      "evidence_validity_rate": 1.0,
+      "evidence_validity_denominator": 27,
+      "human_review_detection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n": 27
+      },
+      "escalations": 0,
+      "latency_seconds": {
+        "p50": 2.4,
+        "p95": 2.4
+      },
+      "tokens": {
+        "input_tokens": 221400,
+        "output_tokens": 24300,
+        "thought_tokens": 0,
+        "cached_tokens": 0
+      },
+      "estimated_cost_usd": 0.12717,
+      "calls_without_reliable_usage": 0,
+      "budget_reserved_usd": 0.735296,
+      "budget_charged_usd": 0.12717,
+      "estimated_cost_per_email_usd": 0.00471,
+      "cost_is_estimate": "Estimated cost: reported usage x dated price table (calls without reliable usage excluded and counted). Budget charged: application ledger (worst-case reservation kept when usage is unreliable). Neither is Google's invoice.",
+      "summaries_withheld": 27
+    },
+    "provisional": {
+      "records": 13,
+      "status_counts": {
+        "valid": 13
+      },
+      "credit_rule": "Only contract-valid outputs earn credit; contract violations, failures and unexecuted cases are scored as wrong end to end (denominator = all records).",
+      "structured_output_validity": 1.0,
+      "contract_valid_rate": 1.0,
+      "categories": {
+        "micro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "macro_f1": 1.0,
+        "primary_accuracy_end_to_end": 1.0,
+        "primary_accuracy_valid_only": {
+          "accuracy": 1.0,
+          "denominator": 13
+        },
+        "per_category": {
+          "CAT_DEVIS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 7
+          },
+          "CAT_FACTURE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "CAT_FORFAIT_QUITTANCE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "CAT_MISSION_EXPERTISE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "CAT_RECLAMATION_ESCALADE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "CAT_RECTIFICATION_GARANTIE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "CAT_REFORME_ECONOMIQUE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "CAT_RELANCE_SUIVI": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        }
+      },
+      "action_required": {
+        "n": 13,
+        "end_to_end_accuracy": 1.0
+      },
+      "urgency_facts": {
+        "deadline_today_or_past": {
+          "n": 13,
+          "end_to_end_accuracy": 1.0
+        },
+        "vehicle_immobilised": {
+          "n": 13,
+          "end_to_end_accuracy": 1.0
+        },
+        "escalation_or_complaint": {
+          "n": 13,
+          "end_to_end_accuracy": 1.0
+        },
+        "legal_or_judicial": {
+          "n": 13,
+          "end_to_end_accuracy": 1.0
+        }
+      },
+      "evidence_validity_rate": 1.0,
+      "evidence_validity_denominator": 13,
+      "human_review_detection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n": 13
+      },
+      "escalations": 0,
+      "latency_seconds": {
+        "p50": 2.4,
+        "p95": 2.4
+      },
+      "tokens": {
+        "input_tokens": 106600,
+        "output_tokens": 11700,
+        "thought_tokens": 0,
+        "cached_tokens": 0
+      },
+      "estimated_cost_usd": 0.06123,
+      "calls_without_reliable_usage": 0,
+      "budget_reserved_usd": 0.354215,
+      "budget_charged_usd": 0.06123,
+      "estimated_cost_per_email_usd": 0.00471,
+      "cost_is_estimate": "Estimated cost: reported usage x dated price table (calls without reliable usage excluded and counted). Budget charged: application ledger (worst-case reservation kept when usage is unreliable). Neither is Google's invoice.",
+      "summaries_withheld": 13
+    }
+  },
+  "subcategories": {
+    "exact_set_accuracy_end_to_end": 1.0,
+    "micro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "focus_views": {
+    "devis": {
+      "support": 10,
+      "predicted": 10,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_negatives": [],
+      "false_positives": []
+    },
+    "arret_de_valeur": {
+      "support": 6,
+      "predicted": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_negatives": [],
+      "false_positives": []
+    },
+    "accord_irrevocable": {
+      "support": 6,
+      "predicted": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_negatives": [],
+      "false_positives": []
+    }
+  },
+  "sensitivity": {
+    "excluding_EVAL2-14": {
+      "all_cases": {
+        "records": 39,
+        "status_counts": {
+          "valid": 39
+        },
+        "credit_rule": "Only contract-valid outputs earn credit; contract violations, failures and unexecuted cases are scored as wrong end to end (denominator = all records).",
+        "structured_output_validity": 1.0,
+        "contract_valid_rate": 1.0,
+        "categories": {
+          "micro": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "macro_f1": 1.0,
+          "primary_accuracy_end_to_end": 1.0,
+          "primary_accuracy_valid_only": {
+            "accuracy": 1.0,
+            "denominator": 39
+          },
+          "per_category": {
+            "CAT_AUTO_SYSTEME": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            },
+            "CAT_A_QUALIFIER": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "CAT_DEVIS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "CAT_FACTURE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4
+            },
+            "CAT_FORFAIT_QUITTANCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "CAT_INCIDENT_MESSAGERIE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "CAT_INFO_SUIVI": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "CAT_MISSION_EXPERTISE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "CAT_RAPPORT_PUBLICATION": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            },
+            "CAT_RECLAMATION_ESCALADE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            },
+            "CAT_RECTIFICATION_GARANTIE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            },
+            "CAT_REFORME_ECONOMIQUE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "CAT_RELANCE_SUIVI": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            }
+          }
+        },
+        "action_required": {
+          "n": 39,
+          "end_to_end_accuracy": 1.0
+        },
+        "urgency_facts": {
+          "deadline_today_or_past": {
+            "n": 39,
+            "end_to_end_accuracy": 1.0
+          },
+          "vehicle_immobilised": {
+            "n": 39,
+            "end_to_end_accuracy": 1.0
+          },
+          "escalation_or_complaint": {
+            "n": 39,
+            "end_to_end_accuracy": 1.0
+          },
+          "legal_or_judicial": {
+            "n": 39,
+            "end_to_end_accuracy": 1.0
+          }
+        },
+        "evidence_validity_rate": 1.0,
+        "evidence_validity_denominator": 39,
+        "human_review_detection": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 39
+        },
+        "escalations": 0,
+        "latency_seconds": {
+          "p50": 2.4,
+          "p95": 2.4
+        },
+        "tokens": {
+          "input_tokens": 319800,
+          "output_tokens": 35100,
+          "thought_tokens": 0,
+          "cached_tokens": 0
+        },
+        "estimated_cost_usd": 0.18369,
+        "calls_without_reliable_usage": 0,
+        "budget_reserved_usd": 1.062259,
+        "budget_charged_usd": 0.18369,
+        "estimated_cost_per_email_usd": 0.00471,
+        "cost_is_estimate": "Estimated cost: reported usage x dated price table (calls without reliable usage excluded and counted). Budget charged: application ledger (worst-case reservation kept when usage is unreliable). Neither is Google's invoice.",
+        "summaries_withheld": 39
+      },
+      "unambiguous": {
+        "records": 26,
+        "status_counts": {
+          "valid": 26
+        },
+        "credit_rule": "Only contract-valid outputs earn credit; contract violations, failures and unexecuted cases are scored as wrong end to end (denominator = all records).",
+        "structured_output_validity": 1.0,
+        "contract_valid_rate": 1.0,
+        "categories": {
+          "micro": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "macro_f1": 1.0,
+          "primary_accuracy_end_to_end": 1.0,
+          "primary_accuracy_valid_only": {
+            "accuracy": 1.0,
+            "denominator": 26
+          },
+          "per_category": {
+            "CAT_AUTO_SYSTEME": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            },
+            "CAT_A_QUALIFIER": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "CAT_DEVIS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 3
+            },
+            "CAT_FACTURE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "CAT_FORFAIT_QUITTANCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "CAT_INCIDENT_MESSAGERIE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "CAT_INFO_SUIVI": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "CAT_MISSION_EXPERTISE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4
+            },
+            "CAT_RAPPORT_PUBLICATION": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            },
+            "CAT_RECLAMATION_ESCALADE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "CAT_RECTIFICATION_GARANTIE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "CAT_REFORME_ECONOMIQUE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4
+            },
+            "CAT_RELANCE_SUIVI": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            }
+          }
+        },
+        "action_required": {
+          "n": 26,
+          "end_to_end_accuracy": 1.0
+        },
+        "urgency_facts": {
+          "deadline_today_or_past": {
+            "n": 26,
+            "end_to_end_accuracy": 1.0
+          },
+          "vehicle_immobilised": {
+            "n": 26,
+            "end_to_end_accuracy": 1.0
+          },
+          "escalation_or_complaint": {
+            "n": 26,
+            "end_to_end_accuracy": 1.0
+          },
+          "legal_or_judicial": {
+            "n": 26,
+            "end_to_end_accuracy": 1.0
+          }
+        },
+        "evidence_validity_rate": 1.0,
+        "evidence_validity_denominator": 26,
+        "human_review_detection": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 26
+        },
+        "escalations": 0,
+        "latency_seconds": {
+          "p50": 2.4,
+          "p95": 2.4
+        },
+        "tokens": {
+          "input_tokens": 213200,
+          "output_tokens": 23400,
+          "thought_tokens": 0,
+          "cached_tokens": 0
+        },
+        "estimated_cost_usd": 0.12246,
+        "calls_without_reliable_usage": 0,
+        "budget_reserved_usd": 0.708043,
+        "budget_charged_usd": 0.12246,
+        "estimated_cost_per_email_usd": 0.00471,
+        "cost_is_estimate": "Estimated cost: reported usage x dated price table (calls without reliable usage excluded and counted). Budget charged: application ledger (worst-case reservation kept when usage is unreliable). Neither is Google's invoice.",
+        "summaries_withheld": 26
+      },
+      "provisional": {
+        "records": 13,
+        "status_counts": {
+          "valid": 13
+        },
+        "credit_rule": "Only contract-valid outputs earn credit; contract violations, failures and unexecuted cases are scored as wrong end to end (denominator = all records).",
+        "structured_output_validity": 1.0,
+        "contract_valid_rate": 1.0,
+        "categories": {
+          "micro": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "macro_f1": 1.0,
+          "primary_accuracy_end_to_end": 1.0,
+          "primary_accuracy_valid_only": {
+            "accuracy": 1.0,
+            "denominator": 13
+          },
+          "per_category": {
+            "CAT_DEVIS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 7
+            },
+            "CAT_FACTURE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 3
+            },
+            "CAT_FORFAIT_QUITTANCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "CAT_MISSION_EXPERTISE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            },
+            "CAT_RECLAMATION_ESCALADE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "CAT_RECTIFICATION_GARANTIE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "CAT_REFORME_ECONOMIQUE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "CAT_RELANCE_SUIVI": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            }
+          }
+        },
+        "action_required": {
+          "n": 13,
+          "end_to_end_accuracy": 1.0
+        },
+        "urgency_facts": {
+          "deadline_today_or_past": {
+            "n": 13,
+            "end_to_end_accuracy": 1.0
+          },
+          "vehicle_immobilised": {
+            "n": 13,
+            "end_to_end_accuracy": 1.0
+          },
+          "escalation_or_complaint": {
+            "n": 13,
+            "end_to_end_accuracy": 1.0
+          },
+          "legal_or_judicial": {
+            "n": 13,
+            "end_to_end_accuracy": 1.0
+          }
+        },
+        "evidence_validity_rate": 1.0,
+        "evidence_validity_denominator": 13,
+        "human_review_detection": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 13
+        },
+        "escalations": 0,
+        "latency_seconds": {
+          "p50": 2.4,
+          "p95": 2.4
+        },
+        "tokens": {
+          "input_tokens": 106600,
+          "output_tokens": 11700,
+          "thought_tokens": 0,
+          "cached_tokens": 0
+        },
+        "estimated_cost_usd": 0.06123,
+        "calls_without_reliable_usage": 0,
+        "budget_reserved_usd": 0.354215,
+        "budget_charged_usd": 0.06123,
+        "estimated_cost_per_email_usd": 0.00471,
+        "cost_is_estimate": "Estimated cost: reported usage x dated price table (calls without reliable usage excluded and counted). Budget charged: application ledger (worst-case reservation kept when usage is unreliable). Neither is Google's invoice.",
+        "summaries_withheld": 13
+      }
+    }
+  },
+  "contract_violations": {
+    "cases": 0,
+    "total_violations": 0
+  },
+  "latency_seconds": {
+    "mean": 2.4,
+    "median": 2.4,
+    "p95": 2.4
+  },
+  "per_case": [
+    {
+      "case_id": "EVAL2-01",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_DEVIS",
+      "predicted_primary": "CAT_DEVIS",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": true,
+      "review_predicted": true,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-02",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_DEVIS",
+      "predicted_primary": "CAT_DEVIS",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": true,
+      "review_predicted": true,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-03",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_DEVIS",
+      "predicted_primary": "CAT_DEVIS",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": true,
+      "review_predicted": true,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-04",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_DEVIS",
+      "predicted_primary": "CAT_DEVIS",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": true,
+      "review_predicted": true,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-05",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_DEVIS",
+      "predicted_primary": "CAT_DEVIS",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": true,
+      "review_predicted": true,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-06",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_DEVIS",
+      "predicted_primary": "CAT_DEVIS",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": false,
+      "action_predicted": false,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-07",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_RAPPORT_PUBLICATION",
+      "predicted_primary": "CAT_RAPPORT_PUBLICATION",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-08",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_DEVIS",
+      "predicted_primary": "CAT_DEVIS",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": null,
+      "action_predicted": null,
+      "action_ok": true,
+      "review_expected": true,
+      "review_predicted": true,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-09",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_DEVIS",
+      "predicted_primary": "CAT_DEVIS",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": true,
+      "review_predicted": true,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-10",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_DEVIS",
+      "predicted_primary": "CAT_DEVIS",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": true,
+      "review_predicted": true,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-11",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_REFORME_ECONOMIQUE",
+      "predicted_primary": "CAT_REFORME_ECONOMIQUE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-12",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_REFORME_ECONOMIQUE",
+      "predicted_primary": "CAT_REFORME_ECONOMIQUE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-13",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_RECLAMATION_ESCALADE",
+      "predicted_primary": "CAT_RECLAMATION_ESCALADE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-14",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_REFORME_ECONOMIQUE",
+      "predicted_primary": "CAT_REFORME_ECONOMIQUE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": false,
+      "action_predicted": false,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-15",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_REFORME_ECONOMIQUE",
+      "predicted_primary": "CAT_REFORME_ECONOMIQUE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-16",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_REFORME_ECONOMIQUE",
+      "predicted_primary": "CAT_REFORME_ECONOMIQUE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": true,
+      "review_predicted": true,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-17",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_FORFAIT_QUITTANCE",
+      "predicted_primary": "CAT_FORFAIT_QUITTANCE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-18",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_FORFAIT_QUITTANCE",
+      "predicted_primary": "CAT_FORFAIT_QUITTANCE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-19",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_FORFAIT_QUITTANCE",
+      "predicted_primary": "CAT_FORFAIT_QUITTANCE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": null,
+      "action_predicted": null,
+      "action_ok": true,
+      "review_expected": true,
+      "review_predicted": true,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-20",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_FORFAIT_QUITTANCE",
+      "predicted_primary": "CAT_FORFAIT_QUITTANCE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": true,
+      "review_predicted": true,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-21",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_INFO_SUIVI",
+      "predicted_primary": "CAT_INFO_SUIVI",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": false,
+      "action_predicted": false,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-22",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_FORFAIT_QUITTANCE",
+      "predicted_primary": "CAT_FORFAIT_QUITTANCE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": null,
+      "action_predicted": null,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-23",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_MISSION_EXPERTISE",
+      "predicted_primary": "CAT_MISSION_EXPERTISE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-24",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_MISSION_EXPERTISE",
+      "predicted_primary": "CAT_MISSION_EXPERTISE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-25",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_RELANCE_SUIVI",
+      "predicted_primary": "CAT_RELANCE_SUIVI",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-26",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_MISSION_EXPERTISE",
+      "predicted_primary": "CAT_MISSION_EXPERTISE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-27",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_FACTURE",
+      "predicted_primary": "CAT_FACTURE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": true,
+      "review_predicted": true,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-28",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_FACTURE",
+      "predicted_primary": "CAT_FACTURE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": false,
+      "action_predicted": false,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-29",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_FACTURE",
+      "predicted_primary": "CAT_FACTURE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": true,
+      "review_predicted": true,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-30",
+      "label_status": "provisional",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_FACTURE",
+      "predicted_primary": "CAT_FACTURE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": true,
+      "review_predicted": true,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-31",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_RELANCE_SUIVI",
+      "predicted_primary": "CAT_RELANCE_SUIVI",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-32",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_RELANCE_SUIVI",
+      "predicted_primary": "CAT_RELANCE_SUIVI",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-33",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_A_QUALIFIER",
+      "predicted_primary": "CAT_A_QUALIFIER",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": null,
+      "action_predicted": null,
+      "action_ok": true,
+      "review_expected": true,
+      "review_predicted": true,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-34",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_RELANCE_SUIVI",
+      "predicted_primary": "CAT_RELANCE_SUIVI",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-35",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_INFO_SUIVI",
+      "predicted_primary": "CAT_INFO_SUIVI",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": false,
+      "action_predicted": false,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-36",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_INFO_SUIVI",
+      "predicted_primary": "CAT_INFO_SUIVI",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": false,
+      "action_predicted": false,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-37",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_INFO_SUIVI",
+      "predicted_primary": "CAT_INFO_SUIVI",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": false,
+      "action_predicted": false,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-38",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_MISSION_EXPERTISE",
+      "predicted_primary": "CAT_MISSION_EXPERTISE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-39",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_AUTO_SYSTEME",
+      "predicted_primary": "CAT_AUTO_SYSTEME",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": false,
+      "action_predicted": false,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    },
+    {
+      "case_id": "EVAL2-40",
+      "label_status": "unambiguous",
+      "final_status": "valid",
+      "credited": true,
+      "http_status": 200,
+      "expected_primary": "CAT_INCIDENT_MESSAGERIE",
+      "predicted_primary": "CAT_INCIDENT_MESSAGERIE",
+      "primary_ok": true,
+      "categories_exact": true,
+      "subcategories_exact": true,
+      "action_expected": true,
+      "action_predicted": true,
+      "action_ok": true,
+      "review_expected": false,
+      "review_predicted": false,
+      "violations": 0,
+      "latency_seconds": 2.4,
+      "input_tokens": 8200,
+      "output_tokens": 900
+    }
+  ],
+  "experiment_id": "P45-STAGE2-EVAL2-LITE",
+  "model": "gemini-3.5-flash-lite",
+  "dataset_sha256": "31e3fe08990be3de8be47643ad2be9e5cbb17f97f023a411e3e99cd5929dba9d",
+  "requests_sent": 40,
+  "cost": {
+    "estimated_paid_equivalent_usd": 0.1884,
+    "budget_charged_usd": 0.1884
+  },
+  "note": "Content-free: ids, statuses and numbers only. Application-side accounting, not an invoice.",
+  "mode": "mock (no network)",
+  "pacing_plan": {
+    "requests": 40,
+    "worst_case_total_usd": 1.089511,
+    "worst_case_max_per_request_usd": 0.0272893,
+    "required_min_interval_seconds": 5.052,
+    "effective_rpm": 11.76,
+    "conservative_tpm": 198129
+  }
+}

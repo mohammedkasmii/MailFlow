@@ -1,0 +1,79 @@
+{
+  "purpose": "Stage 2 EVAL2 accuracy benchmark: sanitised compact prompt (owner decision D1). Pending owner manual review before any transmission.",
+  "generator": "tools/build_eval2_sanitized_prompt.py",
+  "sources": {
+    "benchmarks/prompts/phase4_5/compact.system.md": "66e0537799c3dfd881eb53d76c7738452ff4cb00327ffbedb24a8e0c90902ec4",
+    "benchmarks/prompts/phase4_5/user_template.txt": "b1cf0b72b1d2de8538474f4df41756541b1e8a4066db4ba02b168ca04ae0f664",
+    "benchmarks/prompts/compat_synthetic/output_schema.light.gemini.json": "cc5f64fc2fff1ad906813b02a198cf8a126fcf86d4e98611c75eb27b21d1ef22"
+  },
+  "replacements": [
+    {
+      "replaced": "text",
+      "count": 1
+    },
+    {
+      "replaced": "text",
+      "count": 1
+    },
+    {
+      "replaced": "text",
+      "count": 1
+    },
+    {
+      "replaced": "text",
+      "count": 1
+    },
+    {
+      "replaced": "identifier",
+      "fictional": "SUB_QUITTANCE_PROC_RAPIDE_SIGNEE",
+      "count": 1
+    },
+    {
+      "replaced": "identifier",
+      "fictional": "SUB_NOTIF_PORTAIL_A",
+      "count": 1
+    },
+    {
+      "replaced": "identifier",
+      "fictional": "SUB_NOTIF_PORTAIL_B",
+      "count": 1
+    }
+  ],
+  "id_mapping": "id_mapping.json (fictional -> canonical, applied to responses before canonical validation)",
+  "scan": {
+    "hits": 0,
+    "checked": [
+      "redaction-map terms",
+      "pending terms HIFAD/CID/FMSAR/Amane/OMEGA/ARDEX",
+      "the three sensitive canonical ids",
+      "internal rule references (EDGE-n)",
+      "detail ids (DET_)",
+      "non-reserved domains"
+    ]
+  },
+  "manual_review_notes": [
+    "Anonymised placeholders kept: [PORTAIL_A], [PORTAIL_B], [ASSISTEUR_A], [APPLICATION_PHOTO_A], [AUTH_REDACTED] (labels of the approved redaction scheme, decision 4 of the Phase 4.3.1 report still open).",
+    "Generic sector and technical acronyms kept: PEC, FFT, RC, DC, DTA, EAD, GED, RDV, OTP, SMTP, VIN, Excel.",
+    "Canonical taxonomy ids kept unchanged except the three mapped ids; they describe generic business categories (e.g. CAT_DEVIS, SUB_ARRET_VALEURS).",
+    "The six fictional prompt examples (STUDIO-EX-01, -02, -07, -09, -14, -17) are kept; they are already fictional and EVAL2 was rewritten to avoid overlapping them.",
+    "Role wording kept: 'cabinet d'expertise automobile', 'référente messagerie' (no name)."
+  ],
+  "files": [
+    {
+      "path": "benchmarks/prompts/eval2_sanitized/compact_sanitized.system.md",
+      "sha256": "e742af493f434a0b7ffaa0e1c1dfc1ca60d8c094f6f392a0a41fae4d06beb10e"
+    },
+    {
+      "path": "benchmarks/prompts/eval2_sanitized/id_mapping.json",
+      "sha256": "a9fa69ad5ce42b06eb2b6a07a1e2f33e139d1f41815db6e9949eb52f3b35ea05"
+    },
+    {
+      "path": "benchmarks/prompts/eval2_sanitized/output_schema.light.gemini.json",
+      "sha256": "cc5f64fc2fff1ad906813b02a198cf8a126fcf86d4e98611c75eb27b21d1ef22"
+    },
+    {
+      "path": "benchmarks/prompts/eval2_sanitized/user_template.txt",
+      "sha256": "b1cf0b72b1d2de8538474f4df41756541b1e8a4066db4ba02b168ca04ae0f664"
+    }
+  ]
+}

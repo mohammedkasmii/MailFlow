@@ -35,6 +35,8 @@ REVIEWED_SCOPES = frozenset({
     ("1b4e4d415e6d9ec7307d457b48664eaed93dd72dcccf2740d9199219409779ef", "synthetic", "runner_v2_candidate"),
     # Phase 4.5.2 proposal (Stage 1 smoke only): benchmarks/data/phase4_5_1/smoke_case.json
     ("81fa74c3a685ccc35b19d9a470a87ee5ed4de69dba922377128a28293753cac4", "facts", "gemini_harness"),
+    # Stage 2 proposal (EVAL2 0.2.0 accuracy benchmark only): benchmarks/data/phase4_5_1/eval2_facts_dataset.json
+    ("31e3fe08990be3de8be47643ad2be9e5cbb17f97f023a411e3e99cd5929dba9d", "facts", "gemini_harness"),
 })
 _REQUIRED_FIELDS = ("sha256", "file", "dataset_kinds", "entry_points", "synthetic_basis",
                     "registered_on", "registered_in", "review_status")

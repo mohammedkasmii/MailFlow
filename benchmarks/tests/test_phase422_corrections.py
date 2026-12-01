@@ -37,12 +37,14 @@ _EMAILS = "248715573941f39c9007e15fbcee110ef14a768d8135ab170ccaa1beca241d72"  # 
 _CHALLENGE = "e799aaad692fa67d0e606d4350aca537da5a530ac74cdca89e97502b155d093e"  # data/development_challenge.json
 _PHASE31 = "1b4e4d415e6d9ec7307d457b48664eaed93dd72dcccf2740d9199219409779ef"  # data/phase31_synthetic.json
 _SMOKE = "81fa74c3a685ccc35b19d9a470a87ee5ed4de69dba922377128a28293753cac4"  # data/phase4_5_1/smoke_case.json
+_EVAL2 = "31e3fe08990be3de8be47643ad2be9e5cbb17f97f023a411e3e99cd5929dba9d"  # data/phase4_5_1/eval2_facts_dataset.json
 PINNED_REGISTRY_SCOPES = {
     (_EMAILS, "original", "runner_v1"), (_EMAILS, "original", "runner_v2_legacy"),
     (_EMAILS, "original", "runner_v2_candidate"),
     (_CHALLENGE, "challenge", "runner_v2_legacy"), (_CHALLENGE, "challenge", "runner_v2_candidate"),
     (_PHASE31, "synthetic", "runner_v2_candidate"),
     (_SMOKE, "facts", "gemini_harness"),  # Phase 4.5.2 proposal: Stage 1 smoke only
+    (_EVAL2, "facts", "gemini_harness"),  # Stage 2 proposal: EVAL2 accuracy benchmark only
 }
 PINNED_REGISTRY_DIGESTS = {digest for digest, _, _ in PINNED_REGISTRY_SCOPES}
 

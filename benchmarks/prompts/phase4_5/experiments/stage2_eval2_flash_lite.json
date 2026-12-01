@@ -1,0 +1,27 @@
+{
+  "stage": "2-eval2-flash-lite",
+  "status": "PROPOSED — NOT AUTHORISED. Requires: owner manual review of the sanitised prompt, Codex review and the reviewed registration of the EVAL2 digest, then a written authorisation bound to the values below.",
+  "experiment_id": "P45-STAGE2-EVAL2-LITE",
+  "mode": "stage2_eval2_flash_lite",
+  "purpose": "Classification accuracy of gemini-3.5-flash-lite on the 40 fictional EVAL2 cases with the sanitised compact prompt and the lightweight provider schema; full canonical validation locally.",
+  "dataset": {"path": "benchmarks/data/phase4_5_1/eval2_facts_dataset.json", "kind": "facts", "entry_point": "gemini_harness",
+              "sha256": "31e3fe08990be3de8be47643ad2be9e5cbb17f97f023a411e3e99cd5929dba9d", "cases": 40},
+  "payload": {"directory": "benchmarks/prompts/eval2_sanitized", "system": "compact_sanitized.system.md",
+              "provider_schema": "output_schema.light.gemini.json", "id_mapping": "id_mapping.json"},
+  "reservation_ceiling_usd": 1.10,
+  "max_http_attempts": 40,
+  "pacing": {"min_interval_seconds": 5.1, "target_rpm": 12, "rpm_limit": 15, "tpm_limit": 250000, "rpd_limit": 500,
+             "tpm_safety_fraction": 0.8},
+  "request_policy": {"store": false, "tools": "none", "grounding": "none", "previous_interaction_id": "none",
+                     "automatic_retries": 0, "fallback_or_second_model": "none", "context_caching": "none",
+                     "max_output_tokens": 4096, "timeout_seconds": 60, "sequential": true},
+  "configs": [
+    {"experiment_id": "S2-LITE", "model": "gemini-3.5-flash-lite", "prompt_variant": "compact_sanitized",
+     "thinking_level": "minimal", "max_output_tokens": 4096, "timeout_seconds": 60, "max_retries": 0,
+     "backoff_seconds": 0.0, "repeats": 1, "price_date": "2027-01-01"}
+  ],
+  "stop_conditions": ["HTTP 429", "HTTP 401 or 403", "HTTP 400 (request or schema rejected)",
+                      "three consecutive other execution failures", "budget refusal or exhaustion",
+                      "authorisation violation (refused before any request)"],
+  "not_stop_conditions": "Wrong predictions, contract violations, invalid or truncated model output: recorded and scored."
+}
