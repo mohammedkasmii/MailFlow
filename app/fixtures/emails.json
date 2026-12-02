@@ -1,0 +1,152 @@
+{
+  "fictional": true,
+  "note": "Données entièrement fictives pour le développement M1 : noms, adresses (.example), dossiers et sinistres inventés. Aucune donnée réelle de l'agence.",
+  "messages": [
+    {
+      "external_id": "MF-FICT-0001", "thread_id": "TH-FICT-0142", "received_at": "2026-12-01T09:12:00+01:00",
+      "sender_name": "Carrosserie Exemple Nord", "sender_email": "atelier@carrosserie-exemple.example",
+      "subject": "Devis réparation – dossier DOS-FICT-0142",
+      "body_text": "Bonjour,\n\nVeuillez trouver ci-joint le devis de réparation pour le véhicule de M. Fictif (dossier DOS-FICT-0142).\nMerci de nous donner votre accord afin de commander les pièces.\n\nCordialement,\nL'atelier",
+      "quoted_history": "",
+      "attachments": [{"filename": "devis_DOS-FICT-0142.pdf", "mime_type": "application/pdf", "size_bytes": 184320}]
+    },
+    {
+      "external_id": "MF-FICT-0002", "thread_id": "TH-FICT-0187", "received_at": "2026-12-02T08:15:00+01:00",
+      "sender_name": "Service Sinistres – Assureur Fictif", "sender_email": "sinistres@assureur-fictif.example",
+      "subject": "URGENT – Arrêt des valeurs dossier DOS-FICT-0187",
+      "body_text": "Bonjour,\n\nLe véhicule est immobilisé en fourrière depuis lundi et les frais de gardiennage s'accumulent.\nMerci de nous transmettre l'arrêt des valeurs aujourd'hui avant midi.\n\nBien cordialement,\nService Sinistres",
+      "quoted_history": "",
+      "attachments": []
+    },
+    {
+      "external_id": "MF-FICT-0003", "thread_id": "TH-FICT-0203", "received_at": "2026-12-01T15:40:00+01:00",
+      "sender_name": "Cabinet de courtage Exemple", "sender_email": "courtier@cabinet-exemple.example",
+      "subject": "Lettre d'accord irrévocable signée – épave DOS-FICT-0203",
+      "body_text": "Bonjour,\n\nNous vous transmettons la lettre d'accord irrévocable signée par l'assuré pour la cession de l'épave (dossier DOS-FICT-0203).\nMerci de poursuivre la procédure.\n\nCordialement",
+      "quoted_history": "",
+      "attachments": [{"filename": "lettre_irrevocable_signee_0203.pdf", "mime_type": "application/pdf", "size_bytes": 96512}]
+    },
+    {
+      "external_id": "MF-FICT-0004", "thread_id": "TH-FICT-0099", "received_at": "2026-12-02T09:02:00+01:00",
+      "sender_name": "Assureur Fictif – Gestion", "sender_email": "gestion@assureur-fictif.example",
+      "subject": "3e relance – rapport d'expertise DOS-FICT-0099",
+      "body_text": "Bonjour,\n\nCeci est notre troisième relance concernant le rapport d'expertise du dossier DOS-FICT-0099, toujours non reçu.\nFaute de réponse, nous mettons notre direction en copie de ce message.\n\nCordialement",
+      "quoted_history": "> Le 25/11/2026, Assureur Fictif – Gestion a écrit :\n> Merci de nous transmettre le rapport d'expertise du dossier DOS-FICT-0099.",
+      "attachments": []
+    },
+    {
+      "external_id": "MF-FICT-0005", "thread_id": "TH-FICT-55120", "received_at": "2026-12-01T10:30:00+01:00",
+      "sender_name": "Assureur Fictif – Missions", "sender_email": "missions@assureur-fictif.example",
+      "subject": "Nouvelle mission d'expertise – SIN-FICT-55120",
+      "body_text": "Bonjour,\n\nNous vous confions une mission d'expertise avant réparation pour le sinistre SIN-FICT-55120.\nLe véhicule se trouve au garage partenaire de Casablanca. Merci de fixer un rendez-vous avec l'assuré.\n\nCordialement",
+      "quoted_history": "",
+      "attachments": []
+    },
+    {
+      "external_id": "MF-FICT-0006", "thread_id": "TH-FICT-0142", "received_at": "2026-12-02T07:48:00+01:00",
+      "sender_name": "Carrosserie Exemple Nord", "sender_email": "atelier@carrosserie-exemple.example",
+      "subject": "Devis additif et carte grise – DOS-FICT-0142",
+      "body_text": "Bonjour,\n\nSuite au démontage, des dommages supplémentaires ont été constatés. Vous trouverez ci-joint le devis additif ainsi que la copie de la carte grise demandée.\nMerci de valider le devis additif.\n\nL'atelier",
+      "quoted_history": "",
+      "attachments": [{"filename": "devis_additif_0142.pdf", "mime_type": "application/pdf", "size_bytes": 121856},
+                      {"filename": "carte_grise_0142.jpg", "mime_type": "image/jpeg", "size_bytes": 412672}]
+    },
+    {
+      "external_id": "MF-FICT-0007", "thread_id": "TH-FICT-0007", "received_at": "2026-12-01T18:05:00+01:00",
+      "sender_name": "Assuré (fictif)", "sender_email": "assure.fictif@exemple-mail.example",
+      "subject": "Confirmation du rendez-vous de demain",
+      "body_text": "Bonjour,\n\nJe vous confirme ma présence demain à 10h au garage pour l'expertise de mon véhicule.\n\nMerci, bonne journée.",
+      "quoted_history": "",
+      "attachments": []
+    },
+    {
+      "external_id": "MF-FICT-0008", "thread_id": "TH-FICT-0008", "received_at": "2026-12-01T11:20:00+01:00",
+      "sender_name": "Expert partenaire (fictif)", "sender_email": "expert.partenaire@cabinet-exemple.example",
+      "subject": "Réponse automatique : absent du bureau",
+      "body_text": "Bonjour,\n\nJe suis absent du bureau jusqu'au 5 décembre inclus. Pour toute urgence, contactez le secrétariat.\n\nCeci est une réponse automatique.",
+      "quoted_history": "",
+      "attachments": []
+    },
+    {
+      "external_id": "MF-FICT-0009", "thread_id": "TH-FICT-0120", "received_at": "2026-12-01T14:10:00+01:00",
+      "sender_name": "Garage Exemple Sud", "sender_email": "comptabilite@garage-exemple.example",
+      "subject": "Facture finale et fiche de fin de travaux – DOS-FICT-0120",
+      "body_text": "Bonjour,\n\nLes travaux sont terminés. Veuillez trouver ci-joint la facture finale et la fiche de fin de travaux du dossier DOS-FICT-0120 pour clôture.\n\nCordialement,\nService comptabilité",
+      "quoted_history": "",
+      "attachments": [{"filename": "facture_finale_0120.pdf", "mime_type": "application/pdf", "size_bytes": 73728},
+                      {"filename": "fiche_fin_travaux_0120.pdf", "mime_type": "application/pdf", "size_bytes": 58368}]
+    },
+    {
+      "external_id": "MF-FICT-0010", "thread_id": "TH-FICT-0075", "received_at": "2026-12-01T16:22:00+01:00",
+      "sender_name": "Assureur Fictif – Gestion", "sender_email": "gestion@assureur-fictif.example",
+      "subject": "Publication du rapport sur le portail – DOS-FICT-0075",
+      "body_text": "Bonjour,\n\nPouvez-vous publier le rapport définitif du dossier DOS-FICT-0075 sur le portail ? Il n'apparaît pas encore dans la GED.\n\nMerci d'avance.",
+      "quoted_history": "",
+      "attachments": []
+    },
+    {
+      "external_id": "MF-FICT-0011", "thread_id": "TH-FICT-0011", "received_at": "2026-12-01T12:47:00+01:00",
+      "sender_name": "Contact inconnu", "sender_email": "contact@societe-exemple.example",
+      "subject": "Documents",
+      "body_text": "Ci-joint.",
+      "quoted_history": "",
+      "attachments": [{"filename": "scan_0001.pdf", "mime_type": "application/pdf", "size_bytes": 1048576}]
+    },
+    {
+      "external_id": "MF-FICT-0012", "thread_id": "TH-FICT-0310", "received_at": "2026-12-01T17:31:00+01:00",
+      "sender_name": "Assureur Fictif – Gestion", "sender_email": "gestion@assureur-fictif.example",
+      "subject": "Question sur l'état d'avancement – DOS-FICT-0310",
+      "body_text": "Bonjour,\n\nPouvez-vous nous indiquer où en est le dossier DOS-FICT-0310 ?\n\nCordialement",
+      "quoted_history": "",
+      "attachments": []
+    },
+    {
+      "external_id": "MF-FICT-0013", "thread_id": "TH-FICT-0266", "received_at": "2026-12-01T13:55:00+01:00",
+      "sender_name": "Cabinet de courtage Exemple", "sender_email": "courtier@cabinet-exemple.example",
+      "subject": "Rectification du rapport – DOS-FICT-0266",
+      "body_text": "Bonjour,\n\nLe rapport du dossier DOS-FICT-0266 mentionne une mauvaise garantie. Merci de le rectifier et de nous renvoyer la version corrigée.\n\nCordialement",
+      "quoted_history": "",
+      "attachments": []
+    },
+    {
+      "external_id": "MF-FICT-0014", "thread_id": "TH-FICT-0222", "received_at": "2026-12-02T08:40:00+01:00",
+      "sender_name": "Assuré (fictif)", "sender_email": "assure.mecontent@exemple-mail.example",
+      "subject": "Réclamation – délai de traitement de mon dossier",
+      "body_text": "Bonjour,\n\nJe conteste le délai de traitement de mon dossier DOS-FICT-0222 : cela fait trois semaines que j'attends le passage de l'expert.\nJe vous demande une intervention rapide.\n\nSalutations",
+      "quoted_history": "",
+      "attachments": []
+    },
+    {
+      "external_id": "MF-FICT-0015", "thread_id": "TH-FICT-60411", "received_at": "2026-12-01T10:05:00+01:00",
+      "sender_name": "Assureur Fictif – Missions", "sender_email": "missions@assureur-fictif.example",
+      "subject": "Mission après réparation – SIN-FICT-60411",
+      "body_text": "Bonjour,\n\nMerci de réaliser l'expertise après réparation pour le sinistre SIN-FICT-60411.\nLe véhicule n'est pas immobilisé et reste disponible chez l'assuré.\n\nCordialement",
+      "quoted_history": "",
+      "attachments": []
+    },
+    {
+      "external_id": "MF-FICT-0016", "thread_id": "TH-FICT-0016", "received_at": "2026-12-01T09:50:00+01:00",
+      "sender_name": "Assureur Fictif – Comptabilité", "sender_email": "comptabilite@assureur-fictif.example",
+      "subject": "Avis de virement – honoraires novembre",
+      "body_text": "Bonjour,\n\nNous vous informons que le virement des honoraires du mois de novembre a été effectué ce jour. Le détail des règlements est joint.\n\nService comptabilité",
+      "quoted_history": "",
+      "attachments": [{"filename": "detail_reglements_novembre.xlsx", "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "size_bytes": 24576}]
+    },
+    {
+      "external_id": "MF-FICT-0017", "thread_id": "TH-FICT-0154", "received_at": "2026-12-02T08:58:00+01:00",
+      "sender_name": "Cabinet de courtage Exemple", "sender_email": "courtier@cabinet-exemple.example",
+      "subject": "Relance – arrêt des valeurs DOS-FICT-0154",
+      "body_text": "Bonjour,\n\nCeci est une relance au sujet de l'arrêt des valeurs du dossier DOS-FICT-0154, demandé la semaine dernière.\nMerci de nous l'adresser dès que possible.\n\nCordialement",
+      "quoted_history": "",
+      "attachments": []
+    },
+    {
+      "external_id": "MF-FICT-0018", "thread_id": "TH-FICT-0018", "received_at": "2026-12-01T19:14:00+01:00",
+      "sender_name": "Système de messagerie", "sender_email": "mailer-daemon@messagerie-exemple.example",
+      "subject": "Échec de remise du message : Rapport DOS-FICT-0099",
+      "body_text": "Votre message n'a pas pu être remis à certains destinataires.\n\nDestinataire : gestion-ancienne@assureur-fictif.example\nMotif : adresse introuvable (550 5.1.1).\n\nMessage d'origine : Rapport d'expertise DOS-FICT-0099",
+      "quoted_history": "",
+      "attachments": []
+    }
+  ]
+}

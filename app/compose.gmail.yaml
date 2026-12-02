@@ -1,0 +1,8 @@
+# Opt-in overlay for the live, read-only Gmail connection (M2). Without this file, api and worker have no route to
+# the Internet, so no OAuth exchange or Gmail request can happen even if .env enables Gmail.
+#   docker compose -f compose.yaml -f compose.gmail.yaml up -d
+services:
+  api:
+    networks: [internal, edge]
+  worker:
+    networks: [internal, edge]

@@ -1,0 +1,92 @@
+# MailFlow M1 — local development stack (fictional data, mock AI provider).
+# Isolation: own project name, networks and volume; ports bound to 127.0.0.1 only; no GPU; the api, worker and
+# init containers sit on an internal network without Internet egress. Nothing here touches Wexia or shared services.
+# Live Gmail (M2) additionally requires the opt-in overlay compose.gmail.yaml and a configured .env.
+name: mailflow-dev
+
+x-backend-env: &backend-env
+  MAILFLOW_ENV: development
+  MAILFLOW_DEV_AUTH_USER: "Opérateur (dev)"
+  MAILFLOW_DATABASE_URL: postgresql+psycopg://mailflow:mailflow_dev_only@db:5432/mailflow
+  MAILFLOW_CLASSIFIER_PROVIDER: mock
+
+x-backend: &backend
+  image: mailflow-dev-backend:m1
+  build:
+    context: ..
+    dockerfile: app/backend/Dockerfile
+  env_file:
+    - path: .env              # local secrets (git-ignored); optional: without it Gmail stays disabled
+      required: false
+  networks: [internal]
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: mailflow
+      POSTGRES_PASSWORD: mailflow_dev_only   # local development only
+      POSTGRES_DB: mailflow
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:15432:5432"               # host-local, for the integration tests
+    networks: [internal, edge]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mailflow -d mailflow"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  init:                                       # single initialisation process: migrations, then fictional seed
+    <<: *backend
+    command: ["python", "-m", "mailflow_app.cli", "init"]
+    environment:
+      <<: *backend-env
+      MAILFLOW_SEED_FIXTURES: "true"
+    depends_on:
+      db: {condition: service_healthy}
+    restart: "no"
+
+  api:
+    <<: *backend
+    command: ["uvicorn", "mailflow_app.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+    environment: *backend-env
+    depends_on:
+      init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "mailflow_app.worker"]
+    environment:
+      <<: *backend-env
+      MAILFLOW_WORKER_ID: worker-1
+    depends_on:
+      init: {condition: service_completed_successfully}
+
+  web:
+    image: mailflow-dev-web:m1
+    build:
+      context: ./frontend
+    ports:
+      - "127.0.0.1:18080:80"
+    networks: [internal, edge]
+    depends_on:
+      api: {condition: service_healthy}
+    restart: unless-stopped
+
+networks:
+  internal:
+    internal: true
+  edge: {}
+
+volumes:
+  pgdata: {}

@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/*
+ * MailFlow design tokens.
+ * Colour: one accent (dossier blue) for selection and primary actions; semantic colours only where they carry
+ * meaning (priority, review, failure, human correction). Text colours keep >= 4.5:1 contrast on white.
+ * Type: system UI face (no web fonts: strict CSP, no outbound requests). Scale 12 / 13 / 14 / 18.
+ */
+@theme inline {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --text-meta: 12px;   --text-meta--line-height: 16px;
+  --text-ui: 13px;     --text-ui--line-height: 18px;
+  --text-body: 14px;   --text-body--line-height: 22px;
+  --text-title: 18px;  --text-title--line-height: 24px;
+
+  --color-canvas: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-hover: #f1f3f6;
+  --color-selected: #e8eef7;
+  --color-ink: #18202b;
+  --color-ink-2: #4a5463;
+  --color-ink-3: #626b78;
+  --color-line: #e3e6eb;
+  --color-line-strong: #cdd2d9;
+  --color-accent: #1e4e8c;
+  --color-accent-hover: #183f72;
+  --color-accent-soft: #e8eef7;
+  --color-focus: #3b76c4;
+
+  --color-p1: #c0362c;  --color-p1-soft: #fdf1f0;
+  --color-p2: #b06008;  --color-p2-soft: #fdf6ec;
+  --color-p3: #2f6db5;  --color-p3-soft: #eef4fb;
+  --color-p4: #626b78;  --color-p4-soft: #f1f3f6;
+  --color-review: #8a5300; --color-review-soft: #fff7e6; --color-review-line: #f0d49c;
+  --color-danger: #b42318; --color-danger-soft: #fef3f2; --color-danger-line: #f7c8c3;
+  --color-human: #1f7a4d;  --color-human-soft: #edf7f1;  --color-human-line: #bfe3cf;
+
+  /* shadcn/ui semantic aliases mapped onto the tokens above */
+  --color-background: var(--color-canvas);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-surface);
+  --color-popover: var(--color-surface);
+  --color-muted: var(--color-hover);
+  --color-muted-foreground: var(--color-ink-3);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line-strong);
+  --color-ring: var(--color-focus);
+  --color-primary: var(--color-accent);
+  --color-primary-foreground: #ffffff;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+html, body, #root { height: 100%; overflow: hidden; }
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 0;
+}
+* { border-color: var(--color-line); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+
+kbd {
+  display: inline-flex; min-width: 18px; height: 18px; align-items: center; justify-content: center;
+  padding: 0 4px; border: 1px solid var(--color-line-strong); border-bottom-width: 2px; border-radius: 4px;
+  background: var(--color-surface); color: var(--color-ink-2); font: 500 11px/1 var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

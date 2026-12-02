@@ -1,0 +1,626 @@
+{
+  "fictional": true,
+  "provider": "mock",
+  "note": "Réponses simulées (contrat V1, 12 champs) pour les e-mails fictifs. Aucune IA réelle.",
+  "answers": {
+    "MF-FICT-0001": {
+      "mode": "answer",
+      "output": {
+        "primary_category_id": "CAT_DEVIS",
+        "category_ids": [
+          "CAT_DEVIS"
+        ],
+        "subcategory_ids": [
+          "SUB_DEVIS_INITIAL"
+        ],
+        "summary_fr": "L'atelier transmet le devis de réparation du dossier DOS-FICT-0142 et demande l'accord pour commander les pièces.",
+        "action_required": true,
+        "requested_actions": [
+          "REQUEST_VALIDATION",
+          "TRANSMIT_DOCUMENT"
+        ],
+        "request_quote": "Merci de nous donner votre accord afin de commander les pièces.",
+        "deadline": {
+          "today_or_past": null,
+          "text": null
+        },
+        "vehicle_immobilised": {
+          "value": false,
+          "quote": null
+        },
+        "complaint_or_escalation": {
+          "value": false,
+          "quote": null
+        },
+        "is_reminder": {
+          "value": false,
+          "quote": null
+        },
+        "review_reasons": [
+          "ATTACHMENT_CONTENT_NEEDED"
+        ]
+      }
+    },
+    "MF-FICT-0002": {
+      "mode": "answer",
+      "output": {
+        "primary_category_id": "CAT_REFORME_ECONOMIQUE",
+        "category_ids": [
+          "CAT_REFORME_ECONOMIQUE"
+        ],
+        "subcategory_ids": [
+          "SUB_ARRET_VALEURS"
+        ],
+        "summary_fr": "Le service sinistres demande l'arrêt des valeurs du dossier DOS-FICT-0187 aujourd'hui avant midi ; le véhicule est immobilisé en fourrière.",
+        "action_required": true,
+        "requested_actions": [
+          "REQUEST_DOCUMENT"
+        ],
+        "request_quote": "Merci de nous transmettre l'arrêt des valeurs aujourd'hui avant midi.",
+        "deadline": {
+          "today_or_past": true,
+          "text": "aujourd'hui avant midi"
+        },
+        "vehicle_immobilised": {
+          "value": true,
+          "quote": "Le véhicule est immobilisé en fourrière depuis lundi"
+        },
+        "complaint_or_escalation": {
+          "value": false,
+          "quote": null
+        },
+        "is_reminder": {
+          "value": false,
+          "quote": null
+        },
+        "review_reasons": []
+      }
+    },
+    "MF-FICT-0003": {
+      "mode": "answer",
+      "output": {
+        "primary_category_id": "CAT_FORFAIT_QUITTANCE",
+        "category_ids": [
+          "CAT_FORFAIT_QUITTANCE"
+        ],
+        "subcategory_ids": [
+          "SUB_LETTRE_IRREVOCABLE_EPAVE"
+        ],
+        "summary_fr": "Le courtier transmet la lettre d'accord irrévocable signée pour la cession de l'épave du dossier DOS-FICT-0203.",
+        "action_required": true,
+        "requested_actions": [
+          "TRANSMIT_DOCUMENT"
+        ],
+        "request_quote": "Merci de poursuivre la procédure.",
+        "deadline": {
+          "today_or_past": null,
+          "text": null
+        },
+        "vehicle_immobilised": {
+          "value": false,
+          "quote": null
+        },
+        "complaint_or_escalation": {
+          "value": false,
+          "quote": null
+        },
+        "is_reminder": {
+          "value": false,
+          "quote": null
+        },
+        "review_reasons": []
+      }
+    },
+    "MF-FICT-0004": {
+      "mode": "answer",
+      "output": {
+        "primary_category_id": "CAT_RELANCE_SUIVI",
+        "category_ids": [
+          "CAT_RELANCE_SUIVI",
+          "CAT_RECLAMATION_ESCALADE"
+        ],
+        "subcategory_ids": [
+          "SUB_RELANCE_MULTIPLE",
+          "SUB_ESCALADE_DIRECTION_ASSUREUR"
+        ],
+        "summary_fr": "L'assureur relance pour la troisième fois le rapport d'expertise du dossier DOS-FICT-0099 et met sa direction en copie.",
+        "action_required": true,
+        "requested_actions": [
+          "REMINDER",
+          "REQUEST_DOCUMENT"
+        ],
+        "request_quote": "Ceci est notre troisième relance concernant le rapport d'expertise du dossier DOS-FICT-0099",
+        "deadline": {
+          "today_or_past": null,
+          "text": null
+        },
+        "vehicle_immobilised": {
+          "value": false,
+          "quote": null
+        },
+        "complaint_or_escalation": {
+          "value": true,
+          "quote": "nous mettons notre direction en copie de ce message"
+        },
+        "is_reminder": {
+          "value": true,
+          "quote": "Ceci est notre troisième relance"
+        },
+        "review_reasons": []
+      }
+    },
+    "MF-FICT-0005": {
+      "mode": "answer",
+      "output": {
+        "primary_category_id": "CAT_MISSION_EXPERTISE",
+        "category_ids": [
+          "CAT_MISSION_EXPERTISE"
+        ],
+        "subcategory_ids": [
+          "SUB_MISSION_AVANT_REP"
+        ],
+        "summary_fr": "L'assureur confie une mission d'expertise avant réparation pour le sinistre SIN-FICT-55120 et demande de fixer un rendez-vous.",
+        "action_required": true,
+        "requested_actions": [
+          "REQUEST_EXPERTISE"
+        ],
+        "request_quote": "Nous vous confions une mission d'expertise avant réparation pour le sinistre SIN-FICT-55120.",
+        "deadline": {
+          "today_or_past": null,
+          "text": null
+        },
+        "vehicle_immobilised": {
+          "value": false,
+          "quote": null
+        },
+        "complaint_or_escalation": {
+          "value": false,
+          "quote": null
+        },
+        "is_reminder": {
+          "value": false,
+          "quote": null
+        },
+        "review_reasons": []
+      }
+    },
+    "MF-FICT-0006": {
+      "mode": "answer",
+      "output": {
+        "primary_category_id": "CAT_DEVIS",
+        "category_ids": [
+          "CAT_DEVIS",
+          "CAT_DOCS_BASE"
+        ],
+        "subcategory_ids": [
+          "SUB_DEVIS_ADDITIF",
+          "SUB_CARTE_GRISE"
+        ],
+        "summary_fr": "L'atelier transmet un devis additif après démontage et la carte grise du dossier DOS-FICT-0142, et demande la validation du devis additif.",
+        "action_required": true,
+        "requested_actions": [
+          "REQUEST_VALIDATION",
+          "TRANSMIT_DOCUMENT"
+        ],
+        "request_quote": "Merci de valider le devis additif.",
+        "deadline": {
+          "today_or_past": null,
+          "text": null
+        },
+        "vehicle_immobilised": {
+          "value": false,
+          "quote": null
+        },
+        "complaint_or_escalation": {
+          "value": false,
+          "quote": null
+        },
+        "is_reminder": {
+          "value": false,
+          "quote": null
+        },
+        "review_reasons": [
+          "ATTACHMENT_CONTENT_NEEDED"
+        ]
+      }
+    },
+    "MF-FICT-0007": {
+      "mode": "answer",
+      "output": {
+        "primary_category_id": "CAT_INFO_SUIVI",
+        "category_ids": [
+          "CAT_INFO_SUIVI"
+        ],
+        "subcategory_ids": [
+          "SUB_CONFIRMATION"
+        ],
+        "summary_fr": "L'assuré confirme sa présence demain à 10h au garage pour l'expertise.",
+        "action_required": false,
+        "requested_actions": [
+          "CONFIRMATION"
+        ],
+        "request_quote": "Je vous confirme ma présence demain à 10h au garage pour l'expertise de mon véhicule.",
+        "deadline": {
+          "today_or_past": false,
+          "text": "demain"
+        },
+        "vehicle_immobilised": {
+          "value": false,
+          "quote": null
+        },
+        "complaint_or_escalation": {
+          "value": false,
+          "quote": null
+        },
+        "is_reminder": {
+          "value": false,
+          "quote": null
+        },
+        "review_reasons": []
+      }
+    },
+    "MF-FICT-0008": {
+      "mode": "answer",
+      "output": {
+        "primary_category_id": "CAT_AUTO_SYSTEME",
+        "category_ids": [
+          "CAT_AUTO_SYSTEME"
+        ],
+        "subcategory_ids": [
+          "SUB_OOO"
+        ],
+        "summary_fr": "Réponse automatique d'absence de l'expert partenaire jusqu'au 5 décembre.",
+        "action_required": false,
+        "requested_actions": [
+          "INFORMATION"
+        ],
+        "request_quote": null,
+        "deadline": {
+          "today_or_past": null,
+          "text": null
+        },
+        "vehicle_immobilised": {
+          "value": false,
+          "quote": null
+        },
+        "complaint_or_escalation": {
+          "value": false,
+          "quote": null
+        },
+        "is_reminder": {
+          "value": false,
+          "quote": null
+        },
+        "review_reasons": []
+      }
+    },
+    "MF-FICT-0009": {
+      "mode": "answer",
+      "output": {
+        "primary_category_id": "CAT_FACTURE",
+        "category_ids": [
+          "CAT_FACTURE"
+        ],
+        "subcategory_ids": [
+          "SUB_FACTURE_FINALE",
+          "SUB_FICHE_FIN_TRAVAUX"
+        ],
+        "summary_fr": "Le garage transmet la facture finale et la fiche de fin de travaux du dossier DOS-FICT-0120 pour clôture.",
+        "action_required": true,
+        "requested_actions": [
+          "TRANSMIT_DOCUMENT"
+        ],
+        "request_quote": "Veuillez trouver ci-joint la facture finale et la fiche de fin de travaux du dossier DOS-FICT-0120 pour clôture.",
+        "deadline": {
+          "today_or_past": null,
+          "text": null
+        },
+        "vehicle_immobilised": {
+          "value": false,
+          "quote": null
+        },
+        "complaint_or_escalation": {
+          "value": false,
+          "quote": null
+        },
+        "is_reminder": {
+          "value": false,
+          "quote": null
+        },
+        "review_reasons": [
+          "ATTACHMENT_CONTENT_NEEDED"
+        ]
+      }
+    },
+    "MF-FICT-0010": {
+      "mode": "answer",
+      "output": {
+        "primary_category_id": "CAT_RAPPORT_PUBLICATION",
+        "category_ids": [
+          "CAT_RAPPORT_PUBLICATION"
+        ],
+        "subcategory_ids": [
+          "SUB_DEMANDE_PUBLICATION_RAPPORT"
+        ],
+        "summary_fr": "L'assureur demande la publication sur le portail du rapport définitif du dossier DOS-FICT-0075.",
+        "action_required": true,
+        "requested_actions": [
+          "REQUEST_PUBLICATION"
+        ],
+        "request_quote": "Pouvez-vous publier le rapport définitif du dossier DOS-FICT-0075 sur le portail ?",
+        "deadline": {
+          "today_or_past": null,
+          "text": null
+        },
+        "vehicle_immobilised": {
+          "value": false,
+          "quote": null
+        },
+        "complaint_or_escalation": {
+          "value": false,
+          "quote": null
+        },
+        "is_reminder": {
+          "value": false,
+          "quote": null
+        },
+        "review_reasons": []
+      }
+    },
+    "MF-FICT-0011": {
+      "mode": "answer",
+      "output": {
+        "primary_category_id": "CAT_A_QUALIFIER",
+        "category_ids": [
+          "CAT_A_QUALIFIER"
+        ],
+        "subcategory_ids": [
+          "SUB_PJ_GENERIQUE_OPAQUE"
+        ],
+        "summary_fr": "Un contact inconnu transmet une pièce jointe sans explication.",
+        "action_required": null,
+        "requested_actions": [
+          "TRANSMIT_DOCUMENT"
+        ],
+        "request_quote": null,
+        "deadline": {
+          "today_or_past": null,
+          "text": null
+        },
+        "vehicle_immobilised": {
+          "value": false,
+          "quote": null
+        },
+        "complaint_or_escalation": {
+          "value": false,
+          "quote": null
+        },
+        "is_reminder": {
+          "value": false,
+          "quote": null
+        },
+        "review_reasons": [
+          "MISSING_CONTEXT",
+          "ATTACHMENT_CONTENT_NEEDED"
+        ]
+      }
+    },
+    "MF-FICT-0012": {
+      "mode": "invalid",
+      "output": {
+        "primary_category_id": "CAT_INEXISTANTE",
+        "category_ids": [
+          "CAT_INEXISTANTE"
+        ],
+        "subcategory_ids": [],
+        "summary_fr": "L'assureur demande l'état d'avancement du dossier DOS-FICT-0310.",
+        "action_required": true,
+        "requested_actions": [
+          "REQUEST_STATUS"
+        ],
+        "request_quote": "Pouvez-vous nous indiquer où en est le dossier DOS-FICT-0310 ?",
+        "deadline": {
+          "today_or_past": null,
+          "text": null
+        },
+        "vehicle_immobilised": {
+          "value": false,
+          "quote": null
+        },
+        "complaint_or_escalation": {
+          "value": false,
+          "quote": null
+        },
+        "is_reminder": {
+          "value": false,
+          "quote": null
+        },
+        "review_reasons": []
+      }
+    },
+    "MF-FICT-0013": {
+      "mode": "error",
+      "code": "MOCK_PROVIDER_UNAVAILABLE"
+    },
+    "MF-FICT-0014": {
+      "mode": "transient",
+      "fail_times": 1,
+      "output": {
+        "primary_category_id": "CAT_RECLAMATION_ESCALADE",
+        "category_ids": [
+          "CAT_RECLAMATION_ESCALADE"
+        ],
+        "subcategory_ids": [
+          "SUB_RECLAMATION_ASSURE_DELAI"
+        ],
+        "summary_fr": "L'assuré conteste le délai de traitement du dossier DOS-FICT-0222 et demande une intervention rapide.",
+        "action_required": true,
+        "requested_actions": [
+          "COMPLAINT",
+          "REQUEST_STATUS"
+        ],
+        "request_quote": "Je vous demande une intervention rapide.",
+        "deadline": {
+          "today_or_past": null,
+          "text": null
+        },
+        "vehicle_immobilised": {
+          "value": false,
+          "quote": null
+        },
+        "complaint_or_escalation": {
+          "value": true,
+          "quote": "Je conteste le délai de traitement de mon dossier DOS-FICT-0222"
+        },
+        "is_reminder": {
+          "value": false,
+          "quote": null
+        },
+        "review_reasons": []
+      }
+    },
+    "MF-FICT-0015": {
+      "mode": "answer",
+      "output": {
+        "primary_category_id": "CAT_MISSION_EXPERTISE",
+        "category_ids": [
+          "CAT_MISSION_EXPERTISE"
+        ],
+        "subcategory_ids": [
+          "SUB_MISSION_APRES_REP"
+        ],
+        "summary_fr": "L'assureur demande une expertise après réparation pour le sinistre SIN-FICT-60411.",
+        "action_required": true,
+        "requested_actions": [
+          "REQUEST_EXPERTISE"
+        ],
+        "request_quote": "Merci de réaliser l'expertise après réparation pour le sinistre SIN-FICT-60411.",
+        "deadline": {
+          "today_or_past": null,
+          "text": null
+        },
+        "vehicle_immobilised": {
+          "value": true,
+          "quote": "Le véhicule n'est pas immobilisé"
+        },
+        "complaint_or_escalation": {
+          "value": false,
+          "quote": null
+        },
+        "is_reminder": {
+          "value": false,
+          "quote": null
+        },
+        "review_reasons": []
+      }
+    },
+    "MF-FICT-0016": {
+      "mode": "answer",
+      "output": {
+        "primary_category_id": "CAT_COMPTA_HONORAIRES",
+        "category_ids": [
+          "CAT_COMPTA_HONORAIRES"
+        ],
+        "subcategory_ids": [
+          "SUB_DETAIL_REGLEMENTS_VIREMENTS"
+        ],
+        "summary_fr": "L'assureur informe du virement des honoraires de novembre ; le détail des règlements est joint.",
+        "action_required": false,
+        "requested_actions": [
+          "INFORMATION"
+        ],
+        "request_quote": "Nous vous informons que le virement des honoraires du mois de novembre a été effectué ce jour.",
+        "deadline": {
+          "today_or_past": null,
+          "text": null
+        },
+        "vehicle_immobilised": {
+          "value": false,
+          "quote": null
+        },
+        "complaint_or_escalation": {
+          "value": false,
+          "quote": null
+        },
+        "is_reminder": {
+          "value": false,
+          "quote": null
+        },
+        "review_reasons": []
+      }
+    },
+    "MF-FICT-0017": {
+      "mode": "answer",
+      "output": {
+        "primary_category_id": "CAT_REFORME_ECONOMIQUE",
+        "category_ids": [
+          "CAT_REFORME_ECONOMIQUE",
+          "CAT_RELANCE_SUIVI"
+        ],
+        "subcategory_ids": [
+          "SUB_ARRET_VALEURS",
+          "SUB_RELANCE_SIMPLE"
+        ],
+        "summary_fr": "Le courtier relance l'arrêt des valeurs du dossier DOS-FICT-0154 demandé la semaine dernière.",
+        "action_required": true,
+        "requested_actions": [
+          "REMINDER",
+          "REQUEST_DOCUMENT"
+        ],
+        "request_quote": "Merci de nous l'adresser dès que possible.",
+        "deadline": {
+          "today_or_past": null,
+          "text": null
+        },
+        "vehicle_immobilised": {
+          "value": false,
+          "quote": null
+        },
+        "complaint_or_escalation": {
+          "value": false,
+          "quote": null
+        },
+        "is_reminder": {
+          "value": true,
+          "quote": "Ceci est une relance au sujet de l'arrêt des valeurs du dossier DOS-FICT-0154"
+        },
+        "review_reasons": []
+      }
+    },
+    "MF-FICT-0018": {
+      "mode": "answer",
+      "output": {
+        "primary_category_id": "CAT_INCIDENT_MESSAGERIE",
+        "category_ids": [
+          "CAT_INCIDENT_MESSAGERIE"
+        ],
+        "subcategory_ids": [
+          "SUB_BOUNCE_ADRESSE_INVALIDE"
+        ],
+        "summary_fr": "Le message « Rapport d'expertise DOS-FICT-0099 » n'a pas pu être remis : adresse du destinataire introuvable.",
+        "action_required": true,
+        "requested_actions": [
+          "DELIVERY_FAILURE"
+        ],
+        "request_quote": "Votre message n'a pas pu être remis à certains destinataires.",
+        "deadline": {
+          "today_or_past": null,
+          "text": null
+        },
+        "vehicle_immobilised": {
+          "value": false,
+          "quote": null
+        },
+        "complaint_or_escalation": {
+          "value": false,
+          "quote": null
+        },
+        "is_reminder": {
+          "value": false,
+          "quote": null
+        },
+        "review_reasons": []
+      }
+    }
+  }
+}

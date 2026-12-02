@@ -1,0 +1,12 @@
+# Build context is the repository root: send only what the backend image needs.
+**
+!benchmarks/pyproject.toml
+!benchmarks/src/**
+!app/backend/**
+!app/fixtures/**
+!knowledge-base/taxonomy.json
+!knowledge-base/priority_rules.json
+app/backend/.venv
+app/backend/tests
+**/__pycache__
+**/*.pyc
