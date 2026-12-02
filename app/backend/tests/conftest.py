@@ -22,7 +22,7 @@ TABLES = "audit_events, classification_runs, jobs, attachments, messages, gmail_
 
 def make_settings(**overrides) -> Settings:
     values = dict(env="development", dev_auth_user="Testeur", database_url=TEST_DB, job_backoff_base_seconds=0.0,
-                  job_lease_seconds=60, worker_id="worker-test")
+                  job_lease_seconds=60, worker_id="worker-test", allowed_hosts="localhost,127.0.0.1,testserver")
     values.update(overrides)
     return Settings(**values)
 

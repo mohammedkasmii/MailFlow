@@ -241,3 +241,25 @@ def test_access_log_never_contains_the_authorization_code():
     nginx = (Path(__file__).resolve().parents[2] / "frontend" / "nginx.conf").read_text(encoding="utf-8")
     block = nginx.split("location = /api/gmail/oauth/callback {", 1)[1].split("}", 1)[0]
     assert "access_log off;" in block
+
+
+def test_scope_mismatch_warning_revokes_the_granted_token(gs, monkeypatch, revoked):
+    from google_auth_oauthlib.flow import Flow
+
+    def warn(self, **kwargs):
+        w = Warning("Scope has changed")
+        w.token = {"access_token": ACCESS, "refresh_token": REFRESH, "scope": "https://mail.google.com/"}
+        raise w
+
+    monkeypatch.setattr(Flow, "fetch_token", warn)
+    with pytest.raises(oauth.OAuthError, match="SCOPE_MISMATCH"):
+        oauth.exchange_code(gs, "code", "v" * 50)
+    assert revoked == [REFRESH]
+
+
+def test_unknown_host_is_rejected_on_every_route(factory, gs):
+    with TestClient(create_app(gs), base_url="http://rebound.evil.example:18080") as c:
+        for path in ("/api/messages", "/api/views", "/api/gmail/status", "/api/health"):
+            assert c.get(path).status_code == 400, path
+    nginx = (Path(__file__).resolve().parents[2] / "frontend" / "nginx.conf").read_text(encoding="utf-8")
+    assert "listen 80 default_server;" in nginx and "return 444;" in nginx

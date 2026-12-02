@@ -10,6 +10,7 @@ from collections.abc import Iterator
 from typing import Any
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.orm import Session, sessionmaker
@@ -54,6 +55,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     taxonomy = load_taxonomy(cfg.taxonomy_path, cfg.priority_rules_path)
     app = FastAPI(title="MailFlow", version="0.1.0-m1", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.settings, app.state.factory, app.state.taxonomy = cfg, factory, taxonomy
+    # Every route: reject unknown Host headers, so a rebinding hostile domain cannot read the inbox.
+    app.add_middleware(TrustedHostMiddleware,
+                       allowed_hosts=[h.strip() for h in cfg.allowed_hosts.split(",") if h.strip()])
 
     def get_session(request: Request) -> Iterator[Session]:
         session_factory: sessionmaker[Session] = request.app.state.factory

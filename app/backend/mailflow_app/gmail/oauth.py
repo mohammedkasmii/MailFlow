@@ -70,7 +70,9 @@ def exchange_code(settings: Settings, code: str, code_verifier: str) -> TokenSet
                                    code_verifier=code_verifier, autogenerate_code_verifier=False)
     try:
         flow.fetch_token(code=code)
-    except Warning:  # oauthlib: granted scopes differ from the requested scope
+    except Warning as warning:  # oauthlib: granted scopes differ from the requested scope
+        granted = getattr(warning, "token", None) or flow.oauth2session.token or {}
+        revoke(granted.get("refresh_token") or granted.get("access_token"))  # never keep an unexpected grant
         raise OAuthError("SCOPE_MISMATCH") from None
     except Exception:  # noqa: BLE001 - invalid/expired code, network error; details may contain secrets
         raise OAuthError("CODE_EXCHANGE_FAILED") from None

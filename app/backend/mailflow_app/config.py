@@ -38,6 +38,7 @@ class Settings(BaseSettings):
 
     # --- M2: Gmail read-only connection (all off / empty by default: fail closed) -------------------------------
     public_origin: str = "http://localhost:18080"          # the exact origin the operator's browser uses
+    allowed_hosts: str = "localhost,127.0.0.1"              # Host header allowlist (blocks DNS rebinding)
     admin_users: str = ""                                   # comma-separated MailFlow users allowed to manage Gmail
     gmail_enabled: bool = False
     google_oauth_client_id: str | None = None
