@@ -392,7 +392,7 @@ def _use_profile(monkeypatch, name):
 
 @pytest.mark.parametrize("heading,profile,command", [
     ("## 8. Historical operator procedure: MailFlow V1 pilot", "pilot-8", "run_gemini_v1.py --live"),
-    ("## 9. Active operator procedure: full V1 regression", "eval2-40", "run_gemini_v1.py --profile eval2-40 --live"),
+    ("## 9. Historical operator procedure: full V1 regression", "eval2-40", "run_gemini_v1.py --profile eval2-40 --live"),
 ])
 def test_documented_v1_procedure_matches_the_pinned_binding_and_passes_preflight(tmp_path, monkeypatch, heading,
                                                                                   profile, command):
@@ -408,10 +408,10 @@ def test_documented_v1_procedure_matches_the_pinned_binding_and_passes_preflight
     assert auth["ceiling_usd"] == v1.CEILING_USD and auth["dataset_sha256"] == v1.DATASET_SHA256
     assert re.search(r'--confirm "([^"]+)"', ps).group(1) == v1.CONFIRMATION
     assert command in ps and "GEMINI_API_KEY" in ps and "Read-Host" in ps
-    # outdated procedures are explicitly marked consumed; only §9 is active
+    # executed procedures are explicitly marked consumed; none is active after the evaluation closure
     assert "## 6. Authorisation template and operator commands (consumed, do not use)" in doc
     assert "MailFlow V1 pilot `P45-V1-PILOT-8` (consumed, do not use)" in doc
-    assert doc.count("Active operator procedure") == 1
+    assert doc.count("Active operator procedure") == 0 and "full V1 regression `P45-V1-EVAL2-40` (consumed, do not use)" in doc
     assert "(consumed, do not use)" in (ROOT / "docs/FREE_TIER_ONE_REQUEST_COMPLETION_REPORT.md").read_text(encoding="utf-8")
     # the documented authorisation passes the real preflight up to the key check (no key, nothing created)
     monkeypatch.setattr(v1.smoke, "forbidden_ledger_roots", lambda: [])

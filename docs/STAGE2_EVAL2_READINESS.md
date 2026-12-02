@@ -264,7 +264,9 @@ uv run --offline python -X utf8 benchmarks/tools/run_gemini_smoke.py --inspect-l
 
 **If anything is unexpected:** stop, keep the marker, ledger and lock, and never re-run.
 
-## 9. Active operator procedure: full V1 regression `P45-V1-EVAL2-40`
+## 9. Historical operator procedure: full V1 regression `P45-V1-EVAL2-40` (consumed, do not use)
+
+> Executed once on 1 December 2026 (40 requests, commit 571b100). Its authorisation is consumed, and its ledger and `V1_EVAL2_LIVE_REPORT.json` are kept. Results and the closure of the AI evaluation phase: §10. No operator procedure is active.
 
 **Scope:**
 - All 40 cases of the registered EVAL2 dataset (`EVAL2-01` … `EVAL2-40`); no new registration.
@@ -386,3 +388,74 @@ uv run --offline python -X utf8 benchmarks/tools/run_gemini_smoke.py --inspect-l
 - Each case shows its expected and predicted fact values.
 
 **If anything is unexpected:** stop, keep the marker, ledger and lock, and never re-run.
+
+## 10. V1 regression results and closure of the AI evaluation phase
+
+**Run:** `P45-V1-EVAL2-40`, 1 December 2026.
+- `gemini-3.5-flash-lite`, 12-field V1 contract.
+- All 40 registered EVAL2 cases: synthetic development regression data, previously executed, provisional labels. Not an unseen test set.
+- Evidence kept outside the repository:
+  - report `C:\Users\hp\MailFlow-ledgers\P45-V1-EVAL2-40\V1_EVAL2_LIVE_REPORT.json` (SHA-256 `e0c51242…21bb85`);
+  - ledger `v1_eval2_ledger.jsonl` (SHA-256 `7645b765…3f77f3c`);
+  - consumed authorisation `v1_eval2_40_authorisation.json` with its `.consumed` marker.
+
+**Outcome: 5 of 6 development gates passed. This is not a complete pass.** The failed gate is "no unflagged important-category miss" (EVAL2-16).
+
+### Results
+
+| Measure | Result |
+|---|---|
+| Contract-valid responses | 40/40; 0 hard violations; 0 provider schema rejections |
+| Primary category accuracy | 92.5% (37/40). Unambiguous labels: 24/27; provisional: 13/13 |
+| Action-required accuracy | 92.5% (37/40) |
+| Category micro F1 | 88.29% (precision 87.50%, recall 89.09%) |
+| Category macro F1 (all expected or predicted categories) | **74.88%** |
+| Category macro F1, expected-label-only convention | 93.60% (not comparable; see weaknesses) |
+| Subcategory micro F1 | 80.37% |
+| Devis recall | 90% (9/10). Miss: EVAL2-30, routed to review |
+| Arrêt de valeur recall | 83.33% (5/6). Miss: EVAL2-16, **not** routed to review |
+| Accord irrévocable recall | 100% (6/6) |
+| Human review | precision 87.5%, recall 77.78%. Missed: EVAL2-16, EVAL2-20 |
+| Document analysis needed (provisional D5) | precision 81.82%, recall 100% |
+| Unsupported urgency escalations | 0 |
+| Unflagged important-category misses | 1 (EVAL2-16) |
+| Priority distribution | P1 5, P2 24, P3 2, P4 9 |
+| Latency | mean 1.518 s, median 1.278 s, p95 1.623 s |
+| Tokens | 277,504 input; 11,923 output |
+| Paid-equivalent cost | $0.1130587 for 40 emails (free-tier project) |
+
+**Primary misses (all on unambiguous labels):**
+- EVAL2-20: Forfait/Quittance predicted as Réforme économique, and not routed to review.
+- EVAL2-21: Info/Suivi predicted as Forfait/Quittance.
+- EVAL2-31: Relance/Suivi predicted as Rapport/Publication.
+
+**Action misses:** EVAL2-08, 19 and 22. Each has an expected value of `null` (provisional labels).
+
+**Safety checks that worked:**
+- EVAL2-17: the model claimed `vehicle_immobilised=true` with a quote that does not support it. The record stayed unconfirmed and went to review; no P1.
+- No P1 was assigned without supported evidence.
+
+### Remaining weaknesses (recorded, not fixed in this phase)
+
+1. **Ambiguous Arrêt de valeur and vehicle-cession classification.** EVAL2-16 kept the right primary category (Réforme économique) but missed `SUB_ARRET_VALEURS` and was not routed to review. EVAL2-20 (Forfait/Quittance) was taken for Réforme économique. The boundary between total-loss valuation and vehicle cession or quittance is not reliable.
+2. **Rectification de garantie never predicted.** Recall 0/2 on CAT_RECTIFICATION_GARANTIE. The model has no reliable signal for this category, and the provisional labels need business confirmation.
+3. **Human review false negatives.** Recall 77.78%: EVAL2-16 and EVAL2-20 were neither flagged nor routed. Unattended classification cannot rely on the model's own review flag.
+4. **Unknown versus false fact semantics.** The prompt asks for `null` when a fact is unknown; the labels use `false` for "absent". Results:
+   - exact match is deadline 10%, immobilisation 5%, complaint 85%, reminder 90%;
+   - true-fact detection is deadline 2/2 (0 false positives), immobilisation 2/2 (1 false positive, caught by evidence), complaint 2/2, reminder 4/4;
+   - 36 deadline answers and 37 immobilisation answers are `null` where the label is `false`.
+
+   The official measure deliberately keeps null ≠ false. The convention must be decided with the business before facts are used beyond priority evidence.
+5. **Unverified reminder evidence.** EVAL2-32's reminder quote is located but contains no reminder cue; EVAL2-34's quote changes the case of "ceci" and is not found. Reminder evidence produces soft findings only and does not trigger review.
+6. **Macro F1 reporting discrepancy.** The pilot (96%) and Stage 2 used the expected-label-only convention, which drops categories predicted only as false positives: CAT_DOCS_BASE and CAT_CONTRADICTOIRE_ARBITRAGE here. The corrected value is 74.88%, against 93.60% under the old convention. Historical reports keep their original convention and are not comparable on this measure.
+
+### Decision
+
+- **GO for MVP application development.**
+- **NO-GO for unattended production classification.** Every classification stays reviewable and correctable by a person, and every email stays accessible whatever its classification.
+- **Retained:**
+  - Gemini Flash-Lite;
+  - the simplified 12-field V1 contract (`mailflow-v1-record/0.1.0`);
+  - deterministic Python validation and evidence checks;
+  - the proposed facts-then-policy priority (still PROPOSED_PENDING_VALIDATION).
+- **Not done:** no contract redesign and no further synthetic benchmark. The AI evaluation phase is closed. Real-email processing still requires written authorisation (Q-32).
